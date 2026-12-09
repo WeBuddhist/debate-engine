@@ -17,6 +17,11 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
   - Tests: `node engine/test.js`.
 - `data/se/`: a second textbook, Se Ngawang Tashi's Collected Topics (བསེ་བསྡུས་གྲྭ, OCR text). `scripts/se/extract_se.py` cleans the OCR, splits it into its 26 chapters, and splits each chapter into refutation, own-system and dispelling sections and their 381 debates. The output is `debates.jsonl`, `paragraphs.jsonl` and `chapters.json`, with root verses.
 - `data/yz/`: a third textbook, Phurchok Jampa Gyatso's Yongzin Collected Topics (ཡོངས་འཛིན་བསྡུས་གྲྭ, Sera Jey Rigzod edition ZKA192002, PDF with a text layer). To rebuild it, run `pdftotext zka.pdf raw.txt && python3 scripts/yz_extract.py raw.txt data/yz`. That gives 21 chapters across the small, middle and great tiers, with 234 debates. `eval/gold.py` now resolves this book's abbreviated "དེ་ཆོས་ཅན། དེར་ཐལ། དེའི་ཕྱིར།" form.
+- `data/msg/` and `data/msg2/`: definitions, illustrations and divisions from two OCR manuals by Mugé Samten (དམུ་དགེ་བསམ་གཏན), ཤེས་བྱའི་རྣམ་གྲངས་བློ་གསལ་རིགས་སྒོ and its longer ཤེས་བྱའི་རྣམ་གྲངས་བློ་གསལ་རིགས་མཛོད. They are explanations, not debate manuals, so they feed the ontology rather than the test set. `scripts/msg/extract_defs.py` pulls out "DEFINITION། X་ཀྱི་མཚན་ཉིད། མཚན་གཞི་ནི། …". `scripts/msg/to_onto.py` then generates `engine/onto/t22_msg_generated.py`:
+  - a known term gets the definition as an alias;
+  - a new term is placed under the genus that ends its definition (e.g. …སེམས་བྱུང → mental factor);
+  - new illustrations become instances.
+  Regenerate after editing the extractor, never by hand. The extractor keeps a reviewed skip list for entries that clash with the other books.
 - `engine/onto/t21_se_additions.py`: terms, aliases and definitions taken from Se. Its `EXTRA` table adds aliases and parents to earlier terms, or removes them.
 - `eval/`: scoring against both books (`gold.json` for the EPUB, `gold_se.json` for Se).
   - `gold.py` derives expected answers from the debates' own markers. A reason proved after མ་གྲུབ་ན is expected to be accepted, and so is a refutation after འདོད་ན. The opening consequence against an opponent's false pervasion expects མ་ཁྱབ, and an author's reply to an objection gives its answer directly.

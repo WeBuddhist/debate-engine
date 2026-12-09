@@ -26,7 +26,9 @@
 "བློ་ཡུལ་དུ་བྱ་རུང་བ",
 "ཚད་མས་གཞལ་བར་བྱ་བ",
 "ཚད་མས་གཞལ་བྱ",
-"ཡོད་མེད་གང་རུང་མ་ཡིན་པ་མ་ཡིན་པ"
+"ཡོད་མེད་གང་རུང་མ་ཡིན་པ་མ་ཡིན་པ",
+"བློའི་ཡུལ་དུ་བྱ་རུང",
+"རང་གི་ངོ་བོར་འཛིན་པ"
 ],
 "kind": "class",
 "self_is": [
@@ -60,7 +62,9 @@
 "དོན་བྱེད་ནུས་པ",
 "རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ",
 "སྐད་ཅིག་མ",
-"རྫས་ཡོད་ཀྱི་ཆོས"
+"རྫས་ཡོད་ཀྱི་ཆོས",
+"རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པས་རབ་ཏུ་ཕྱེ་བ",
+"རང་གི་རྒྱུས་བསྐྱེད་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -133,7 +137,9 @@
 "བློ",
 "རིག་པ",
 "བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ",
-"གསལ་ཞིང་རིག་པ"
+"གསལ་ཞིང་རིག་པ",
+"རང་ཡུལ་སྣང་བའི་རིག་པ",
+"རང་ཡུལ་གསལ་བའི་བེམ་མིན"
 ],
 "kind": "class",
 "self_is": []
@@ -155,7 +161,8 @@
 "functioning"
 ],
 "aliases": [
-"གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ"
+"གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ",
+"གཟུགས་ཤེས་གང་རུང་མ་ཡིན་པའི་འདུས་བྱས"
 ],
 "kind": "class",
 "self_is": []
@@ -274,7 +281,8 @@
 "སྒྲའི་སྐྱེ་མཆེད",
 "རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
 "རྣ་ཤེས་ཀྱི་མཉན་བྱ",
-"མཉན་བྱ"
+"མཉན་བྱ",
+"རྣ་ཤེས་ཀྱིས་ཉན་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -297,7 +305,8 @@
 ],
 "aliases": [
 "དྲིའི་སྐྱེ་མཆེད",
-"སྣ་ཤེས་ཀྱི་མྱོང་བྱ"
+"སྣ་ཤེས་ཀྱི་མྱོང་བྱ",
+"སྣ་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -319,7 +328,8 @@
 "ext_matter"
 ],
 "aliases": [
-"རོའི་སྐྱེ་མཆེད"
+"རོའི་སྐྱེ་མཆེད",
+"ལྕེ་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -342,7 +352,8 @@
 ],
 "aliases": [
 "རེག་བྱའི་སྐྱེ་མཆེད",
-"ལུས་ཤེས་ཀྱི་མྱོང་བྱ"
+"ལུས་ཤེས་ཀྱི་མྱོང་བྱ",
+"ལུས་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -844,7 +855,8 @@
 "element"
 ],
 "aliases": [
-"རླན་ཞིང་གཤེར་བ"
+"རླན་ཞིང་གཤེར་བ",
+"རྒྱན་ཞིང་གཤེར་བ"
 ],
 "kind": "class",
 "self_is": []
@@ -909,7 +921,8 @@
 ],
 "aliases": [
 "མིག་དབང",
-"མིག་གི་དབང་པོ"
+"མིག་གི་དབང་པོ",
+"རང་འབྲས་མིག་ཤེས་ཀྱི་ཐུན་མོང་མ་ཡིན་པའི་བདག་རྐྱེན་བྱེད་པའི་རིགས་སུ་གནས་པའི་ནང་གི་གཟུགས་ཅན་དྭངས་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -967,7 +980,8 @@
 ],
 "aliases": [
 "སེམས",
-"རྣམ་ཤེས"
+"རྣམ་ཤེས",
+"རང་གི་འཁོར་དུ་གྱུར་པའི་སེམས་བྱུང་ཡོད་པའི་རྣམ་རིག"
 ],
 "kind": "class",
 "self_is": []
@@ -980,7 +994,8 @@
 "consciousness"
 ],
 "aliases": [
-"རང་འཁོར་དུ་འགྲོ་ཡུལ་གྱི་སེམས་ཡོད་པའི་ཤེས་པ"
+"རང་འཁོར་དུ་འགྲོ་ཡུལ་གྱི་སེམས་ཡོད་པའི་ཤེས་པ",
+"རང་ཡུལ་དུ་གྱུར་པའི་དོན་གྱི་ཁྱད་པར་རང་སྟོབས་ཀྱིས་མཐོང་བའི་ཆ་ནས་བཞག་པའི་རིག་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -1096,7 +1111,8 @@
 ],
 "aliases": [
 "རྗེས་དཔག་གི་ཚད་མ",
-"རྗེས་དཔག"
+"རྗེས་དཔག",
+"རང་གི་རྟེན་རྟགས་ཡང་དག་བཀོད་པ་ལོ་བརྟེན་ནས་སྐྱེས་ཤིང་རང་གི་གཞལ་བྱ་ལྐོག་གྱུར་ལ་གསར་དུ་མི་བསླུ་བའི་ཞེན་རིག"
 ],
 "kind": "class",
 "self_is": []
@@ -1363,7 +1379,8 @@
 "sense_consc"
 ],
 "aliases": [
-"མིག་གི་རྣམ་པར་ཤེས་པ"
+"མིག་གི་རྣམ་པར་ཤེས་པ",
+"རང་གི་ཐུན་མོང་མ་ཡིན་པའི་བདག་རྐྱེན་མིག་དབང་ལ་བརྟེན་ནས་བྱུང་བའི་རང་ཡུལ་དུ་གྱུར་པའི་གཟུགས་ཀྱི་སྐྱེ་མཆེད་ཀྱི་ངོ་པོ་རང་སྟོབས་ཀྱིས་མཐོང་བའི་རིག་པ"
 ],
 "kind": "instance",
 "self_is": []
@@ -1542,7 +1559,9 @@
 "parents": [
 "contradictory_cls"
 ],
-"aliases": [],
+"aliases": [
+"ནུས་པ་མཚུངས་པའི་སྒོ་ནས་རྒྱུན་འགྲོགས་སུ་མི་རུང་བའི་དངོས་པོ"
+],
 "kind": "class",
 "self_is": [],
 "meta": "coexist_incompatible"
@@ -1554,7 +1573,9 @@
 "parents": [
 "contradictory_cls"
 ],
-"aliases": [],
+"aliases": [
+"ཕན་ཚུན་གཅིག་ཡིན་པས་ཅིག་ཤོས་ཡིན་པ་གཅོད་ནུས་པའི་ཆོས"
+],
 "kind": "class",
 "self_is": [],
 "meta": "mutually_exclusive"
@@ -1589,7 +1610,9 @@
 "parents": [
 "existent"
 ],
-"aliases": [],
+"aliases": [
+"ཐ་དད་གང་ལས་ཐ་དད་པ་དེ་ལོག་ན་ལྡོག་པར་ངེས་པ"
+],
 "kind": "class",
 "self_is": [
 "permanent"
@@ -1603,7 +1626,9 @@
 "parents": [
 "related_cls"
 ],
-"aliases": [],
+"aliases": [
+"ངོ་པོ་ཐ་དད་མ་ཡིན་པའི་ཐ་དད་གང་ལས་ཐ་དད་པ་དེ་ལོག་ན་ལྡོག་པར་ངེས་པ"
+],
 "kind": "class",
 "self_is": [],
 "meta": "same_nature"
@@ -1615,7 +1640,9 @@
 "parents": [
 "related_cls"
 ],
-"aliases": [],
+"aliases": [
+"རྫས་ཐ་དད་པ་གང་ལས་ཐ་དད་པ་དེ་ལོག་ན་ལྡོག་པར་ངེས་པ"
+],
 "kind": "class",
 "self_is": [],
 "meta": "causally_related"
@@ -1628,7 +1655,8 @@
 "existent"
 ],
 "aliases": [
-"ཐ་མི་དད་པ"
+"ཐ་མི་དད་པ",
+"སོ་སོ་བ་མ་ཡིན་པའི་ཆོས"
 ],
 "kind": "class",
 "self_is": [
@@ -1696,7 +1724,8 @@
 "existent"
 ],
 "aliases": [
-"རིགས་གཅིག་པ"
+"རིགས་གཅིག་པ",
+"༣རིགས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པར་གྱུར་པའི་ཆོས"
 ],
 "kind": "class",
 "self_is": [
@@ -1776,7 +1805,8 @@
 "existent"
 ],
 "aliases": [
-"དུ་མ་ལ་རྗེས་སུ་འགྲོ་བ"
+"དུ་མ་ལ་རྗེས་སུ་འགྲོ་བ",
+"རང་གི་གསལ་བ་ལ་རྗེས་སུ་འགྲོ་བའི་ཆོས"
 ],
 "kind": "class",
 "self_is": [
@@ -1883,7 +1913,9 @@
 "parents": [
 "existent"
 ],
-"aliases": [],
+"aliases": [
+"ཁྱབ་བྱེད་དུ་འཇུག་པའི་རང་གི་རིགས་ཡོད་པ་ཅན་གྱི་ཆོས"
+],
 "kind": "class",
 "self_is": [
 "permanent"
@@ -2202,7 +2234,8 @@
 "cause_cls"
 ],
 "aliases": [
-"ཉེར་ལེན་གྱི་རྒྱུ"
+"ཉེར་ལེན་གྱི་རྒྱུ",
+"རང་འབྲས་རང་གི་རྫས་རྒྱུན་དུ་གཙོ་བོར་སྐྱེད་བྱེད"
 ],
 "kind": "class",
 "self_is": []
@@ -2234,7 +2267,9 @@
 "parents": [
 "cause_cls"
 ],
-"aliases": [],
+"aliases": [
+"དངོས་སུ་སྐྱེད་བྱེད"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2245,7 +2280,9 @@
 "parents": [
 "cause_cls"
 ],
-"aliases": [],
+"aliases": [
+"བརྒྱུད་ནས་སྐྱེད་བྱེད"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2278,7 +2315,9 @@
 "parents": [
 "functioning"
 ],
-"aliases": [],
+"aliases": [
+"བུམ་པའི་བསྐྱེད་བྱ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2367,7 +2406,8 @@
 "permanent"
 ],
 "aliases": [
-"འདས་པའི་དུས"
+"འདས་པའི་དུས",
+"རང་གི་དགག་བྱའི་དངོས་པོ་སྐྱེས་ཟིན་ཞིག་པའི་ཆར་གྱུར་པའི་མེད་དགག"
 ],
 "kind": "class",
 "self_is": []
@@ -2412,7 +2452,8 @@
 ],
 "aliases": [
 "ད་ལྟ་བའི་དུས",
-"སྐྱེས་ལ་མ་འགགས་པ"
+"སྐྱེས་ལ་མ་འགགས་པ",
+"རང་དུས་ན་སྐྱེས་ལ་མ་འགག་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -2580,7 +2621,9 @@
 "parents": [
 "existent"
 ],
-"aliases": [],
+"aliases": [
+"མངོན་སུམ་ཚད་མས་དངོས་སུ་རྟོགས་པར་བྱ་བ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2600,7 +2643,9 @@
 "parents": [
 "existent"
 ],
-"aliases": [],
+"aliases": [
+"རྗེས་དཔག་ཚད་མས་དངོས་སུ་རྟོགས་པར་བྱ་བ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -3228,7 +3273,8 @@
 "ཞེན་རིག",
 "རྟོག་བཅས་ཀྱི་ཤེས་པ",
 "སེལ་འཇུག",
-"སེལ་འཇུག་གི་བློ"
+"སེལ་འཇུག་གི་བློ",
+"སྒྲ་དོན་འདྲེས་རུང་དུ་འཛིན་པའི་ཞེན་རིག"
 ],
 "kind": "class",
 "self_is": []
@@ -3243,7 +3289,8 @@
 "aliases": [
 "རྟོག་མེད",
 "སྒྲུབ་འཇུག",
-"སྒྲུབ་འཇུག་གི་བློ"
+"སྒྲུབ་འཇུག་གི་བློ",
+"སྒྲ་དོན་འདྲེས་རུང་དུ་འཛིན་པའི་ཞེན་རིག་དང་བྲལ་བའི་ཤེས་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -3374,7 +3421,9 @@
 "parents": [
 "sound"
 ],
-"aliases": [],
+"aliases": [
+"བརྡའི་དབང་གིས་རང་ཡུལ་གོ་བྱེད་ཀྱི་ཉན་བྱ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -3606,6 +3655,1313 @@
 "en": "last moment of a butter lamp",
 "parents": [
 "ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msg_000",
+"bo": "གཟུགས་ཀྱི་ཕུང་པོ",
+"en": "(msg) གཟུགས་ཀྱི་ཕུང་པོ",
+"parents": [
+"form"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_000_def",
+"bo": "དུ་མ་སྤུང་བའི་གཟུགས་སུ་རུང་བ",
+"en": "definition of (msg) གཟུགས་ཀྱི་ཕུང་པོ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_000"
+},
+{
+"id": "msg_001",
+"bo": "ཡིད་བྱེད",
+"en": "(msg) ཡིད་བྱེད",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_001_def",
+"bo": "རང་ཡུལ་ལ་རང་སྟོབས་ཀྱིས་འཇུག་ཅིང་གཏོད་པར་བྱེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཡིད་བྱེད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_001"
+},
+{
+"id": "msg_002",
+"bo": "འདུན་པ",
+"en": "(msg) འདུན་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_002_def",
+"bo": "རང་ཡུལ་དུ་གྱུར་པའི་བསམ་པའི་དངོས་པོ་ལ་དམིགས་ནས་རང་སྟོབས་ཀྱིས་དོན་དུ་གཉེར་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) འདུན་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_002"
+},
+{
+"id": "msg_003",
+"bo": "མོས་པ",
+"en": "(msg) མོས་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_003_def",
+"bo": "ངེས་ཟིན་པའི་རང་ཡུལ་ལ་དམིགས་ནས་རང་སྟོབས་ཀྱིས་དེ་ཁོ་ན་ཡིན་པར་མཐའ་གཅིག་ཏུ་འཛིན་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) མོས་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_003"
+},
+{
+"id": "msg_004",
+"bo": "དྲན་པ",
+"en": "(msg) དྲན་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_004_def",
+"bo": "བྱེད་ལས་སེམས་མི་གཡེང་བར་བྱེད་ཅིང་རང་ཡུལ་འདྲིས་པའི་དངོས་པོ་ལ་དམིགས་ནས་རང་སྟོབས་ཀྱིས་མི་བརྗེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) དྲན་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_004"
+},
+{
+"id": "msg_005",
+"bo": "ཏིང་འཛིན",
+"en": "(msg) ཏིང་འཛིན",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_005_def",
+"bo": "རང་ཡུལ་བཏགས་པའི་དངོས་པོ་ལ་དམིགས་ནས་རང་སྟོབས་ཀྱིས་རྩེ་གཅིག་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཏིང་འཛིན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_005"
+},
+{
+"id": "msg_006",
+"bo": "འདོད་ཆགས",
+"en": "(msg) འདོད་ཆགས",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_006_def",
+"bo": "ཡུལ་དེ་ལ་རྗེས་སུ་ཆགས་ཤིང་འབྲེལ་དཀའ་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) འདོད་ཆགས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_006"
+},
+{
+"id": "msg_007",
+"bo": "ཁོང་ཁྲོ",
+"en": "(msg) ཁོང་ཁྲོ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_007_def",
+"bo": "སྡུག་བསྔལ་གྱི་གནས་ཀྱི་ཆོས་ལ་དམིགས་ནས་ཀུན་ནས་མནར་སེམས་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཁོང་ཁྲོ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_007"
+},
+{
+"id": "msg_008",
+"bo": "ང་རྒྱལ",
+"en": "(msg) ང་རྒྱལ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_008_def",
+"bo": "སེམས་ཁེངས་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ང་རྒྱལ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_008"
+},
+{
+"id": "msg_009",
+"bo": "མ་རིག་པ",
+"en": "(msg) མ་རིག་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_009_def",
+"bo": "མ་རྟོག་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) མ་རིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_009"
+},
+{
+"id": "msg_010",
+"bo": "རྩ་ཉོན་དུ་གྱུར་པའི་ལྟ་བ",
+"en": "(msg) རྩ་ཉོན་དུ་གྱུར་པའི་ལྟ་བ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_010_def",
+"bo": "ལོག་པར་རྟོག་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྩ་ཉོན་དུ་གྱུར་པའི་ལྟ་བ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_010"
+},
+{
+"id": "msg_011",
+"bo": "ཐེ་ཚོམ",
+"en": "(msg) ཐེ་ཚོམ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_011_def",
+"bo": "ཡིད་གཉིས་ཟ་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཐེ་ཚོམ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_011"
+},
+{
+"id": "msg_012",
+"bo": "ཁྲོ་བ",
+"en": "(msg) ཁྲོ་བ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_012_def",
+"bo": "ཉེ་བར་གནས་པ་ལ་དམིགས་ནས་རྣམ་པ་རྡེག་པ་སོགས་བྱ་བར་འདོད་པའི་སེམས་བྱུང",
+"en": "definition of (msg) ཁྲོ་བ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_012"
+},
+{
+"id": "msg_013",
+"bo": "ཁོན་འཛིན",
+"en": "(msg) ཁོན་འཛིན",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_013_def",
+"bo": "གནོད་པ་དང་གནོད་ལན་བྱ་བར་འདོད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཁོན་འཛིན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_013"
+},
+{
+"id": "msg_014",
+"bo": "འཆབ་པ",
+"en": "(msg) འཆབ་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_014_def",
+"bo": "༔རང་གཞན་གྱི་སྐྱོན་དང་མི་དགེ་བ་ལ་དམིགས་ནས་གསང་ཞིང་སྦེད་པར་འདོད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) འཆབ་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_014"
+},
+{
+"id": "msg_015",
+"bo": "འཚིག་པ",
+"en": "(msg) འཚིག་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_015_def",
+"bo": "ཁྲོ་བའི་གཞི་ལ་དམིགས་ཤིང་རྣམ་པ་ཀུན་ནས་མནར་སེམས་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) འཚིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_015"
+},
+{
+"id": "msg_016",
+"bo": "སྒྱུ",
+"en": "(msg) སྒྱུ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_016_def",
+"bo": "རྙེད་བཀུར་ལ་ཆགས་པའི་དབང་གིས་ཡོན་ཏན་གྱི་ཁྱད་པར་ཅི་རིགས་ལ་དམིགས་ནས་རང་ལ་མེད་ཀྱང་ཡོད་པ་ལྟར་སྟོན་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) སྒྱུ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_016"
+},
+{
+"id": "msg_017",
+"bo": "གཡོ",
+"en": "(msg) གཡོ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_017_def",
+"bo": "རང་གི་ཉེས་པ་གཞན་ལ་མི་མངོན་པར་སྦེ་བའི་ཐབས་འཚོལ་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) གཡོ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_017"
+},
+{
+"id": "msg_018",
+"bo": "རྒྱགས་པ",
+"en": "(msg) རྒྱགས་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_018_def",
+"bo": "ཕུན་སུམ་ཚོགས་པའི་ཁྱད་པར་གང་རུང་ལ་དམིགས་ནས་ཡིད་དགའ་ཞིང་བདེ་བས་སེམས་ཁེངས་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྒྱགས་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_018"
+},
+{
+"id": "msg_019",
+"bo": "རྣམ་པར་འཚེ་བ",
+"en": "(msg) རྣམ་པར་འཚེ་བ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_019_def",
+"bo": "སེམས་ཅན་ལ་དམིགས་ནས་སྙིང་བརྩེ་བ་མེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྣམ་པར་འཚེ་བ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_019"
+},
+{
+"id": "msg_020",
+"bo": "ངོ་ཚ་མེད་པ",
+"en": "(msg) ངོ་ཚ་མེད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_020_def",
+"bo": "རང་ཉིད་རྒྱུ་མཚན་དུ་བྱེད་པའམ་ལེགས་སྤྱོད་རྒྱུ་མཚན་དུ་བྱས་ཀྱང་འཛེམ་པ་མེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ངོ་ཚ་མེད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_020"
+},
+{
+"id": "msg_021",
+"bo": "ཁྲེལ་མེད་པ",
+"en": "(msg) ཁྲེལ་མེད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_021_def",
+"bo": "ཉེས་སྤྱོད་ལ་དམིགས་ནས་གཞན་དོན་རྒྱུ་མཚན་དུ་བྱས་ཏེ་འཛེམ་པ་མེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཁྲེལ་མེད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_021"
+},
+{
+"id": "msg_022",
+"bo": "རྨུགས་པ",
+"en": "(msg) རྨུགས་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_022_def",
+"bo": "དམིགས་པ་གང་ལ་རྣམ་པ་ཇི་ལྟར་བཟུང་ཡང་ལུས་སེམས་ལྕི་ཞིང་ལས་སུ་མི་རུང་བར་ཉོག་ཉོག་པོའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྨུགས་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_022"
+},
+{
+"id": "msg_023",
+"bo": "རྒོད་པ",
+"en": "(msg) རྒོད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_023_def",
+"bo": "འདོད་ཡོན་སོགས་སྡུག་པའི་མཚན་མ་ལ་དམིགས་ནས་སེམས་མ་ཞི་བར་ཕྱི་ལ་འཕྲོ་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྒོད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_023"
+},
+{
+"id": "msg_024",
+"bo": "མ་དོད་པ",
+"en": "(msg) མ་དོད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_024_def",
+"bo": "མཐུན་པའི་རྒྱུ་ལས་འབྲས་བུ་འབྱུང་བ་དང་དངོས་པོ་དང་གང་ཟག་གི་ཡོན་ཏན་སོགས་ལ་དམིགས་ནས་ཡིད་མི་ཆེས་པར་མི་འདོད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) མ་དོད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_024"
+},
+{
+"id": "msg_025",
+"bo": "བག་མེད་པ",
+"en": "(msg) བག་མེད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_025_def",
+"bo": "མི་མཐུན་ཕྱོགས་ལས་སེམས་མི་བསྲུང་ཞིང་མི་འབད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) བག་མེད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_025"
+},
+{
+"id": "msg_026",
+"bo": "བརྗེད་ངས",
+"en": "(msg) བརྗེད་ངས",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_026_def",
+"bo": "བརྗེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) བརྗེད་ངས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_026"
+},
+{
+"id": "msg_027",
+"bo": "རྣམ་གཡེང",
+"en": "(msg) རྣམ་གཡེང",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_027_def",
+"bo": "སེམས་དམིགས་པ་གང་ལ་དམིགས་ཀྱང་རྣམ་པར་འཕྲོ་ཞིང་གཡེང་བའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྣམ་གཡེང",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_027"
+},
+{
+"id": "msg_028",
+"bo": "ངོ་ཚ་ཤེས་པ",
+"en": "(msg) ངོ་ཚ་ཤེས་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_028_def",
+"bo": "ཁ་ན་མ་ཐོ་བ་ལ་འཛེམ་པའི་སེམས་བྱུང",
+"en": "definition of (msg) ངོ་ཚ་ཤེས་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_028"
+},
+{
+"id": "msg_029",
+"bo": "ཁྲེལ་ཡོད",
+"en": "(msg) ཁྲེལ་ཡོད",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_029_def",
+"bo": "གཞན་དང་ལེགས་སྤྱོད་རྒྱུ་མཚན་དུ་བྱས་ནས་ཁ་ན་མ་ཐོ་བ་ལ་འཛེམ་པའི་སེམས་བྱུང",
+"en": "definition of (msg) ཁྲེལ་ཡོད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_029"
+},
+{
+"id": "msg_030",
+"bo": "ཞེ་སྡང་མེད་པ",
+"en": "(msg) ཞེ་སྡང་མེད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_030_def",
+"bo": "རང་ཡུལ་ལ་དམིགས་ནས་ཀུན་ནས་མནར་སེམས་མེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) ཞེ་སྡང་མེད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_030"
+},
+{
+"id": "msg_031",
+"bo": "བརྩོན་འགྲུས",
+"en": "(msg) བརྩོན་འགྲུས",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_031_def",
+"bo": "དགེ་ཞིང་ལེགས་པའི་ཕྱོགས་ལ་སེམས་སྤྲོ་བར་བྱེད་པའི་སེམས་བྱུང",
+"en": "definition of (msg) བརྩོན་འགྲུས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_031"
+},
+{
+"id": "msg_032",
+"bo": "ཤིན་སྦྱངས",
+"en": "(msg) ཤིན་སྦྱངས",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_032_def",
+"bo": "སེམས་དགེ་ཞིང་ལེགས་པའི་དམིགས་པ་ལ་ཇི་འདོད་དུ་གཏོད་པར་བྱེད་ཅིང་ལུས་སེམས་ཀྱི་གནས་ངན་རྒྱུན་གཅོད་པར་བྱེད་པའི་སེམས་བྱུང",
+"en": "definition of (msg) ཤིན་སྦྱངས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_032"
+},
+{
+"id": "msg_033",
+"bo": "བག་ཡོད",
+"en": "(msg) བག་ཡོད",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_033_def",
+"bo": "དགེ་ཞིང་ལེགས་པ་སྒྲུབ་པར་བྱེད་ཅིང་བྱ་བ་ངན་པ་ལས་སེམས་སྲུང་བར་བྱེད་པའི་སེམས་བྱུང",
+"en": "definition of (msg) བག་ཡོད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_033"
+},
+{
+"id": "msg_034",
+"bo": "སྐབས་འདིའི་བཏང་སྙོམས",
+"en": "(msg) སྐབས་འདིའི་བཏང་སྙོམས",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_034_def",
+"bo": "སེམས་བྱིང་རྒོད་ཀྱིས་མི་མཉམ་པ་མེད་པར་བྱེད་པའི་སེམས་བྱུང",
+"en": "definition of (msg) སྐབས་འདིའི་བཏང་སྙོམས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_034"
+},
+{
+"id": "msg_035",
+"bo": "རྣམ་པར་མི་འཚེ་བ",
+"en": "(msg) རྣམ་པར་མི་འཚེ་བ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_035_def",
+"bo": "སྡུག་བསྔལ་ཅན་ལ་དམིགས་ནས་མི་བཟོད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) རྣམ་པར་མི་འཚེ་བ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_035"
+},
+{
+"id": "msg_036",
+"bo": "གཉིད",
+"en": "(msg) གཉིད",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_036_def",
+"bo": "སེམས་ཀྱི་འཇུག་པ་རང་དབང་མེད་པར་ནང་དུ་སྡུད་པར་བྱེད་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) གཉིད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_036"
+},
+{
+"id": "msg_037",
+"bo": "འགྱོད་པ",
+"en": "(msg) འགྱོད་པ",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_037_def",
+"bo": "བྱ་བ་ལ་དམིགས་ནས་མི་འདོད་བཞིན་དུ་ཡིད་ལ་གཅགས་པའི་རྣམ་པ་ཅན་གྱི་སེམས་བྱུང",
+"en": "definition of (msg) འགྱོད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_037"
+},
+{
+"id": "msg_038",
+"bo": "རྟོག་པ་དོན་མཐུན",
+"en": "(msg) རྟོག་པ་དོན་མཐུན",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_038_def",
+"bo": "རང་ཡུལ་ཡོད་པའི་རྟོག་པ",
+"en": "definition of (msg) རྟོག་པ་དོན་མཐུན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_038"
+},
+{
+"id": "msg_039",
+"bo": "རྟོག་པ་དོན་མི་མཐུན",
+"en": "(msg) རྟོག་པ་དོན་མི་མཐུན",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_039_def",
+"bo": "རང་ཡུལ་མེད་པའི་རྟོག་པ",
+"en": "definition of (msg) རྟོག་པ་དོན་མི་མཐུན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_039"
+},
+{
+"id": "msg_040",
+"bo": "མངོན་སུམ",
+"en": "(msg) མངོན་སུམ",
+"parents": [
+"consciousness"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_040_def",
+"bo": "རྟོག་བྲལ་མ་འཁྲུལ་བའི་རིག་པ",
+"en": "definition of (msg) མངོན་སུམ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_040"
+},
+{
+"id": "msg_041",
+"bo": "ཡིད་དཔྱོད",
+"en": "(msg) ཡིད་དཔྱོད",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_041_def",
+"bo": "མྱོང་སྟོབས་དང་རང་གི་རྟེན་གཏན་ཚིགས་གང་རུང་ལ་བརྟེན་ནས་དངོས་སུ་སྒྲོ་འདོགས་གཅོད་པའི་ངེས་པ་དང་བྲལ་ཞིང་རང་ཡུལ་བདེན་པ་ལ་མཐའ་གཅིག་ཏུ་གསར་དུ་ཞེན་པའི་ཞེན་རིག",
+"en": "definition of (msg) ཡིད་དཔྱོད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_041"
+},
+{
+"id": "msg_042",
+"bo": "ལོག་ཤེས",
+"en": "(msg) ལོག་ཤེས",
+"parents": [
+"consciousness"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_042_def",
+"bo": "རང་གི་འཛིན་སྟངས་ཀྱི་ཡུལ་ལ་འཁྲུལ་བའི་རིག་པ",
+"en": "definition of (msg) ལོག་ཤེས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_042"
+},
+{
+"id": "msg_043",
+"bo": "རྟོག་པ་ལོག་ཤེས",
+"en": "(msg) རྟོག་པ་ལོག་ཤེས",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_043_def",
+"bo": "རང་གི་འཛིན་སྟངས་ཀྱི་ཡུལ་ལ་འཁྲུལ་བའི་ཞེན་རིག",
+"en": "definition of (msg) རྟོག་པ་ལོག་ཤེས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_043"
+},
+{
+"id": "msg_044",
+"bo": "རྐྱེན",
+"en": "(msg) རྐྱེན",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_044_def",
+"bo": "རང་ལ་ཕན་འདོགས་པའི་རྣམ་པར་གནས་པའི་ཆོས",
+"en": "definition of (msg) རྐྱེན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_044"
+},
+{
+"id": "msg_045",
+"bo": "དམིགས་རྐྱེན",
+"en": "(msg) དམིགས་རྐྱེན",
+"parents": [
+"msg_044"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_045_def",
+"bo": "རང་འབྲས་ཤེས་པ་རང་གི་རྣམ་ལྡན་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
+"en": "definition of (msg) དམིགས་རྐྱེན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_045"
+},
+{
+"id": "msg_046",
+"bo": "བདག་རྐྱེན",
+"en": "(msg) བདག་རྐྱེན",
+"parents": [
+"msg_044"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_046_def",
+"bo": "རང་འབྲས་རང་དབང་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
+"en": "definition of (msg) བདག་རྐྱེན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_046"
+},
+{
+"id": "msg_047",
+"bo": "དངོས་འབྲས",
+"en": "(msg) དངོས་འབྲས",
+"parents": [
+"effect_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_047_def",
+"bo": "དངོས་སུ་བསྐྱེད་བྱ",
+"en": "definition of (msg) དངོས་འབྲས",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_047"
+},
+{
+"id": "msg_048",
+"bo": "རང་ལྡོག་གཅིག་པ",
+"en": "(msg) རང་ལྡོག་གཅིག་པ",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_048_def",
+"bo": "༡རང་ལྡོག་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of (msg) རང་ལྡོག་གཅིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_048"
+},
+{
+"id": "msg_049",
+"bo": "ངོ་པོ་གཅིག་པ",
+"en": "(msg) ངོ་པོ་གཅིག་པ",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_049_def",
+"bo": "༤༢ངོ་པོ་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of (msg) ངོ་པོ་གཅིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_049"
+},
+{
+"id": "msg_050",
+"bo": "རྫས་རིགས་གཅིག་པ",
+"en": "(msg) རྫས་རིགས་གཅིག་པ",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_050_def",
+"bo": "ཐ་དད་དུ་གྱུར་པའི་འདུས་བྱས་གང་ཞིག གཞི་མཐུན་གྱི་ཉེར་ལེན་གཅིག་ལས་སྐྱེས་པ",
+"en": "definition of (msg) རྫས་རིགས་གཅིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_050"
+},
+{
+"id": "msg_051",
+"bo": "རྫས་གཅིག་པ",
+"en": "(msg) རྫས་གཅིག་པ",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_051_def",
+"bo": "༤རྫས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of (msg) རྫས་གཅིག་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_051"
+},
+{
+"id": "msg_052",
+"bo": "ངོ་པོ་ཐ་དད",
+"en": "(msg) ངོ་པོ་ཐ་དད",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_052_def",
+"bo": "ངོ་པོ་སོ་སོ་བའི་ཆོས",
+"en": "definition of (msg) ངོ་པོ་ཐ་དད",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_052"
+},
+{
+"id": "msg_053",
+"bo": "རིགས་ཐ་དད་པ",
+"en": "(msg) རིགས་ཐ་དད་པ",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_053_def",
+"bo": "རིགས་སོ་སོ་བའི་ཆོས",
+"en": "definition of (msg) རིགས་ཐ་དད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_053"
+},
+{
+"id": "msg_054",
+"bo": "བུམ་པ་མེད་པ",
+"en": "(msg) བུམ་པ་མེད་པ",
+"parents": [
+"nonexistent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_054_def",
+"bo": "བུམ་པ་ཚད་མས་མ་དམིགས་པ",
+"en": "definition of (msg) བུམ་པ་མེད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_054"
+},
+{
+"id": "msg_055",
+"bo": "རྟག་པར་ཡོད་པ",
+"en": "(msg) རྟག་པར་ཡོད་པ",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "msg_055_def",
+"bo": "རྟག་པར་ཚད་མས་དམིགས་པ",
+"en": "definition of (msg) རྟག་པར་ཡོད་པ",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_055"
+},
+{
+"id": "msgi_000",
+"bo": "རྡུལ་ཕྲ་རབ",
+"en": "(msg illustration) རྡུལ་ཕྲ་རབ",
+"parents": [
+"matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_001",
+"bo": "དཀར་པོ་མཐོང་བའི་རྣམ་པོར་ཤེས་པ",
+"en": "(msg illustration) དཀར་པོ་མཐོང་བའི་རྣམ་པོར་ཤེས་པ",
+"parents": [
+"eyecons"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_002",
+"bo": "ཡོན་ཏན་ལ་འདུན་པའི་འདུན་པ",
+"en": "(msg illustration) ཡོན་ཏན་ལ་འདུན་པའི་འདུན་པ",
+"parents": [
+"msg_002"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_003",
+"bo": "འདུས་བྱས་མི་རྟག་པ་ཡིན་པ་ལ་མོས་པའི་མོས་པ",
+"en": "(msg illustration) འདུས་བྱས་མི་རྟག་པ་ཡིན་པ་ལ་མོས་པའི་མོས་པ",
+"parents": [
+"msg_003"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_004",
+"bo": "འདུས་བྱས་མི་རྟག་པར་སྒོམ་པའི་ཏིང་འཛིན",
+"en": "(msg illustration) འདུས་བྱས་མི་རྟག་པར་སྒོམ་པའི་ཏིང་འཛིན",
+"parents": [
+"msg_005"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_005",
+"bo": "རི་བོང་རྭ་འཛིན་རྟོག་པ",
+"en": "(msg illustration) རི་བོང་རྭ་འཛིན་རྟོག་པ",
+"parents": [
+"msg_039"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_006",
+"bo": "བུམ་འཛིན་མིག་ཤེས",
+"en": "(msg illustration) བུམ་འཛིན་མིག་ཤེས",
+"parents": [
+"nonconceptual"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_007",
+"bo": "གཟུགས་འཛིན་མངོན་སུམ",
+"en": "(msg illustration) གཟུགས་འཛིན་མངོན་སུམ",
+"parents": [
+"msg_040"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_008",
+"bo": "སྒྲ་འཛིན་མངོན་སུམ",
+"en": "(msg illustration) སྒྲ་འཛིན་མངོན་སུམ",
+"parents": [
+"msg_040"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_009",
+"bo": "སྒྲ་རྟག་འཛིན་རྟོག་པ",
+"en": "(msg illustration) སྒྲ་རྟག་འཛིན་རྟོག་པ",
+"parents": [
+"msg_042"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_010",
+"bo": "དུང་དཀར་སེར་བོར་སྣང་བའི་དབང་ཤེས",
+"en": "(msg illustration) དུང་དཀར་སེར་བོར་སྣང་བའི་དབང་ཤེས",
+"parents": [
+"msg_042"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_011",
+"bo": "སྔོན་པོ་གསར་དུ་རྟོགས་པའི་མིག་ཤེས་ཚད་མ",
+"en": "(msg illustration) སྔོན་པོ་གསར་དུ་རྟོགས་པའི་མིག་ཤེས་ཚད་མ",
+"parents": [
+"valid"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_012",
+"bo": "བུམ་པའི་སྐྱེ་འཇིག་གནས་རྙིང་བཞི",
+"en": "(msg illustration) བུམ་པའི་སྐྱེ་འཇིག་གནས་རྙིང་བཞི",
+"parents": [
+"nonassoc"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_013",
+"bo": "བུམ་པའི་རྒྱུན་ཕྱི་མ",
+"en": "(msg illustration) བུམ་པའི་རྒྱུན་ཕྱི་མ",
+"parents": [
+"pot_effect"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_014",
+"bo": "བུམ་པའི་བྱེད་པ",
+"en": "(msg illustration) བུམ་པའི་བྱེད་པ",
+"parents": [
+"same_nature_cls"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_015",
+"bo": "སྒྲའི་བྱས་པ",
+"en": "(msg illustration) སྒྲའི་བྱས་པ",
+"parents": [
+"one_cls"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "msgi_016",
+"bo": "སྒྲ་མི་རྟག་པར་རྟོགས་པའི་བློ",
+"en": "(msg illustration) སྒྲ་མི་རྟག་པར་རྟོགས་པའི་བློ",
+"parents": [
+"subject_cls"
 ],
 "aliases": [],
 "kind": "instance",
@@ -4198,6 +5554,286 @@
 "definition",
 "expressed_def",
 "expressed"
+],
+[
+"definition",
+"msg_000_def",
+"msg_000"
+],
+[
+"definition",
+"msg_001_def",
+"msg_001"
+],
+[
+"definition",
+"msg_002_def",
+"msg_002"
+],
+[
+"definition",
+"msg_003_def",
+"msg_003"
+],
+[
+"definition",
+"msg_004_def",
+"msg_004"
+],
+[
+"definition",
+"msg_005_def",
+"msg_005"
+],
+[
+"definition",
+"msg_006_def",
+"msg_006"
+],
+[
+"definition",
+"msg_007_def",
+"msg_007"
+],
+[
+"definition",
+"msg_008_def",
+"msg_008"
+],
+[
+"definition",
+"msg_009_def",
+"msg_009"
+],
+[
+"definition",
+"msg_010_def",
+"msg_010"
+],
+[
+"definition",
+"msg_011_def",
+"msg_011"
+],
+[
+"definition",
+"msg_012_def",
+"msg_012"
+],
+[
+"definition",
+"msg_013_def",
+"msg_013"
+],
+[
+"definition",
+"msg_014_def",
+"msg_014"
+],
+[
+"definition",
+"msg_015_def",
+"msg_015"
+],
+[
+"definition",
+"msg_016_def",
+"msg_016"
+],
+[
+"definition",
+"msg_017_def",
+"msg_017"
+],
+[
+"definition",
+"msg_018_def",
+"msg_018"
+],
+[
+"definition",
+"msg_019_def",
+"msg_019"
+],
+[
+"definition",
+"msg_020_def",
+"msg_020"
+],
+[
+"definition",
+"msg_021_def",
+"msg_021"
+],
+[
+"definition",
+"msg_022_def",
+"msg_022"
+],
+[
+"definition",
+"msg_023_def",
+"msg_023"
+],
+[
+"definition",
+"msg_024_def",
+"msg_024"
+],
+[
+"definition",
+"msg_025_def",
+"msg_025"
+],
+[
+"definition",
+"msg_026_def",
+"msg_026"
+],
+[
+"definition",
+"msg_027_def",
+"msg_027"
+],
+[
+"definition",
+"msg_028_def",
+"msg_028"
+],
+[
+"definition",
+"msg_029_def",
+"msg_029"
+],
+[
+"definition",
+"msg_030_def",
+"msg_030"
+],
+[
+"definition",
+"msg_031_def",
+"msg_031"
+],
+[
+"definition",
+"msg_032_def",
+"msg_032"
+],
+[
+"definition",
+"msg_033_def",
+"msg_033"
+],
+[
+"definition",
+"msg_034_def",
+"msg_034"
+],
+[
+"definition",
+"msg_035_def",
+"msg_035"
+],
+[
+"definition",
+"msg_036_def",
+"msg_036"
+],
+[
+"definition",
+"msg_037_def",
+"msg_037"
+],
+[
+"definition",
+"msg_038_def",
+"msg_038"
+],
+[
+"definition",
+"msg_039_def",
+"msg_039"
+],
+[
+"definition",
+"msg_040_def",
+"msg_040"
+],
+[
+"definition",
+"msg_041_def",
+"msg_041"
+],
+[
+"definition",
+"msg_042_def",
+"msg_042"
+],
+[
+"definition",
+"msg_043_def",
+"msg_043"
+],
+[
+"definition",
+"msg_044_def",
+"msg_044"
+],
+[
+"definition",
+"msg_045_def",
+"msg_045"
+],
+[
+"definition",
+"msg_046_def",
+"msg_046"
+],
+[
+"definition",
+"msg_047_def",
+"msg_047"
+],
+[
+"definition",
+"msg_048_def",
+"msg_048"
+],
+[
+"definition",
+"msg_049_def",
+"msg_049"
+],
+[
+"definition",
+"msg_050_def",
+"msg_050"
+],
+[
+"definition",
+"msg_051_def",
+"msg_051"
+],
+[
+"definition",
+"msg_052_def",
+"msg_052"
+],
+[
+"definition",
+"msg_053_def",
+"msg_053"
+],
+[
+"definition",
+"msg_054_def",
+"msg_054"
+],
+[
+"definition",
+"msg_055_def",
+"msg_055"
 ]
 ],
 "pairs": {
