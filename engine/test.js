@@ -19,7 +19,7 @@ const last = D.input('འདོད').pop();
 if (last.end !== 'bot') { fails++; console.log('FAIL round should end with a contradiction', last); } else console.log('ok   round ends with', last.bo);
 // insisting on མ་ཁྱབ against a valid pervasion: proof, then a request for a counterexample, then the round ends
 { const D = new E.Debate(kb); D.input('ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།'); D.input('འདོད');
-  const a = D.input('མ་ཁྱབ').pop(), b = D.input('མ་ཁྱབ').pop(), c = D.input('ཀ་བ'), d = D.input('མ་ཁྱབ').pop();
+  const a = D.input('མ་ཁྱབ').pop(), b = D.input('མ་ཁྱབ').pop(), c = D.input('སྔོན་པོ'), d = D.input('མ་ཁྱབ').pop();
   const ok = /འགལ་བའི་ཕྱིར/.test(a.bo) && /^མུ་ཅི་ཡོད/.test(b.bo) && /ཆོས་ཅན/.test(c[0].bo) && d.end === 'bot';
   if (!ok) { fails++; console.log('FAIL repeated མ་ཁྱབ flow', a.bo, b.bo, c[0].bo, d); } else console.log('ok   repeated མ་ཁྱབ: proof, མུ་ཅི་ཡོད, counterexample checked, round ends'); }
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);

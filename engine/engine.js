@@ -519,13 +519,20 @@
     const L = x => this.label(x);
     if (r.k === 'is' && typeof r.t === 'string' && p.k === 'is' && typeof p.t === 'string') {
       if (this.ext(r.t) === this.ext(p.t)) return { bo: `${L(r.t)}་དང་${L(p.t)}་གཉིས་དོན་གཅིག་ཡིན་པའི་ཕྱིར།`, en: `${this.en(r.t)} and ${this.en(p.t)} are equivalent.` };
-      return { bo: J(L(r.t), gen(L(p.t)), 'བྱེ་བྲག་ཡིན་པའི་ཕྱིར།'), en: `Everything that is ${this.en(r.t)} is ${this.en(p.t)}.` };
+      return { bo: J(L(r.t), gen(L(p.t)), 'བྱེ་བྲག་ཡིན་པའི་ཕྱིར།'), en: `${this.en(r.t)[0].toUpperCase() + this.en(r.t).slice(1)} is a kind of ${this.en(p.t)}.` };
     }
     if (r.k === 'is' && typeof r.t === 'string' && p.k === 'not' && p.p.k === 'is' && typeof p.p.t === 'string') {
       const c = this.conflict(this.anc(r.t), this.anc(p.p.t)), a = c ? c.a : r.t, b = c ? c.b : p.p.t;
       return { bo: `${L(a)}་དང་${L(b)}་གཉིས་འགལ་བའི་ཕྱིར།`, en: `Nothing is both ${this.en(a)} and ${this.en(b)}.` };
     }
     return null;
+  };
+
+  // a Tibetan reason clause for why t does not satisfy pred (from holds' result h)
+  KB.prototype.whyBo = function (t, pred, h) {
+    if (h.via) return ' ' + J(this.label(h.via), 'ཡིན་པའི་ཕྱིར།');
+    if (h.gen && pred.k === 'is') return ' ' + J(gen(this.label(pred.t)), 'སྤྱི་ཡིན་པའི་ཕྱིར།');
+    return '';
   };
 
   // ---------- one debate, chat style ----------
@@ -559,12 +566,17 @@
       if (x.type === 'answer') return this.answer(x.answer);
       const t = x.type === 'term' ? x.id : null;
       if (!t) { this.awaitCounter = q; return [this.say('', 'Name one thing, picked from the list, that you think is the counterexample.', { counter: true })]; }
-      const isR = kb.holds(t, q.r).v, isP = kb.holds(t, q.p).v, out = [];
-      if (isR === YES && isP === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + J(kb.label(t), 'ཆོས་ཅན།'), `Right, ${kb.en(t)} is a counterexample. There is no pervasion.`)); return this.settle(out, q); }
-      if (isR !== YES) out.push(this.say(J(kb.label(t), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.r.k === 'not' ? q.r.p : { k: 'not', p: q.r }) + '་པར་ཐལ།', `${kb.en(t)} is not a counterexample: it does not satisfy the reason (${kb.predEn(q.r)}).`));
-      else out.push(this.say(J(kb.label(t), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.p) + '་པར་ཐལ། ' + kb.predBo(q.r) + '་པའི་ཕྱིར།', `${kb.en(t)} is not a counterexample: it ${kb.predEn(q.p)}.`));
+      let hR = kb.holds(t, q.r); const hP = kb.holds(t, q.p);
+      // a wider class offered as the counterexample (functioning thing for shape) is not itself the narrower kind
+      if (hR.v === UNK && q.r.k === 'is' && typeof q.r.t === 'string' && kb.t[kb.ext(t)].kind !== 'instance' && kb.ext(t) !== kb.ext(q.r.t) && kb.anc(q.r.t)[kb.ext(t)])
+        hR = { v: NO, gen: true, why: `${kb.en(t)} is wider than ${kb.en(q.r.t)}` };
+      const isR = hR.v, isP = hP.v, out = [], T = J(kb.label(t), 'ཆོས་ཅན།');
+      if (isR === YES && isP === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + T, `Right, ${kb.en(t)} is a counterexample. There is no pervasion.`)); return this.settle(out, q); }
+      if (isR === UNK || (isR === YES && isP === UNK)) { this.awaitCounter = q; out.push(this.say('ཐེ་ཚོམ།', `I can't settle whether ${kb.en(t)} is a counterexample. Give another, or accept the pervasion.`, { counter: true })); return out; }
+      if (isR === NO) out.push(this.say(T + ' ' + kb.predBo(q.r.k === 'not' ? q.r.p : { k: 'not', p: q.r }) + '་པར་ཐལ།' + kb.whyBo(t, q.r, hR), `${kb.en(t)} is not a counterexample: it does not satisfy the reason (${kb.predEn(q.r)})${hR.why ? '; ' + hR.why : ''}.`));
+      else out.push(this.say(T + ' ' + kb.predBo(q.p) + '་པར་ཐལ། ' + kb.predBo(q.r) + '་པའི་ཕྱིར།', `${kb.en(t)} is not a counterexample: it ${kb.predEn(q.p)}, because it ${kb.predEn(q.r)}.`));
       q.counterFailed = true;
-      out.push(this.say('ཁྱབ་པ་ཁས། ' + kb.fmtQ(q), 'So the pervasion stands. Back to: ' + kb.fmtQen(q), { q, ask: true }));
+      out.push(this.say(kb.fmtQ(q), 'So the pervasion stands. Back to: ' + kb.fmtQen(q), { q, ask: true }));
       return out;
     }
     if (x.type === 'answer') return this.answer(x.answer);
@@ -619,7 +631,7 @@
           out.push(this.say('མ་ཁྱབ་ན། ' + (w ? perv + '་པར་ཐལ། ' + w.bo : 'ཁྱབ་སྟེ། ' + perv + '་པའི་ཕྱིར།'), `There is pervasion: ${en.toLowerCase()}.${w ? ' ' + w.en : ''} Answer again.`, { ask: true }));
           return out;
         }
-        if (q.counterFailed) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You could not give a counterexample, so the pervasion stands. This round is mine.', 'bot');
+        if (q.counterFailed) return end('མུ་མ་སྟོན་པར་མ་ཁྱབ་ཟེར་བ་མི་འཐད། ཙཱ་ཐ།', 'You could not give a counterexample, so the pervasion stands. This round is mine.', 'bot');
         // second time: ask for the counterexample
         this.awaitCounter = q;
         out.push(this.say('མུ་ཅི་ཡོད། ' + kb.predBo(q.r) + '་ལ་' + kb.predBo(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }) + '་པའི་གཞི་མཐུན་ཞིག་སྟོན།', `Then show me the counterexample: something that ${kb.predEn(q.r)} and ${kb.predEn(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p })}. Type it below.`, { counter: true }));
