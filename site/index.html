@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debate courtyard</title>
+<meta name="claude:search" content="A practice page for Tibetan Buddhist monastic debate on the Collected Topics. You state a pervasion or posit a consequence and a rule-based engine answers or challenges you with འདོད, རྟགས་མ་གྲུབ or མ་ཁྱབ, tracking what each side has accepted and citing debates from the textbook. Maroon and saffron, set in Tibetan script with English glosses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exacting, like a debate teacher; Tibetan first, English as quiet gloss.
+   IDEA: the debate courtyard; each move is a strip of pecha, answers are the three hand-claps.
+   PICTURE: the live transcript of pecha strips with the three answer buttons under it.
+   COLOUR and TYPE: monastic maroon field, saffron accent, white page; Noto Serif Tibetan + Inter.
+   LAYOUT: transcript column left, commitments, term card and book citations right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#1b1214);--ink:light-dark(#22191a,#f1e9e6);--muted:light-dark(#6d6062,#b9aaa7);
+--maroon:#6e1f24;--maroonDeep:#4a1216;--saffron:#e3a23b;--line:light-dark(#e6dfdc,#3a2a2c);--card:light-dark(#fff,#251a1c);--you:light-dark(#fdf3e2,#3a2a18);--ok:light-dark(#1f6b4a,#7fd1a8);--bad:light-dark(#a2302e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.bo{font-family:"Noto Serif Tibetan",serif;line-height:1.9}
+header{background:var(--maroon);color:#fff;padding:22px max(4vw,16px) 18px}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:600}
+header h1 .bo{font-size:.9em;margin-inline-end:.4em}
+header p{margin:6px 0 0;color:#f3d9c9;max-width:70ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.modes button{background:transparent;color:#fff;border:1px solid #c98a6e;border-radius:999px;padding:8px 16px;font:inherit;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--saffron);color:#2b1406;border-color:var(--saffron);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+#log{display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:62vh;overflow-y:auto;padding:4px 2px 8px}
+.strip{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--maroon);border-radius:4px;padding:10px 14px}
+.strip.you{background:var(--you);border-inline-start-color:var(--saffron);align-self:flex-end;max-width:92%}
+.strip.sys{border-inline-start-color:var(--line);color:var(--muted);font-size:14px}
+.strip .bo{font-size:19px}
+.strip .en{color:var(--muted);font-size:14px;margin-top:2px}
+.strip.end{border-inline-start-color:var(--ok)}
+.who{font-size:12px;color:var(--muted);text-transform:none;margin-bottom:2px}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.answers button{min-height:64px;border-radius:6px;border:2px solid var(--maroon);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;padding:6px}
+.answers button .bo{display:block;font-size:22px;line-height:1.5}
+.answers button small{color:var(--muted)}
+.answers button:hover:not(:disabled){background:var(--maroon);color:#fff}.answers button:hover:not(:disabled) small{color:#f3d9c9}
+.answers button:disabled{opacity:.4;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:16px}
+.panel h2{font-size:16px;margin:0 0 8px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=text]{font:16px "Noto Serif Tibetan",Inter,serif;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:4px 8px;flex:1 1 160px}
+label.neg{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);min-height:44px}
+.go{background:var(--maroon);color:#fff;border:0;border-radius:6px;min-height:44px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+.ghost{background:transparent;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
+:root:not([data-theme=light]) .ghost{color:light-dark(var(--maroon),#f0b9a4);border-color:light-dark(var(--maroon),#f0b9a4)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+ul.c{list-style:none;margin:0;padding:0}ul.c li{padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}ul.c li .bo{font-size:16px}
+ul.c li.flag{color:var(--bad)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer;font:inherit;font-size:14px}.tabs button[aria-pressed=true]{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-size:14px}details .bo{font-size:16px}
+.term .bo{font-size:20px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;background:transparent;color:var(--ink);cursor:pointer;min-height:32px}
+.score{font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.strip{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="bo">རྩོད་གྲྭ།</span>Debate courtyard</h1>
+  <p>Practise the Collected Topics against a reasoning engine built from <span class="bo">བསྡུས་པ་ཆེ་འབྲིང་ཆུང་གསུམ།</span> It knows colours, established bases and the kinds of phenomena (88 terms so far), and it answers only what it can prove.</p>
+  <div class="modes" role="group" aria-label="Mode">
+    <button data-mode="assert" aria-pressed="true">You assert a pervasion</button>
+    <button data-mode="drill" aria-pressed="false">The engine challenges you</button>
+    <button data-mode="posit" aria-pressed="false">You challenge the engine</button>
+  </div>
+</header>
+<main>
+  <section aria-label="Debate">
+    <div id="log" aria-live="polite"></div>
+    <div class="answers" id="answers">
+      <button data-a="འདོད"><span class="bo">འདོད།</span><small>I accept</small></button>
+      <button data-a="རྟགས་མ་གྲུབ"><span class="bo">རྟགས་མ་གྲུབ།</span><small>Reason not established</small></button>
+      <button data-a="མ་ཁྱབ"><span class="bo">མ་ཁྱབ།</span><small>No pervasion</small></button>
+    </div>
+    <div class="panel" id="compose"></div>
+    <p class="score" id="score"></p>
+  </section>
+  <aside>
+    <div class="panel"><h2>Commitments</h2>
+      <div class="tabs" role="group"><button data-side="you" aria-pressed="true">Yours</button><button data-side="bot" aria-pressed="false">The engine's</button></div>
+      <ul class="c" id="commits"></ul>
+    </div>
+    <div class="panel term" id="term"><h2>Term</h2><p class="hint">Pick a term in the boxes, or tap one in a move, to see its definition, divisions and source.</p></div>
+    <div class="panel"><h2>From the book</h2><div id="cites"><p class="hint">Related debates from the textbook appear here as you go.</p></div></div>
+  </aside>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const E = window.DebateEngine;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let kb, debates = [], cites = {}, D, mode = 'assert', side = 'you';
+const $ = id => document.getElementById(id);
+const log = $('log');
+function strip(who, bo, en, cls) {
+  const d = document.createElement('div');
+  d.className = 'strip ' + (cls || (who === 'you' ? 'you' : ''));
+  d.innerHTML = `<div class="who">${who === 'you' ? 'You' : who === 'sys' ? '' : 'Engine'}</div>` + (bo ? `<div class="bo">${esc(bo)}</div>` : '') + (en ? `<div class="en">${esc(en)}</div>` : '');
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function show(msgs) { for (const m of msgs) { strip('bot', m.bo, m.en, m.end ? 'end' : ''); if (m.q) cite(m.q); } refresh(); }
+function refresh() {
+  const open = mode !== 'posit' && D && !D.over && D.stack.length;
+  document.querySelectorAll('#answers button').forEach(b => b.disabled = !open);
+  const L = D ? D.commit[side] : [];
+  $('commits').innerHTML = L.length ? L.map(c => {
+    const bo = c.type === 'perv' ? `${kb.label(c.r)} ཡིན་ན་ ${kb.label(c.p)} ${c.neg ? 'མ་' : ''}ཡིན་པས་ཁྱབ།` : `${kb.label(c.s)} ${kb.label(c.p)} ${c.neg ? 'མ་' : ''}ཡིན།`;
+    const en = c.type === 'perv' ? `whatever is ${kb.en(c.r)} is ${c.neg ? 'not ' : ''}${kb.en(c.p)}` : `${kb.en(c.s)} is ${c.neg ? 'not ' : ''}${kb.en(c.p)}`;
+    const truth = c.type === 'perv' ? kb.pervades(c.r, c.p, c.neg).v : kb.isA(c.s, c.p, c.neg).v;
+    return `<li class="${truth === 'no' ? 'flag' : ''}"><span class="bo">${esc(bo)}</span><br>${esc(en)}${truth === 'no' ? ' (false)' : ''}</li>`;
+  }).join('') : '<li class="hint">Nothing accepted yet.</li>';
+  $('score').textContent = D ? `Rounds won: you ${D.score.you}, engine ${D.score.bot}` : '';
+}
+// citations: book debates that mention the subject and predicate
+function cite(q) {
+  const labs = [q.s, q.p, q.r].filter(Boolean).map(id => kb.label(id));
+  const hits = debates.map(d => ({ d, n: labs.filter(l => d.text.includes(l)).length + (d.text.includes(labs[0]) ? 1 : 0) })).filter(h => h.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3);
+  $('cites').innerHTML = hits.length ? hits.map(h => `<details><summary>${esc(h.d.id)} · ${esc(h.d.topic)} · ${h.d.section === 'refutation' ? 'refuting others' : 'dispelling objections'}</summary><div class="bo">${esc(h.d.text)}</div></details>`).join('') : '<p class="hint">No debate in the book uses these exact terms together.</p>';
+}
+function termCard(id) {
+  const t = kb.terms[id]; if (!t) return;
+  const kids = (kb.children[id] || []);
+  const ex = Object.keys(kb.terms).filter(x => kb.terms[x].kind === 'instance' && kb.isA(x, id).v === 'yes').slice(0, 8);
+  const src = (t.source || []).map(p => cites[p] ? `<details><summary>Source ${esc(p)} · ${esc(cites[p].topic)}</summary><div class="bo">${esc(cites[p].text)}</div></details>` : '').join('');
+  $('term').innerHTML = `<h2>Term</h2><div class="bo">${esc(t.bo)}</div><div>${esc(t.en)}${t.kind === 'instance' ? ' (illustration)' : ''}</div>`
+    + (t.definition ? `<p><b>Definition</b> <span class="bo">${esc(t.definition)}</span></p>` : '')
+    + (t.parents.length ? `<div>Is a</div><div class="chips">${t.parents.map(p => chip(p)).join('')}</div>` : '')
+    + (kids.length ? `<div>Divisions</div><div class="chips">${kids.map(chip).join('')}</div>` : '')
+    + (ex.length && t.kind !== 'instance' ? `<div>Illustrations</div><div class="chips">${ex.map(chip).join('')}</div>` : '')
+    + (t.aliases.length ? `<p class="hint">Equivalents: <span class="bo">${esc(t.aliases.join('། '))}</span></p>` : '') + src;
+}
+const chip = id => `<button class="chip bo" data-term="${esc(id)}" title="${esc(kb.en(id))}">${esc(kb.label(id))}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-term]'); if (b) termCard(b.dataset.term); });
+function options(filter) {
+  const ids = Object.keys(kb.terms).filter(filter || (() => true)).sort((a, b) => kb.en(a).localeCompare(kb.en(b)));
+  return '<option value="">…</option>' + ids.map(id => `<option value="${esc(id)}">${esc(kb.label(id))} · ${esc(kb.en(id))}</option>`).join('');
+}
+function compose() {
+  const c = $('compose');
+  const cls = x => kb.terms[x].kind === 'class';
+  if (mode === 'assert') {
+    c.innerHTML = `<h2>State a pervasion</h2><div class="row"><select id="r" aria-label="Whatever is">${options(cls)}</select><span class="bo">ཡིན་ན་</span><select id="p" aria-label="is">${options(cls)}</select><label class="neg"><input type="checkbox" id="pn"> <span class="bo">མ་</span> not</label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="free" placeholder="ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།"><button class="go" id="send">Assert</button><button class="ghost" id="ex">Example</button></div>
+    <p class="hint">Use the boxes or type in Tibetan. If your pervasion has a counterexample, the engine will press it, and you answer with the three buttons.</p>`;
+    $('ex').onclick = () => { $('free').value = 'ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།'; };
+    $('send').onclick = () => {
+      let r = $('r').value, p = $('p').value, pn = $('pn').checked, said;
+      const f = $('free').value.trim();
+      if (f) { const q = E.parse(kb, f); if (q.type !== 'pervasion' || !q.r || !q.p) return strip('sys', '', unknownMsg(q)); r = q.r; p = q.p; pn = q.pneg; said = f; }
+      if (!r || !p) return strip('sys', '', 'Choose both terms first.');
+      D = new E.Debate(kb);
+      strip('you', said || `${kb.label(r)} ཡིན་ན་ ${kb.label(p)} ${pn ? 'མ་' : ''}ཡིན་པས་ཁྱབ།`, `Whatever is ${kb.en(r)} is ${pn ? 'not ' : ''}${kb.en(p)}.`);
+      show(D.youClaim(r, p, pn)); termCard(r);
+    };
+  } else if (mode === 'drill') {
+    c.innerHTML = `<h2>Drill</h2><div class="row"><button class="go" id="next">New consequence</button></div><p class="hint">The engine posits a consequence. Answer with the three buttons. Wrong answers get pressed, as in the courtyard.</p>`;
+    $('next').onclick = () => { D = new E.Debate(kb); const q = E.randomQ(kb); show(D.challenge(q)); termCard(q.s); };
+  } else {
+    c.innerHTML = `<h2>Posit a consequence</h2><div class="row"><select id="s" aria-label="Subject">${options()}</select><span class="bo">ཆོས་ཅན།</span></div>
+    <div class="row" style="margin-top:6px"><select id="p" aria-label="Predicate">${options(cls)}</select><label class="neg"><input type="checkbox" id="pn"> <span class="bo">མ་</span> not</label><span class="bo">ཡིན་པར་ཐལ།</span></div>
+    <div class="row" style="margin-top:6px"><select id="r" aria-label="Reason">${options(cls)}</select><span class="bo">ཡིན་པའི་ཕྱིར།</span></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="free" placeholder="བུམ་པ་ཆོས་ཅན། རྟག་པ་ཡིན་པར་ཐལ། ཡོད་པ་ཡིན་པའི་ཕྱིར།"><button class="go" id="send">Posit</button><button class="ghost" id="ex">Example</button></div>
+    <p class="hint">The engine answers with one of the three replies and shows why. It keeps track of everything it has accepted.</p>`;
+    D = D && D.isPosit ? D : Object.assign(new E.Debate(kb), { isPosit: true });
+    $('ex').onclick = () => { $('free').value = 'སྤྲིན་དཀར་པོའི་ཁ་དོག་ཆོས་ཅན། ཡན་ལག་གི་ཁ་དོག་ཡིན་པར་ཐལ། ཁ་དོག་ཡིན་པའི་ཕྱིར།'; };
+    $('send').onclick = () => {
+      let q = { s: $('s').value, p: $('p').value, pneg: $('pn').checked, r: $('r').value }, said;
+      const f = $('free').value.trim();
+      if (f) { const x = E.parse(kb, f); if (x.type !== 'consequence' || !x.s || !x.p || !x.r || x.s === 'PREV') return strip('sys', '', unknownMsg(x)); q = x; said = f; }
+      if (!q.s || !q.p || !q.r) return strip('sys', '', 'Choose subject, predicate and reason.');
+      strip('you', said || E.fmtQ(kb, q), E.fmtQen(kb, q));
+      const a = E.botAnswer(kb, q);
+      if (a.ev.answer === E.ANS.ACCEPT) D.commitTo('bot', { type: 'thesis', s: q.s, p: q.p, neg: !!q.pneg });
+      if (a.ev.answer === E.ANS.NOT_EST) D.commitTo('bot', { type: 'thesis', s: q.s, p: q.r, neg: !q.rneg });
+      if (a.ev.answer === E.ANS.NO_PERV) D.commitTo('bot', { type: 'thesis', s: q.s, p: q.r, neg: !!q.rneg });
+      strip('bot', a.bo, a.en); cite(q); termCard(q.s); refresh();
+    };
+  }
+}
+function unknownMsg(q) {
+  if (q.type === 'unparsed') return 'I could not read that. Use the pattern shown in the box, or pick the terms from the lists.';
+  const miss = Object.entries(q.raw || {}).filter(([k, v]) => v && !q[k]).map(([, v]) => v);
+  return miss.length ? `These terms are not in the knowledge base yet: ${miss.join(', ')}. Pick from the lists to see what it knows.` : 'Please give all the parts of the statement.';
+}
+document.querySelectorAll('#answers button').forEach(b => b.onclick = () => {
+  strip('you', b.dataset.a + '།', b.querySelector('small').textContent);
+  show(D.youAnswer(b.dataset.a));
+});
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode; document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  D = null; log.innerHTML = ''; intro(); compose(); refresh();
+});
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { side = b.dataset.side; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); refresh(); });
+function intro() {
+  const t = { assert: ['ཁྱོད་ཀྱི་འདོད་པ་ཅི།', 'State a pervasion, such as "whatever is a colour is red". If it has a counterexample, I will press it.'],
+    drill: ['དྷཱིཿ', 'Press "New consequence" and answer it.'], posit: ['ཆོས་ཅན་བཟུང་།', 'Posit a consequence and I will answer it.'] }[mode];
+  strip('bot', t[0], t[1]);
+}
+Promise.all(['ontology.json', 'debates.json', 'cites.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d, c]) => {
+  kb = new E.KB(o); debates = d; cites = c; intro(); compose(); refresh();
+}).catch(err => strip('sys', '', 'Could not load the knowledge base: ' + err.message));
+}
+</script>
+</body>
+</html>

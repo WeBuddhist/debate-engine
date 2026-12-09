@@ -1,0 +1,102 @@
+[
+ {
+  "topic_id": "t01",
+  "tier": "small",
+  "title": "ཁ་དོག་དཀར་དམར་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t02",
+  "tier": "small",
+  "title": "གཞི་གྲུབ་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t03",
+  "tier": "small",
+  "title": "ལྡོག་པ་ངོས་འཛིན་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t04",
+  "tier": "small",
+  "title": "རྫས་ལྡོག་གི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t05",
+  "tier": "small",
+  "title": "འགལ་བའི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t06",
+  "tier": "small",
+  "title": "འབྲེལ་བའི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t07",
+  "tier": "small",
+  "title": "གཅིག་དང་ཐ་དད་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t08",
+  "tier": "small",
+  "title": "སྤྱི་དང་བྱེ་བྲག་གི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t09",
+  "tier": "middle",
+  "title": "མཚན་མཚོན་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t10",
+  "tier": "middle",
+  "title": "རྒྱུ་འབྲས་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t11",
+  "tier": "middle",
+  "title": "དུས་གསུམ་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t12",
+  "tier": "middle",
+  "title": "ཡོད་རྟོགས་མེད་རྟོགས་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t13",
+  "tier": "middle",
+  "title": "ཡིན་ལོག་མིན་ལོག་གི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t14",
+  "tier": "middle",
+  "title": "རྗེས་སུ་འགྲོ་ལྡོག་གི་རྣམ་གཞག"
+ },
+ {
+  "topic_id": "t15",
+  "tier": "great",
+  "title": "དགག་གཞིའི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t16",
+  "tier": "great",
+  "title": "བརྩི་ཚུལ་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t17",
+  "tier": "great",
+  "title": "སྔ་བཙན་སོགས་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t18",
+  "tier": "great",
+  "title": "སྐོར་འབེབས་ཀྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t19",
+  "tier": "great",
+  "title": "ཐལ་འགྱུར་གྱི་རྣམ་གཞག །"
+ },
+ {
+  "topic_id": "t20",
+  "tier": "great",
+  "title": "ལྟ་བ་དབུ་མར་འཇུག་ཚུལ།"
+ }
+]
