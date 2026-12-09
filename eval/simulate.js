@@ -37,8 +37,8 @@ for (let i = 0; i < N; i++) {
     let out; try { out = D.input(text); } catch (e) { bad = 'throws: ' + e.message; return; }
     for (const m of out) {
       log.push('BOT ' + m.bo + ' | ' + m.en);
-      if (/undefined|\[object|NaN/.test(m.bo + m.en)) bad = bad || 'garbled text';
-      if (m.bo && !/^(མ་གྲུབ་ན།|འདོད་ན།|ལེགས།|བདེན།|ཐེ་ཚོམ།)$/.test(m.bo)) { said[m.bo] = (said[m.bo] || 0) + 1; if (said[m.bo] >= 3) bad = bad || 'same line 3 times'; }
+      if (/undefined|\[object|NaN|not: not/.test(m.bo + m.en)) bad = bad || 'garbled text';
+      if (m.bo && !/^(མ་གྲུབ་ན།|འདོད་ན།|ལེགས།|བདེན།|ཐེ་ཚོམ།|འདོད།|མ་ཁྱབ།|རྟགས་མ་གྲུབ།)$/.test(m.bo)) { said[m.bo] = (said[m.bo] || 0) + 1; if (said[m.bo] >= 3) bad = bad || 'same line 3 times'; }
       if (m.q && JSON.stringify(m.q.r) === JSON.stringify(m.q.p)) bad = bad || 'proves a thing by itself';
     }
   };
@@ -57,8 +57,15 @@ for (let i = 0; i < N; i++) {
     while (!bad && !D.over) {
       if (++turns > MAX) { bad = 'too long'; break; }
       if (D.newTerm) { run(kb.label(pick(ids))); continue; }
-      const z = rnd();
-      run(z < 0.1 ? 'འདོད' : z < 0.2 ? 'ཁ་ཕོར་' + Math.floor(rnd() * 5) : cx && z < 0.2 + skill * 0.5 ? kb.label(cx) : kb.label(pick(ids)));
+      const z = rnd(), C = (S, P, R) => `${S}་ཆོས་ཅན། ${P}་པར་ཐལ། ${R}་པའི་ཕྱིར།`;
+      if (z < 0.05) { run('འདོད'); continue; }
+      if (z < 0.1) { run('ཁ་ཕོར་' + Math.floor(rnd() * 5)); continue; }
+      if (z < 0.12) { run('ཕམ'); continue; }
+      const s = cx && rnd() < skill ? cx : pick(ids), S = kb.label(s), w = rnd();
+      if (!pos || w < 0.3) run(S); // just a subject
+      else if (w < 0.5) run(C(S, kb.predBo(pos.r), S + '་ཡིན')); // prove the reason
+      else if (w < 0.75) run(C(S, kb.predBo(pos.p), kb.predBo(pos.r))); // the root consequence
+      else run(C(S, kb.predBo(pos.p.k === 'not' ? pos.p.p : { k: 'not', p: pos.p }), S + '་ཡིན')); // press the contradiction
     }
     if (bad) { fail(bad, log); continue; }
     rounds++; turnsTot += turns; ends[D.over] = (ends[D.over] || 0) + 1; opp[D.over] = (opp[D.over] || 0) + 1;

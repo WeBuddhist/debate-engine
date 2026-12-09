@@ -38,6 +38,7 @@ summary{cursor:pointer}
 input[type=text]{font:17px "Noto Serif Tibetan",Inter,serif;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 10px;flex:1 1 180px}
 label.neg{display:flex;gap:6px;align-items:center;min-height:44px;color:var(--muted)}
 label.neg input{width:20px;height:20px}
+.tog{background:var(--bg);border:1px dashed var(--maroon);border-radius:8px;color:inherit;font-family:"Noto Serif Tibetan",serif;font-size:17px;line-height:1.6;min-height:44px;padding:0 8px;cursor:pointer;white-space:nowrap}.tog.on{background:#f3e3e1;border-style:solid}
 .go{background:var(--maroonBg);color:#fff;border:0;border-radius:8px;min-height:46px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer}
 .link{background:none;border:0;color:var(--maroon);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;min-height:32px}
 .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -111,9 +112,9 @@ function cite(q) {
   const hits = debates.map(d => ({ d, n: labs.filter(l => d.text.includes(l)).length })).filter(h => h.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2);
   return hits.map(h => `<details><summary>From the book: ${esc(h.d.id)} · ${esc(h.d.topic)}</summary><div class="bo">${esc(h.d.text)}</div></details>`).join('');
 }
-let reviewed = 0;
+let reviewed = 0, prove = null;
 function show(out) {
-  for (const m of out) { const d = msg('bot', m.bo, m.en, m); if (m.end) review(d); }
+  for (const m of out) { prove = m.prove || null; const d = msg('bot', m.bo, m.en, m); if (m.end) { review(d); fresh = true; } }
   next();
 }
 // after a round: each of your answers on two axes, textbook truth and consistency with what you held
@@ -125,7 +126,7 @@ function review(d) {
 // what goes under the last turn: answer buttons while a consequence is open, otherwise the composer
 function next() {
   chat.querySelectorAll('.slot').forEach(n => n.remove());
-  if (!arena) arenaPicker(); else if (D.newTerm) kindBox(); else if (D.waiting()) answers(); else if (D.botHolds && !D.over) attackBox(); else composer();
+  if (!arena) arenaPicker(); else if (D.newTerm) kindBox(); else if (D.waiting()) answers(); else if (D.botHolds && !D.over) attackBox(); else if (fresh && !D.awaitCounter) { if (!newRound()) composer(); } else composer();
 }
 // pick a section of the book first: it limits the terms and the opponent's positions
 function arenaPicker() {
@@ -137,15 +138,15 @@ function arenaPicker() {
 function setArena(a) {
   arena = a || { all: true, title: 'ཡོངས་རྫོགས།', common: [] };
   pool = a ? allPool.filter(x => a.vocab.has(kb.ext(x.id))) : allPool;
-  D = new E.Debate(kb);
+  D = new E.Debate(kb); fresh = true;
   msg('you', arena.title, a ? '' : 'All sections');
   next();
 }
-function opponentStarts() { msg('you', 'ཁྱེད་རང་ནས་འགོ་ཚུགས།', 'You start'); show(D.botOpens(debates, Math.random, arena.all ? null : arena)); }
+// a new round: the opponent opens two times in three, at random
+let fresh = false;
+function newRound() { fresh = false; if (Math.random() < 2 / 3) { show(D.botOpens(debates, Math.random, arena.all ? null : arena)); return true; } msg('bot', 'ཁྱེད་རང་གིས་འགོ་ཚུགས།', 'You open this round.'); return false; }
 function links(d) {
-  d.insertAdjacentHTML('afterbegin', `<div class="row opprow"><button class="ghost" id="opp"><span class="bo">ཁྱེད་རང་ནས་འགོ་ཚུགས།</span> Opponent starts</button></div>`);
   d.insertAdjacentHTML('beforeend', `<div class="row"><button class="link" id="sec">Change section</button></div>`);
-  d.querySelector('#opp').onclick = () => { d.remove(); opponentStarts(); };
   d.querySelector('#sec').onclick = () => { d.remove(); arena = null; next(); };
 }
 // a new example: say what kind of thing it is (a class from the list)
@@ -157,18 +158,67 @@ function kindBox() {
   picker(c, id => { d.remove(); msg('you', J(kb.label(id), 'ཡིན།'), enOf(id)); show(D.input(kb.label(id))); });
   c.focus();
 }
-// the opponent holds a pervasion: you name a counterexample
+// the opponent holds a pervasion: you challenge it with consequences (its reason and predicate are filled in)
 function attackBox() {
   const d = document.createElement('div'); d.className = 'slot card';
-  d.innerHTML = `<div class="row"><input type="text" id="s" placeholder="བུམ་པ" aria-label="Counterexample"><span class="bo">ཆོས་ཅན།</span><button class="go" id="gos">Send</button></div>
-    <div class="row"><button class="link" id="acc">I accept your pervasion</button></div>`;
-  add(d);
-  const c = d.querySelector('#s');
-  const send = id => { id = id || termOf(c); const txt = id ? kb.label(id) : c.value.trim(); if (!txt) return;
-    d.remove(); msg('you', J(txt, 'ཆོས་ཅན།'), id ? enOf(id) : ''); show(D.input(txt)); };
-  picker(c, send);
-  d.querySelector('#gos').onclick = () => send(); c.onkeydown = e => { if (e.key === 'Enter') send(); };
+  const pos = D.botHolds, un = x => x.k === 'not' ? [x.p.t, true] : [x.t, false];
+  const [r, rn] = un(pos.r), [p, pn] = un(pos.p);
+  build(d, 'cons', prove ? { s: prove.s, p: un(prove.p)[0], pn: un(prove.p)[1] } : { r, rn, p, pn });
+  d.insertAdjacentHTML('beforeend', `<div class="row"><button class="link" id="acc">I accept your pervasion</button><button class="link" id="gu">I give up</button></div>`);
   d.querySelector('#acc').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept your pervasion'); show(D.input('འདོད')); };
+  d.querySelector('#gu').onclick = () => { d.remove(); msg('you', 'ཕམ།', 'I give up'); show(D.input('ཕམ')); };
+}
+// examples that fit the section: a class, one of its divisions, and something under it
+function sample() {
+  const cls = (arena && arena.common.length ? arena.common : pool.slice(0, 400)).map(x => kb.ext(x.id)).filter(id => (kb.kids[id] || []).length);
+  if (!cls.length) return { s: 'pot', p: 'permanent', r: 'existent' };
+  const r = cls[Math.floor(Math.random() * cls.length)], ks = kb.kids[r], p = ks[Math.floor(Math.random() * ks.length)];
+  return { r, p, s: under(ks[Math.floor(Math.random() * ks.length)]) || p };
+}
+function under(c) { const xs = pool.filter(x => !x.alias && x.id !== c && kb.anc(x.id)[c]); return xs.length ? xs[Math.floor(Math.random() * xs.length)].id : null; }
+const lab = id => id && kb.t[id] ? kb.label(id) : '';
+// the statement builder: a pervasion (R ཡིན་ན P ཡིན་པས་ཁྱབ) or a consequence (S ཆོས་ཅན། P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།);
+// each ཡིན can be turned into མ་ཡིན with a tap
+function build(d, mode, pre) {
+  const ex = sample(); pre = pre || {};
+  const tog = (id, on, a, b) => `<button type="button" class="tog bo${on ? ' on' : ''}" id="${id}" data-a="${a}" data-b="${b}">${on ? b : a}</button>`;
+  const inp = (id, ph, val, aria) => `<input type="text" id="${id}" placeholder="${esc(ph)}" value="${esc(val || '')}" aria-label="${aria}">`;
+  d.innerHTML = (mode === 'cons'
+    ? `<div class="row">${inp('s', lab(ex.s), lab(pre.s), 'Subject')}<span class="bo">ཆོས་ཅན།</span></div>
+       <div class="row">${inp('p', lab(ex.p), lab(pre.p), 'Predicate')}${tog('pn', pre.pn, 'ཡིན་པར་ཐལ།', 'མ་ཡིན་པར་ཐལ།')}</div>
+       <div class="row">${inp('r', lab(ex.r), lab(pre.r), 'Reason')}${tog('rn', pre.rn, 'ཡིན་པའི་ཕྱིར།', 'མ་ཡིན་པའི་ཕྱིར།')}</div>`
+    : `<div class="row">${inp('r', lab(ex.r), '', 'Whatever is')}${tog('rn', false, 'ཡིན་ན་', 'མ་ཡིན་ན་')}</div>
+       <div class="row">${inp('p', lab(ex.p), '', 'is')}${tog('pn', false, 'ཡིན་པས་ཁྱབ།', 'མ་ཡིན་པས་ཁྱབ།')}</div>`)
+    + `<div class="row"><button class="go" id="go">${mode === 'cons' ? 'Send' : 'State it'}</button>${D.botHolds ? '' : `<button class="link" id="sw">${mode === 'cons' ? 'Pervasion instead' : 'Consequence instead'}</button><button class="link" id="type">Type it</button>`}</div>`;
+  add(d);
+  d.querySelectorAll('.tog').forEach(t => t.onclick = () => { t.classList.toggle('on'); t.textContent = t.classList.contains('on') ? t.dataset.b : t.dataset.a; });
+  const S = d.querySelector('#s'), P = d.querySelector('#p'), R = d.querySelector('#r'), on = id => d.querySelector('#' + id).classList.contains('on');
+  [S, P, R].forEach(x => { if (x && x.value) { const id = kb.lookup(x.value); if (id) { x.dataset.id = id; x.classList.add('picked'); } } });
+  // the examples follow the subject: once you pick one, the reason and predicate hints come from what it is
+  if (S) picker(S, id => { const e = kb.t[kb.ext(id)], par = e && e.parents[0];
+    if (par) { R.placeholder = lab(par); const sib = (kb.kids[par] || []).filter(k => !kb.anc(id)[k] && k !== kb.ext(id)); P.placeholder = lab(sib.length ? sib[Math.floor(Math.random() * sib.length)] : (kb.t[par].parents[0] || par)); }
+    (P.value ? R : P).focus(); });
+  picker(P, () => (mode === 'cons' ? R : null) && R.focus()); picker(R, () => mode !== 'cons' && P.focus());
+  d.querySelector('#go').onclick = () => {
+    const s = S && termOf(S), p = termOf(P), r = termOf(R);
+    if ((S && !s && !S.value.trim()) || !p || !r) { if (!d.querySelector('.hint')) d.insertAdjacentHTML('beforeend', '<p class="hint">Type a few letters in each box and tap a match.</p>'); return; }
+    const pm = on('pn') ? 'མ་' : '', rm = on('rn') ? 'མ་' : '';
+    const text = mode === 'cons'
+      ? `${s ? kb.label(s) : S.value.trim()}་ཆོས་ཅན། ${kb.label(p)}་${pm}ཡིན་པར་ཐལ། ${kb.label(r)}་${rm}ཡིན་པའི་ཕྱིར།`
+      : `${kb.label(r)}་${rm}ཡིན་ན་${kb.label(p)}་${pm}ཡིན་པས་ཁྱབ།`;
+    const en = mode === 'cons'
+      ? `${s ? enOf(s) : S.value.trim()}: it follows that it is ${pm ? 'not ' : ''}${enOf(p)}, because it is ${rm ? 'not ' : ''}${enOf(r)}.`
+      : `Whatever is ${rm ? 'not ' : ''}${enOf(r)} is ${pm ? 'not ' : ''}${enOf(p)}.`;
+    d.remove(); msg('you', text, en); show(D.input(text));
+  };
+  const sw = d.querySelector('#sw'); if (sw) sw.onclick = () => { d.innerHTML = ''; build(d, mode === 'cons' ? 'perv' : 'cons'); links(d); };
+  const ty = d.querySelector('#type'); if (ty) ty.onclick = () => {
+    d.innerHTML = `<div class="row"><input type="text" id="t" placeholder="${esc(lab(ex.s))}་ཆོས་ཅན། ${esc(lab(ex.p))}་ཡིན་པར་ཐལ། ${esc(lab(ex.r))}་ཡིན་པའི་ཕྱིར།" aria-label="Consequence"><button class="go" id="go2">Send</button></div>
+      <p class="hint">A consequence, a pervasion (… ཡིན་ན / མ་ཡིན་ན / ཡོད་ན …), or a single term to look it up.</p>`;
+    const t = d.querySelector('#t'); t.focus();
+    const send = () => { const v = t.value.trim(); if (!v) return; d.remove(); msg('you', v, ''); show(D.input(v)); };
+    d.querySelector('#go2').onclick = send; t.onkeydown = e => { if (e.key === 'Enter') send(); };
+  };
 }
 const J = (a, b) => /[།་]$/.test(a) ? a + b : a + '་' + b;
 function answers() {
@@ -192,24 +242,7 @@ function composer() {
     d.querySelector('#back').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept'); show(D.input('འདོད')); };
     return;
   }
-  d.innerHTML = `<div class="row"><input type="text" id="r" placeholder="ཁ་དོག" aria-label="Whatever is"><span class="bo">ཡིན་ན་</span></div>
-    <div class="row"><input type="text" id="p" placeholder="དམར་པོ" aria-label="is"><label class="neg"><input type="checkbox" id="n"><span class="bo">མ་</span></label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
-    <div class="row"><button class="go" id="go">State it</button><button class="link" id="type">Type a consequence instead</button></div>`;
-  add(d); links(d);
-  picker(d.querySelector('#r'), () => d.querySelector('#p').focus()); picker(d.querySelector('#p'));
-  d.querySelector('#go').onclick = () => {
-    const r = termOf(d.querySelector('#r')), p = termOf(d.querySelector('#p')), n = d.querySelector('#n').checked;
-    if (!r || !p) { d.querySelector('.row:last-child').insertAdjacentHTML('afterend', '<p class="hint">Type a few letters in each box and tap a match.</p>'); return; }
-    const text = `${kb.label(r)}་ཡིན་ན་${kb.label(p)}་${n ? 'མ་' : ''}ཡིན་པས་ཁྱབ།`;
-    d.remove(); msg('you', text, `Whatever is ${enOf(r)} is ${n ? 'not ' : ''}${enOf(p)}.`); show(D.input(text));
-  };
-  d.querySelector('#type').onclick = () => {
-    d.innerHTML = `<div class="row"><input type="text" id="t" placeholder="བུམ་པ་ཆོས་ཅན། རྟག་པ་ཡིན་པར་ཐལ། ཡོད་པ་ཡིན་པའི་ཕྱིར།" aria-label="Consequence"><button class="go" id="go2">Send</button></div>
-      <p class="hint">Write a consequence, a pervasion, or a single term to look it up.</p>`;
-    const t = d.querySelector('#t'); t.focus();
-    const send = () => { const v = t.value.trim(); if (!v) return; d.remove(); msg('you', v, ''); show(D.input(v)); };
-    d.querySelector('#go2').onclick = send; t.onkeydown = e => { if (e.key === 'Enter') send(); };
-  };
+  build(d, 'perv'); links(d);
 }
 Promise.all(['ontology.json', 'debates.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d]) => {
   kb = new E.KB(o); debates = d; D = new E.Debate(kb);

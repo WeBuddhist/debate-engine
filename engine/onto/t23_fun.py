@@ -31,3 +31,8 @@ i('fun_text_shape','དཔེ་ཆའི་དབྱིབས','the shape of a 
 i('fun_sleepy','དགེ་ཕྲུག་གི་གཉིད་ཀྱི་སེམས','a young monk\'s sleepy mind',['mind'])
 i('fun_sun_warm','ཉི་མའི་དྲོད','the warmth of the sun',['heat'])
 i('fun_winter','དགུན་ཁའི་གྲང་ངར','the winter cold',['cold'])
+# lookalike traps: the name holds a colour, but the thing is an animal or a pillar, not a colour
+i('fun_black_dog','ཁྱི་ནག་པོ','a black dog',['animal'])
+i('fun_red_pillar','ཀ་བ་དམར་པོ','a red pillar',['ext_matter'])
+i('fun_yellow_hat','ཞྭ་མོ་སེར་པོ','a yellow hat',['ext_matter'])
+i('fun_blue_cup','ཇ་ཕོར་སྔོན་པོ','a blue tea cup',['ext_matter'])

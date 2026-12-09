@@ -7139,6 +7139,74 @@
 "self_is": []
 },
 {
+"id": "fun_black_dog",
+"bo": "ཁྱི་ནག་པོ",
+"en": "a black dog",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
+"self_is": []
+},
+{
+"id": "fun_red_pillar",
+"bo": "ཀ་བ་དམར་པོ",
+"en": "a red pillar",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
+"self_is": []
+},
+{
+"id": "fun_yellow_hat",
+"bo": "ཞྭ་མོ་སེར་པོ",
+"en": "a yellow hat",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
+"self_is": []
+},
+{
+"id": "fun_blue_cup",
+"bo": "ཇ་ཕོར་སྔོན་པོ",
+"en": "a blue tea cup",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
+"self_is": []
+},
+{
 "id": "perception",
 "bo": "མངོན་སུམ",
 "en": "direct perceiver",

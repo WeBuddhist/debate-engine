@@ -524,6 +524,8 @@
     }
     m = t.match(/^(.+?)(?:་)?ཡིན་?ན[་\s]*(.+?)(?:པས|བས|ས)་?ཁྱབ/);
     if (m) { const r = this.parsePred(m[1] + '་ཡིན'), p = this.parsePred(m[2]); return { type: 'pervasion', r, p, raw: { r: m[1], p: m[2] } }; }
+    m = t.match(/^(ཡོད|མེད)་?ན[་\s]*(.+?)(?:པས|བས|ས)་?ཁྱབ/); // ཡོད་ན་ཤེས་བྱ་ཡིན་པས་ཁྱབ: whatever exists
+    if (m) { const r = this.parsePred(m[1] === 'ཡོད' ? 'ཡོད་པ་ཡིན' : 'ཡོད་པ་མ་ཡིན'), p = this.parsePred(m[2]); return { type: 'pervasion', r, p, raw: { r: m[1], p: m[2] } }; }
     const term = this.lookup(t);
     if (term) return { type: 'term', id: term };
     return { type: 'unparsed' };
@@ -533,7 +535,7 @@
   KB.prototype.predBo = function (p) {
     const L = x => x === 'SELF' ? 'ཁྱོད' : this.label(x);
     switch (p.k) {
-      case 'not': { const inner = this.predBo(p.p); return inner.endsWith('ཡིན') ? inner.replace(/ཡིན$/, 'མ་ཡིན') : inner.replace(/ཡོད$/, 'མེད'); }
+      case 'not': { const inner = this.predBo(p.p); if (/(མ་ཡིན|མེད)$/.test(inner)) return inner + '་པ་མ་ཡིན'; return inner.endsWith('ཡིན') ? inner.replace(/ཡིན$/, 'མ་ཡིན') : inner.replace(/ཡོད$/, 'མེད'); }
       case 'is': return J(L(p.t), 'ཡིན');
       case 'exists': return 'ཡོད';
       case 'self': return 'ཁྱོད་ཁྱོད་རང་ཡིན';
@@ -548,7 +550,7 @@
   KB.prototype.predEn = function (p) {
     const L = x => x === 'SELF' ? 'itself' : this.en(x);
     switch (p.k) {
-      case 'not': { const x = this.predEn(p.p); return /^is /.test(x) ? x.replace(/^is /, 'is not ') : 'not: ' + x; }
+      case 'not': { const x = this.predEn(p.p); if (/^is not /.test(x)) return 'is not something that ' + x; if (x === 'exists') return 'does not exist'; if (x === 'does not exist') return 'is not something that does not exist'; return /^is /.test(x) ? x.replace(/^is /, 'is not ') : 'not: ' + x; }
       case 'is': return 'is ' + L(p.t);
       case 'exists': return 'exists';
       case 'self': return 'is itself';
@@ -608,7 +610,7 @@
   // ---------- one debate, chat style ----------
   function Debate(kb) { this.kb = kb; this.stack = []; this.commit = { you: [], bot: [] }; this.over = null; this.prev = null; }
   const ckey = c => JSON.stringify([c.s, c.p]);
-  Debate.prototype.commitTo = function (side, s, p) { const c = { s, p }; if (!this.commit[side].some(x => ckey(x) === ckey(c))) this.commit[side].push(c); };
+  Debate.prototype.commitTo = function (side, s, p, root) { const c = { s, p, root: !!root }; if (!this.commit[side].some(x => ckey(x) === ckey(c))) this.commit[side].push(c); };
   Debate.prototype.clash = function (side, s, p) {
     const opp = p.k === 'not' ? p.p : { k: 'not', p };
     return this.commit[side].find(x => JSON.stringify(x.s) === JSON.stringify(s) && JSON.stringify(x.p) === JSON.stringify(opp)) ||
@@ -715,8 +717,8 @@
     const ev = kb.evaluate(q);
     const end = (bo, en, who) => { this.over = who; this.stack = []; out.push(this.say(bo, en, { end: who })); return out; };
     if (a === ANS.ACCEPT) {
-      const c = this.clash('you', q.s, q.p); this.commitTo('you', q.s, q.p);
-      if (c) return end(c.root || q.origin === 'root' ? 'ཁས་བླངས་འགལ། རྩ་བའི་དམ་བཅའ་ཚར། ཚར། ཚར།' : 'ཁས་བླངས་འགལ། ཚར།', c.root || q.origin === 'root' ? 'That contradicts your root thesis: it is finished.' : 'That contradicts what you accepted earlier.', 'bot');
+      const c = this.clash('you', q.s, q.p); this.commitTo('you', q.s, q.p, q.origin === 'root');
+      if (c) return end(c.root ? 'ཁས་བླངས་འགལ། རྩ་བའི་དམ་བཅའ་ཚར། ཚར། ཚར།' : 'ཁས་བླངས་འགལ། ཚར།', c.root ? 'That contradicts your root thesis: it is finished.' : 'That contradicts what you accepted earlier.', 'bot');
       if (ev.thesis.v === NO) { const st = this.step(q.s, q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }); if (st) { out.push(this.posit(st, 'refute')); return out; } }
       this.stack.pop(); if (ev.thesis.v === YES) out.push(this.say('ལེགས།', 'Right.')); if (q.origin === 'root' && ev.thesis.v === YES) return this.settle(out, q); return this.resume(out);
     }
@@ -782,6 +784,36 @@
     }
     return (this._pos = out);
   };
+  // traps, computed once:
+  //  'lookalike': the subject's name contains the predicate's name, but it is not that (the black yak is not black: black is a colour)
+  //  'self': a category asked about itself (is "definition" a definition?), where the engine has an explicit answer
+  //  'odd-true': a silly-sounding subject with a true, pervaded predicate (the abbot's snoring is impermanent)
+  KB.prototype.traps = function () {
+    if (this._traps) return this._traps;
+    const out = [], ids = Object.keys(this.t).filter(id => !this.t[id].same && !this.t[id].nonexistent && !this.t[id].defines && !/^u:/.test(id));
+    const cls = ids.filter(id => this.t[id].kind !== 'instance' && !this.t[id].meta && E2(this.t[id].bo).length >= 2);
+    for (const s of ids) {
+      const sb = this.t[s].bo; if (!this.t[s].parents.length) continue;
+      const R = { k: 'is', t: this.t[s].parents[0] }; if (this.holds(s, R).v !== YES) continue;
+      for (const c of cls) {
+        if (c === s || this.ext(c) === this.ext(s) || !sb.includes(this.t[c].bo) || this.t[c].bo.length < 2) continue;
+        const P = { k: 'is', t: c }; if (this.holds(s, P).v !== NO) continue;
+        if (this.pervades(R, P).v !== NO) continue;
+        out.push({ kind: 'lookalike', s, p: P, r: R });
+      }
+    }
+    for (const id of ids) if (['definition_cls', 'definiendum_cls'].includes(id)) { // only self-predications a textbook settles (t09-R8); others are [VERIFY]
+      const q = { s: id, p: { k: 'is', t: id }, r: { k: 'is', t: 'existent' } }; const ev = this.evaluate(q);
+      if (ev.answer !== ANS.UNKNOWN && ev.thesis.v !== UNK) out.push({ kind: 'self', s: q.s, p: q.p, r: q.r });
+    }
+    for (const s of ids.filter(id => this.t[id].fun)) for (const a of ['functioning', 'form', 'matter', 'consciousness', 'person']) {
+      const P = { k: 'is', t: a }; if (this.holds(s, P).v !== YES) continue;
+      const R = { k: 'is', t: this.t[s].parents[0] }; if (this.ext(R.t) === this.ext(a) || this.pervades(R, P).v !== YES) continue;
+      out.push({ kind: 'odd-true', s, p: P, r: R });
+    }
+    return (this._traps = out);
+  };
+  const E2 = x => String(x || '').split('་').filter(Boolean);
   Debate.prototype.botOpens = function (debates, rnd, arena) {
     // arena: { topic: 't01', vocab: Set of term ids } limits the positions to one section of the book
     rnd = rnd || Math.random; const kb = this.kb, inV = p => typeof p.t === 'string' ? arena.vocab.has(kb.ext(p.t)) : p.p ? inV(p.p) : false;
@@ -790,8 +822,11 @@
     const wrong = all.filter(x => !x.holds), right = all.filter(x => x.holds);
     const pool = (rnd() < 0.6 && wrong.length) || !right.length ? wrong : right;
     const pos = pool[Math.floor(rnd() * pool.length)];
-    this.over = null; this.stack = []; this.awaitCounter = null; this.tries = 0; this.tried = []; this.unk = 0;
-    // half the time: a funny everyday subject in a consequence for you to answer (the books' pervasions, true or false)
+    this.over = null; this.stack = []; this.awaitCounter = null; this.botHolds = null; this.newTerm = null; this.tries = 0; this.tried = []; this.unk = 0; this.rep = 0;
+    // sneaky openings: traps that look one way and are the other, all checked by the engine (never a bluff)
+    const traps = kb.traps(); const pickT = arena ? traps.filter(t => [t.s, t.p.t || (t.p.p && t.p.p.t)].some(x => typeof x === 'string' && (arena.vocab.has(kb.ext(x)) || (kb.t[x] && kb.t[x].fun)))) : traps;
+    if (pickT.length && rnd() < 0.4) { const t = pickT[Math.floor(rnd() * pickT.length)]; const q = { s: t.s, p: t.p, r: t.r, trap: t.kind }; return [this.posit(q, 'root')]; }
+    // otherwise, half the time: a funny everyday subject in a consequence for you to answer (the books' pervasions, true or false)
     const funs = Object.keys(kb.t).filter(id => kb.t[id].fun);
     if (funs.length && rnd() < 0.5) for (let k = 0; k < 60; k++) {
       const ps = all[Math.floor(rnd() * all.length)], s = funs[Math.floor(rnd() * funs.length)], q = { s, p: ps.p, r: ps.r };
@@ -799,58 +834,84 @@
       const ev = kb.evaluate(q); if (ev.answer === ANS.UNKNOWN) continue;
       return [this.posit(q, 'root')];
     }
-    this.botHolds = pos;
-    return [this.say('ཁ་ཅིག་ན་རེ། ' + kb.predBo(pos.r) + '་ན་' + kb.predBo(pos.p) + '་པས་ཁྱབ།', `I hold: whatever ${kb.predEn(pos.r)} ${kb.predEn(pos.p)}. Refute me: name something that ${kb.predEn(pos.r)} but ${kb.predEn(pos.p.k === 'not' ? pos.p.p : { k: 'not', p: pos.p })}.${pos.src ? ' (The opponent\'s position in ' + pos.src + '.)' : ''}`, { holds: true })];
+    this.botHolds = pos; this.commit.bot = [{ perv: true, r: pos.r, p: pos.p, root: true }]; this.moves = 0; this.demanded = [];
+    return [this.say(kb.predBo(pos.r) + '་ན་' + kb.predBo(pos.p) + '་པས་ཁྱབ།', `I hold: whatever ${kb.predEn(pos.r)} ${kb.predEn(pos.p)}. Refute me: name something that ${kb.predEn(pos.r)} but ${kb.predEn(pos.p.k === 'not' ? pos.p.p : { k: 'not', p: pos.p })}.${pos.src ? ' (The opponent\'s position in ' + pos.src + '.)' : ''}`, { holds: true })];
   };
   // you attack the bot's position with a subject (or a whole consequence); the bot defends it honestly
+  // the opponent defends its position. You challenge with consequences; it answers like a stubborn defender:
+  //  - a reason that is true but not immediate it denies until you prove it (རྟགས་མ་གྲུབ: "prove it", a withholding)
+  //  - anything that follows from the pervasion it holds it must accept, even if false (it cannot say མ་ཁྱབ to its own thesis)
+  //  - everything else it answers by the textbook
+  //  - when its answers contradict each other it concedes. Long, sneaky, never a bluff about the facts it states.
   Debate.prototype.attack = function (x, text) {
-    const kb = this.kb, pos = this.botHolds, out = [], neg = p => p.k === 'not' ? p.p : { k: 'not', p };
+    const kb = this.kb, pos = this.botHolds, out = [], neg = p => p.k === 'not' ? p.p : { k: 'not', p }, Jq = o => JSON.stringify(o);
     const end = (bo, en, who) => { this.over = who; this.botHolds = null; out.push(this.say(bo, en, { end: who })); return out; };
+    const reveal = (bo0, en0) => { const c = pos.holds ? null : this.pickCounter(pos.r, pos.p, kb.pervades(pos.r, pos.p).counter);
+      if (pos.holds || !c) return end(bo0 + ' ཁྱབ་པ་ཡོད། ཚར།', en0 + ' My pervasion holds. This round is mine.', 'bot');
+      return end(bo0 + ' མུ་ནི། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(neg(pos.p)) + '་པའི་ཕྱིར། ཚར།', en0 + ` The counterexample was ${kb.en(c)}: it ${kb.predEn(pos.r)} but ${kb.predEn(neg(pos.p))}. This round is mine.`, 'bot'); };
     if (x.type === 'answer' && x.answer === ANS.ACCEPT) { // you accept the bot's pervasion
       if (pos.holds) return end('ལེགས། ཁྱབ་པ་ཡོད།', 'Right: the pervasion holds, so there was nothing to refute. This round is yours.', 'you');
-      const c = kb.pervades(pos.r, pos.p).counter;
-      return end(typeof c === 'string' ? 'ཁྱབ་པ་མེད་དེ། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(pos.p.k === 'not' ? pos.p.p : { k: 'not', p: pos.p }) + '་པའི་ཕྱིར།' : 'ཁྱབ་པ་མེད།',
-        `You accepted a wrong pervasion${typeof c === 'string' ? `: ${kb.en(c)} is a counterexample` : ''}. This round is mine.`, 'bot');
+      return reveal('', 'You accepted a wrong pervasion.');
     }
-    let s = x.type === 'term' ? x.id : x.s || null;
-    if (!s && text) s = kb.parseSubject(String(text).trim().replace(/[་།\s]+$/, '').replace(/་?ཆོས་ཅན$/, ''));
-    if (!s && this.isNewExample(text)) return this.askKind(text);
-    if (!s || s === 'SELF') return [this.say('', 'Name one subject from the list as your counterexample, or accept my pervasion.', { holds: true })];
-    const key = JSON.stringify(s); this.tried = this.tried || [];
-    if (this.tried.includes(key)) return [this.say('དེ་སྔར་བརྗོད་ཟིན།', `You already tried ${kb.en(s)}. Name a different subject.`, { holds: true })];
+    if (/^(ཕམ|ཕམ་སོང|i give up|give up)/i.test(String(text || '').trim())) return reveal('', 'You give up.');
+    // the challenge: a whole consequence, or just a subject (then it is "S, it follows that P, because R" with my own R and P)
+    let q = null;
+    if (x.type === 'consequence' && x.s && x.p && x.r) q = { s: x.s, p: x.p, r: x.r };
+    else {
+      let s = x.type === 'term' ? x.id : x.s || null;
+      if (!s && text) s = kb.parseSubject(String(text).trim().replace(/[་།\s]+$/, '').replace(/་?ཆོས་ཅན$/, ''));
+      if (!s && this.isNewExample(text)) return this.askKind(text);
+      if (s && s !== 'SELF') q = { s, p: pos.p, r: pos.r };
+    }
+    if (!q) return [this.say('', 'Challenge me with a consequence (subject, predicate, reason), or just name a subject.', { holds: true })];
+    const key = Jq([q.s, q.p, q.r]); this.tried = this.tried || [];
+    if (this.tried.includes(key)) { const n = this.rep = (this.rep || 0) + 1; if (n >= 6) return reveal('', 'You keep repeating yourself.'); return [this.say(['དེ་སྔར་བརྗོད་ཟིན།', 'དེ་ལན་ཐེངས་གཅིག་བཏབ་ཟིན།', 'ཡང་བསྐྱར་མ་དགོས།'][(n - 1) % 3], ['You already put that to me. Try another consequence.', 'I answered that one already. Something new?', 'Same consequence again. Change the subject or the reason.'][(n - 1) % 3], { holds: true })]; }
     this.tried.push(key);
-    const T = J(kb.label(s), 'ཆོས་ཅན།'), q = { s, p: pos.p, r: pos.r }, hP = kb.holds(s, pos.p); let hR = kb.holds(s, pos.r);
-    // a wider class (functioning thing for verbal statement) is not itself the narrower kind
-    if (hR.v === UNK && pos.r.k === 'is' && typeof pos.r.t === 'string' && typeof s === 'string' && kb.t[kb.ext(s)].kind !== 'instance' && kb.ext(s) !== kb.ext(pos.r.t) && kb.anc(pos.r.t)[kb.ext(s)])
-      hR = { v: NO, why: `${kb.en(s)} is wider than ${kb.en(pos.r.t)}` };
-    if (hR.v !== UNK && !(hR.v === YES && hP.v === UNK)) this.tries++; // an example I can't judge does not count against you
-    out.push(this.say(T + ' ' + kb.predBo(pos.p) + '་པར་ཐལ། ' + kb.predBo(pos.r) + '་པའི་ཕྱིར།', `You: take ${kb.en(s)}: it follows that it ${kb.predEn(pos.p)}, because it ${kb.predEn(pos.r)}.`, { who: 'you' }));
-    out.pop(); // your line is shown by the page; the bot only answers
-    const again = this.tries >= 3 ? null : ' Try another subject.';
-    const fail = (bo, en) => { if (!again) return end(bo + ' ཚར།', en + ' Three tries without a counterexample: this round is mine.', 'bot'); out.push(this.say(bo, en + again, { holds: true })); return out; };
-    if (hR.v === NO) return fail('རྟགས་མ་གྲུབ།' + kb.whyBo(s, pos.r, hR), `${kb.en(s)} ${kb.predEn(neg(pos.r))}, so it is no counterexample.`);
-    if (hR.v === UNK || hP.v === UNK) { // vary the line, and after a few, give a hint
-      const n = this.unk = (this.unk || 0) + 1;
-      if (n >= 4) { // enough guessing: show the answer and end the round
-        const c = pos.holds ? null : this.pickCounter(pos.r, pos.p, kb.pervades(pos.r, pos.p).counter);
-        if (pos.holds || !c) return end('ཁྱབ་པ་ཡོད། ཚར།', 'None of these could refute me, and my pervasion holds. This round is mine.', 'bot');
-        return end('མུ་ནི། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(neg(pos.p)) + '་པའི་ཕྱིར། ཚར།', `You didn't find it. The counterexample was ${kb.en(c)}: it ${kb.predEn(pos.r)} but ${kb.predEn(neg(pos.p))}. This round is mine.`, 'bot');
+    if ((this.moves = (this.moves || 0) + 1) > 15) return reveal('ཐལ་འགྱུར་བཅོ་ལྔ་སོང་།', 'Fifteen consequences and my position still stands.');
+    const S = kb.label(q.s), T = J(S, 'ཆོས་ཅན།'), held = this.commit.bot;
+    let hR = kb.holds(q.s, q.r);
+    if (hR.v === UNK && q.r.k === 'is' && typeof q.r.t === 'string' && typeof q.s === 'string' && kb.t[kb.ext(q.s)].kind !== 'instance' && kb.ext(q.s) !== kb.ext(q.r.t) && kb.anc(q.r.t)[kb.ext(q.s)])
+      hR = { v: NO, why: `${kb.en(q.s)} is wider than ${kb.en(q.r.t)}` };
+    const granted = held.some(c => !c.perv && Jq(c.s) === Jq(q.s) && Jq(c.p) === Jq(q.r));
+    const isRoot = Jq(q.r) === Jq(pos.r) && Jq(q.p) === Jq(pos.p);
+    const unsure = () => { const n = this.unk = (this.unk || 0) + 1, lines = ['ཐེ་ཚོམ།', 'དེ་ལ་ཐག་གཅོད་མ་ནུས།', 'དེ་ཡང་ཐེ་ཚོམ་ཟ།'];
+      if (n >= 5) return reveal('', 'We are going in circles.');
+      out.push(this.say(lines[(n - 1) % 3], `I can't settle that one about ${kb.en(q.s)}, so it doesn't count. Try another.`, { holds: true })); return out; };
+    // 1. the reason
+    if (!granted) {
+      if (hR.v === NO) { out.push(this.say(T + ' ' + kb.predBo(q.r) + '་པའི་རྟགས་མ་གྲུབ།' + kb.whyBo(q.s, q.r, hR), `${kb.en(q.s)} ${kb.predEn(neg(q.r))}. Try again.`, { holds: true })); return out; }
+      if (hR.v === UNK) return unsure();
+      const immediate = !hR.path || hR.path.length <= 2 || (q.r.k === 'is' && kb.ext(q.r.t) === kb.ext(q.s));
+      this.demanded = this.demanded || [];
+      if (!immediate && !this.demanded.includes(Jq([q.s, q.r]))) { // sneaky: make you prove it, one step at a time
+        this.demanded.push(Jq([q.s, q.r])); this.tried.pop(); this.moves--;
+        out.push(this.say('རྟགས་མ་གྲུབ།', `Prove it: why ${kb.en(q.s)} ${kb.predEn(q.r)}? Give me a consequence with that as its predicate.`, { holds: true, prove: { s: q.s, p: q.r } })); return out;
       }
-      const lines = ['ཐེ་ཚོམ།', 'དེ་ལ་ཐག་གཅོད་མ་ནུས།', 'དེ་ཡང་ཐེ་ཚོམ་ཟ།'];
-      let bo = lines[(n - 1) % 3], en = `I can't settle whether ${kb.en(s)} is a counterexample, so it doesn't count.`;
-      if (n >= 2 && pos.r.k === 'is' && typeof pos.r.t === 'string') {
-        const ms = kb.members(kb.ext(pos.r.t), 3).filter(m => m !== kb.ext(pos.r.t) && !this.tried.includes(JSON.stringify(m)));
-        const m = ms[(n * 7) % Math.max(1, ms.length)];
-        if (m) { bo += ' ' + J(kb.predBo(pos.r), 'པའི་དཔེ་གསལ་པོ་ཞིག་སྨྲོས། དཔེར་ན།') + ' ' + J(kb.label(m), 'ལྟ་བུ།'); en += ` Name something that clearly ${kb.predEn(pos.r)}, such as ${kb.en(m)}.`; }
-      }
-      if (!/such as/.test(en)) en += n > 1 ? ' Try a more ordinary subject.' : ' Try another subject.';
-      out.push(this.say(bo, en, { holds: true })); return out;
+      this.commitTo('bot', q.s, q.r);
     }
-    if (hP.v === YES) return fail('འདོད།', `Yes, ${kb.en(s)} ${kb.predEn(pos.p)}, so it is no counterexample.`);
-    // a real counterexample: the bot holds the pervasion, so it cannot say མ་ཁྱབ; it must accept, and that contradicts the facts
-    const why = kb.whyBo(s, pos.p, hP), np = kb.predBo(neg(pos.p));
-    return end('འདོད་མི་ནུས་ཏེ། ' + T + ' ' + np + (why ? '་པར་ཐལ།' + why : '་པའི་ཕྱིར།') + ' ཁྱབ་པ་ཁས་བླངས་འགལ། ཁྱོད་རྒྱལ།',
-      `I can't accept it: ${kb.en(s)} ${kb.predEn(neg(pos.p))}. But I can't deny the pervasion either, since I hold it. My position falls. You win this round.`, 'you');
+    // 2. the thesis: what my position forces on me, else the textbook
+    let forced = isRoot || held.some(c => c.perv && Jq(c.r) === Jq(q.r) && Jq(c.p) === Jq(q.p));
+    const hP = kb.holds(q.s, q.p);
+    let ans, made = null;
+    if (forced) { ans = 'འདོད།'; made = q.p; }
+    else if (hP.v === YES) { ans = 'འདོད།'; made = q.p; }
+    else if (hP.v === NO) { const pv = kb.pervades(q.r, q.p); ans = pv.v === YES ? null : 'མ་ཁྱབ།'; }
+    else return unsure();
+    if (ans === null) { // the textbook says the reason proves a false thesis: impossible unless my reason grant was wrong
+      return unsure();
+    }
+    if (made) {
+      const chain = this.closureClash('bot', q.s, made);
+      if (chain) { // cornered: the answer I must give contradicts what I already granted
+        const was = chain[chain.length - 1];
+        return end('ཁས་བླངས་འགལ། ' + T + ' ' + kb.predBo(made) + '་པར་ཁས་བླངས་ན། ' + kb.predBo(was.p) + '་པར་ཡང་ཁས་བླངས་ཟིན། ངའི་རྩ་བའི་དམ་བཅའ་ཚར། ཁྱོད་རྒྱལ།',
+          `I would have to accept that ${kb.en(q.s)} ${kb.predEn(made)}, but I already granted that it ${kb.predEn(was.p)}. My root thesis is finished. You win.`, 'you');
+      }
+      this.commitTo('bot', q.s, made, forced && isRoot);
+      out.push(this.say(ans, forced ? `Granted: ${kb.en(q.s)} ${kb.predEn(q.p)}. It follows from my position.` : `Yes, ${kb.en(q.s)} ${kb.predEn(q.p)}.`, { holds: true })); return out;
+    }
+    const c0 = kb.pervades(q.r, q.p).counter, cx = typeof c0 === 'string' ? this.pickCounter(q.r, q.p, c0) || c0 : c0;
+    out.push(this.say(ans + (typeof cx === 'string' ? ' ' + J(kb.label(cx), 'ཆོས་ཅན།') : ''), `No pervasion: not everything that ${kb.predEn(q.r)} ${kb.predEn(q.p)}${typeof cx === 'string' ? ` (take ${kb.en(cx)})` : ''}.`, { holds: true })); return out;
   };
   Debate.prototype.waiting = function () { return !this.over && !this.awaitCounter && this.stack.length > 0; };
 
