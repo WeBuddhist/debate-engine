@@ -29,10 +29,18 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
 - `site/`: a one-column chat UI (serve the folder with any static server).
 
 ## Status
-On the 449 consequences in the EPUB that have a known answer, the engine parses 208 (46%) into known terms. Of those it answers 149 correctly, 9 wrongly and 50 "unknown", so 94% of the answers it commits to are right. Five of the eight misses are consequences whose reason rests on what the opponent asserted rather than on what is true. Coverage is strongest in topics 1–2, 9 and 12–13. It is weakest in the great-tier topics (14–19), where the subjects are themselves consequences and statements, and in the parts of 6–8 and 10 that need more relations and illustrations. To raise coverage, run `score.js ... miss` and add the missing terms and phrases to `onto/`.
+Latest run (all three books):
 
-Se (`gold_se.json`, 847 gold consequences): see `results_se.txt`. Yongzin (`gold_yz.json`, 435): see `results_yz.txt`. Several remaining errors are places where the two textbooks disagree. The engine follows the EPUB there:
+| Book | Gold | Parsed | Right | Wrong | Noted | Unknown |
+|---|---|---|---|---|---|---|
+| EPUB (`gold.json`) | 449 | 208 | 162 | 1 | 4 | 41 |
+| Se (`gold_se.json`) | 847 | 213 | 157 | 4 | 13 | 39 |
+| Yongzin (`gold_yz.json`) | 435 | 82 | 58 | 0 | 3 | 21 |
+
+"Noted" are cases listed in `eval/gold_notes.json`, which `score.js` counts apart from real errors. Each one has a reason. Some are gold-label artifacts, such as a consequence drawn from the opponent's own wrong acceptance, a ཁས་ལེན་སོང་ཚུལ item or a misparse. The others are places where the books disagree, and there the engine follows the EPUB:
 - Se's own system on substance and isolate phenomena (se12), and Cha-pa's system (se11).
-- Whether wind is "light" (se01-D1 versus t01-R9).
+- Whether wind is "light" (Se says it is, se01-D1; the EPUB says it is not, t01-R9).
+
+Coverage is strongest in the small and middle tiers. It is weakest in the great tier, where the subjects are themselves consequences and statements. To raise coverage, run `score.js ... miss` and add the missing terms and phrases to `onto/`.
 
 One question was settled in Se's favour. Se treats དངོས་མེད and མ་བྱས་པ as "not a functioning thing", so a rabbit horn counts as one. The engine now reads those terms that way, and the EPUB score is unaffected.

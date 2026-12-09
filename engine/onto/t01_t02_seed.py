@@ -29,7 +29,7 @@ c('primary','རྩ་བའི་ཁ་དོག','primary color',['color'],ali
 c('secondary','ཡན་ལག་གི་ཁ་དོག','secondary color',['color'],aliases=['ཡན་ལག་གི་མདོག་ཏུ་རུང་བ'],definition='ཡན་ལག་གི་མདོག་ཏུ་རུང་བ')
 for id,bo,en in [('blue','སྔོན་པོ','blue'),('yellow','སེར་པོ','yellow'),('white','དཀར་པོ','white'),('red','དམར་པོ','red')]:
     c(id,bo,en,['primary'],aliases=[bo.replace('པོ','པོའི་མདོག་ཏུ་རུང་བ')],definition=bo.replace('པོ','པོའི་མདོག་ཏུ་རུང་བ'))
-for id,bo,en in [('light','སྣང་བ','light (colour of)'),('dark','མུན་པ','darkness'),('smoke','དུ་བ','smoke (colour of)'),('dust','རྡུལ','dust (colour of)'),('mist','ཁུག་སྣ','mist'),('sunlight','ཉི་མ','sunlight (colour of)'),('shadow','གྲིབ་མ','shadow')]:
+for id,bo,en in [('light','སྣང་བ','light (colour of)'),('dark','མུན་པ','darkness'),('smoke','དུ་བའི་ཁ་དོག','smoke (colour of)'),('dust','རྡུལ','dust (colour of)'),('mist','ཁུག་སྣ','mist'),('sunlight','ཉི་མ','sunlight (colour of)'),('shadow','གྲིབ་མ','shadow')]:
     c(id,bo,en,['secondary'])
 for id,bo,en in [('long','རིང་པོ','long'),('short','ཐུང་ངུ','short'),('square','ལྷམ་པ','square'),('round','ཟླུམ་པོ','round'),('high','མཐོན་པོ','high'),('low','དམའ་བ','low'),('even','ཕྱ་ལེ་བ','even'),('uneven','ཕྱ་ལེ་མ་ཡིན་པའི་དབྱིབས','uneven shape')]:
     c(id,bo,en,['shape'])

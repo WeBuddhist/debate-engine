@@ -1,8 +1,8 @@
-gold consequences 435; parsed into known terms 82 (19%); correct 58; unknown 21; wrong 3
+gold consequences 435; parsed into known terms 82 (19%); correct 58; unknown 21; wrong 0; noted disagreements/artifacts 3
 yz01 n=31 parsed=18 correct=17 unknown=1 wrong=0
 yz02 n=48 parsed=14 correct=12 unknown=2 wrong=0
 yz03 n=37 parsed=5 correct=5 unknown=0 wrong=0
-yz04 n=25 parsed=7 correct=6 unknown=0 wrong=1
+yz04 n=25 parsed=7 correct=6 unknown=0 wrong=0
 yz05 n=52 parsed=4 correct=0 unknown=4 wrong=0
 yz06 n=18 parsed=12 correct=6 unknown=6 wrong=0
 yz07 n=9 parsed=1 correct=1 unknown=0 wrong=0
@@ -12,9 +12,12 @@ yz10 n=16 parsed=3 correct=1 unknown=2 wrong=0
 yz11 n=29 parsed=0 correct=0 unknown=0 wrong=0
 yz12 n=11 parsed=0 correct=0 unknown=0 wrong=0
 yz13 n=1 parsed=0 correct=0 unknown=0 wrong=0
-yz15 n=2 parsed=1 correct=0 unknown=0 wrong=1
-yz17 n=10 parsed=1 correct=0 unknown=0 wrong=1
+yz15 n=2 parsed=1 correct=0 unknown=0 wrong=0
+yz17 n=10 parsed=1 correct=0 unknown=0 wrong=0
 yz18 n=54 parsed=2 correct=1 unknown=1 wrong=0
 yz19 n=12 parsed=3 correct=2 unknown=1 wrong=0
 yz20 n=28 parsed=1 correct=1 unknown=0 wrong=0
 yz21 n=11 parsed=0 correct=0 unknown=0 wrong=0
+[noted: artifact] yz04-R4 gold=འདོད got=མ་ཁྱབ | ཤེས་བྱ་ | ཁྱོད་མེད་ | ཁྱོད་ཀྱི་རྒྱུ་མེད་
+[noted: artifact] yz15-R1 gold=འདོད got=མ་ཁྱབ | རྟག་པ་ | ཁྱོད་མེད་ | ཁྱོད་ཀྱི་རྒྱུ་མེད་
+[noted: artifact] yz17-R5 gold=མ་ཁྱབ got=རྟགས་མ་གྲུབ | སྒྲ་ | མ་བྱས་པ་ཡིན་ | རྟག་པ་ཡིན་

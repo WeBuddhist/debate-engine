@@ -222,7 +222,7 @@
       case 'substantial_cause': return { v: this.causes(s, x, 'substantial') };
       case 'cooperative_condition': return { v: this.causes(s, x, 'cooperative') };
       case 'particular': { // s is a particular of x
-        if (s === x) return { v: NO, why: 'a thing is not its own particular' };
+        if (s === x || es === ex) return { v: NO, why: 'a thing is not a particular of itself or of its synonym' };
         const r = this.isTerm(s, x).v; if (r !== YES) return { v: r };
         const others = this.members(ex, 3).filter(m => m !== es && m !== ex);
         return { v: others.length ? YES : UNK, why: others.length ? `${this.en(others[0])} is also ${this.en(x)}` : '' };
@@ -246,7 +246,9 @@
       case 'is': {
         const t = self(p.t);
         if (typeof t !== 'string' && !t.not && !t.pair) return { v: UNK };
-        if (t === s) return { v: this.exists(s) === YES ? YES : NO, why: 'anything that exists is itself' };
+        if (t.pair) { const a = this.holds(s, { k: 'is', t: t.pair[0] }, ctx), b = this.holds(s, { k: 'is', t: t.pair[1] }, ctx); return { v: and3(a.v, b.v), why: a.v === NO ? a.why : b.why }; } // "is A-and-B" means is both
+        if (t === s && this.t[this.ext(t)].meta) { const mm = this.meta(s, this.t[this.ext(t)].meta); if (mm.v !== UNK) return mm; } // "definition" is a definiendum, not a definition (t09-R8)
+        if (t === s || (typeof t === 'object' && JSON.stringify(t) === JSON.stringify(s))) return { v: this.exists(s) === YES ? YES : NO, why: 'anything that exists is itself' };
         if (typeof s === 'string' && typeof t === 'string' && this.t[this.ext(t)].kind === 'instance' && this.ext(s) !== this.ext(t) && this.t[this.ext(s)].kind !== 'instance') return { v: NO };
         return this.isTerm(s, t);
       }
@@ -297,12 +299,15 @@
       case 'definiendum': return { v: x.defines ? NO : this.t[id].definedBy ? YES : UNK };
       case 'definition': return { v: x.defines ? YES : this.t[id].definedBy && !x.same ? NO : UNK };
       case 'illustration': return { v: this.t[id].kind === 'instance' ? YES : UNK };
-      case 'substance_phen': return { v: this.t[id].meta || x.nonexistent ? UNK : YES };
-
-      case 'isolate_phen': return { v: this.t[id].meta || x.nonexistent ? UNK : NO };
+      case 'substance_phen': case 'isolate_phen': { // a substance phenomenon is itself and what is not it is not it (t04-R1)
+        if (this.t[id].meta || x.nonexistent) return { v: UNK };
+        const selfNeg = this.isTerm({ not: id }, id).v; if (selfNeg === UNK) return { v: UNK };
+        const sub = selfNeg === NO;
+        return { v: (m === 'substance_phen') === sub ? YES : NO, why: sub ? `what is not ${this.en(id)} is not ${this.en(id)}` : `what is not ${this.en(id)} is itself ${this.en(id)}` };
+      }
       case 'contradictory': case 'related': case 'mutually_exclusive': case 'coexist_incompatible': case 'same_nature': case 'causally_related': case 'equivalent': case 'direct_contradictory': return { v: UNK };
       case 'generality': { const ms = this.members(id, 3).filter(y => y !== id); return { v: ms.length >= 2 ? YES : this.t[id].kind === 'instance' && !(this.kids[id] || []).length ? NO : UNK }; }
-      case 'particular': { const r = this.t[id].parents.length || this.t[id].kind === 'instance'; return { v: r ? YES : UNK }; }
+      case 'particular': if (id === 'existent') return { v: NO, why: 'existent (knowable) has no generality wider than itself (t08-R6)' }; return { v: this.exists(s) === YES ? YES : this.exists(s), why: 'it is a particular of existent' };
     }
     return { v: UNK };
   };

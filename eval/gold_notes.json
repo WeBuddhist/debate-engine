@@ -1,0 +1,92 @@
+[
+ {
+  "debate": "t01-R༩",
+  "s": "རླུང་",
+  "kind": "artifact",
+  "note": "Drawn from the opponent's acceptance that wind is light; the EPUB itself denies it (wind is an elemental tactile, lightness an element-derived one)."
+ },
+ {
+  "debate": "se01-D1",
+  "s": "རླུང་",
+  "kind": "books",
+  "note": "Se treats wind as light; the EPUB (t01-R9) does not, and the engine follows the EPUB."
+ },
+ {
+  "debate": "t09-R༩",
+  "s": null,
+  "kind": "artifact",
+  "note": "Consequences drawn from the opponent's own wrong acceptance (འདོད་ན chain); the book does not hold them true."
+ },
+ {
+  "debate": "se18-R1",
+  "s": null,
+  "kind": "artifact",
+  "note": "Reductio from the opponent's position."
+ },
+ {
+  "debate": "se19-R2",
+  "s": null,
+  "kind": "artifact",
+  "note": "Reductio from the opponent's position."
+ },
+ {
+  "debate": "se15-R1",
+  "s": null,
+  "kind": "artifact",
+  "note": "ཁས་ལེན་སོང་ཚུལ item (ཁྱོད་མེད / ཁྱོད་ཀྱི་རྒྱུ་མེད), not a plain consequence."
+ },
+ {
+  "debate": "yz04-R4",
+  "s": null,
+  "kind": "artifact",
+  "note": "ཁས་ལེན་སོང་ཚུལ item, not a plain consequence."
+ },
+ {
+  "debate": "yz15-R1",
+  "s": null,
+  "kind": "artifact",
+  "note": "ཁས་ལེན་སོང་ཚུལ item, not a plain consequence."
+ },
+ {
+  "debate": "se08-R2",
+  "s": null,
+  "kind": "artifact",
+  "note": "'བུམ་པ་དེ་ཡིན' is misparsed as 'is pot'."
+ },
+ {
+  "debate": "se11-R1",
+  "s": null,
+  "kind": "books",
+  "note": "Se's substance/isolate phenomena differ from the EPUB, which the engine follows."
+ },
+ {
+  "debate": "se11-R2",
+  "s": null,
+  "kind": "books",
+  "note": "Se's substance/isolate phenomena differ from the EPUB."
+ },
+ {
+  "debate": "se12-R1",
+  "s": null,
+  "kind": "books",
+  "note": "Se's substance/isolate phenomena differ from the EPUB."
+ },
+ {
+  "debate": "se12-R3",
+  "s": null,
+  "kind": "books",
+  "note": "Se's substance/isolate phenomena differ from the EPUB."
+ },
+ {
+  "debate": "se12-R6",
+  "s": null,
+  "kind": "books",
+  "note": "Se's substance/isolate phenomena differ from the EPUB."
+ },
+ {
+  "debate": "yz17-R5",
+  "s": null,
+  "kind": "artifact",
+  "note": "Gold label looks inverted; needs a human check."
+ }
+]

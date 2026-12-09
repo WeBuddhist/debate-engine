@@ -25,6 +25,7 @@ EXTRA={
  'nonexistent':{'aliases':['མེད','ཚད་མས་མི་དམིགས་པ','ཚད་མས་མ་དམིགས་པ']},
  'eyesense':{'aliases':['མིག་དབང','མིག་གི་དབང་པོ']},
  'eyecons':{'parents':['sense_consc']},
+ 'whitecloud_color':{'parents':['cloud_color']},   # t01-R4: a white cloud's colour is a cloud colour (and white)
  'devadatta':{'aliases':['ལྷས་སྦྱིན']},
  'ox_black':{'aliases':['བ་ལང་ནག་རྒུར','བ་གླང་ནག་རྒུར']},
  'generally_char':{'aliases':['སྒྲ་རྟོག་གིས་བཏགས་པ་ཙམ་ཡིན་གྱི་རང་གི་མཚན་ཉིད་ཀྱིས་མ་གྲུབ་པའི་ཆོས']},

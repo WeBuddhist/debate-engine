@@ -25,7 +25,7 @@ def genus(d):
         if g: return g
     return None
 for r in rows:
-    term, d = r['term'].strip(' ་༌'), r['definition'].strip(' ་༌')
+    term, d = r['term'].strip(' ་༌'), re.sub(r'^[༠-༩]+', '', r['definition'].strip(' ་༌'))
     # "DEFINITION TERM" run together by the OCR: split off a known term at the end
     if not look(term):
         syl = term.split('་')

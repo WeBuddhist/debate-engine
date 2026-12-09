@@ -63,6 +63,7 @@
 "རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ",
 "སྐད་ཅིག་མ",
 "རྫས་ཡོད་ཀྱི་ཆོས",
+"རྟོག་པས་བཏགས་ཙམ་མ་ཡིན་པར་རང་ངོས་ནས་གྲུབ་པའི་ཆོས",
 "རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པས་རབ་ཏུ་ཕྱེ་བ",
 "རང་གི་རྒྱུས་བསྐྱེད་པ"
 ],
@@ -565,7 +566,7 @@
 },
 {
 "id": "smoke",
-"bo": "དུ་བ",
+"bo": "དུ་བའི་ཁ་དོག",
 "en": "smoke (colour of)",
 "parents": [
 "secondary",
@@ -1273,7 +1274,8 @@
 "bo": "སྤྲིན་དཀར་པོའི་ཁ་དོག",
 "en": "colour of a white cloud",
 "parents": [
-"white"
+"white",
+"cloud_color"
 ],
 "aliases": [],
 "kind": "instance",
@@ -1725,7 +1727,7 @@
 ],
 "aliases": [
 "རིགས་གཅིག་པ",
-"༣རིགས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པར་གྱུར་པའི་ཆོས"
+"རིགས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པར་གྱུར་པའི་ཆོས"
 ],
 "kind": "class",
 "self_is": [
@@ -2406,7 +2408,6 @@
 "permanent"
 ],
 "aliases": [
-"འདས་པའི་དུས",
 "རང་གི་དགག་བྱའི་དངོས་པོ་སྐྱེས་ཟིན་ཞིག་པའི་ཆར་གྱུར་པའི་མེད་དགག"
 ],
 "kind": "class",
@@ -2428,9 +2429,7 @@
 "parents": [
 "permanent"
 ],
-"aliases": [
-"མ་འོངས་པའི་དུས"
-],
+"aliases": [],
 "kind": "class",
 "self_is": []
 },
@@ -2451,7 +2450,6 @@
 "functioning"
 ],
 "aliases": [
-"ད་ལྟ་བའི་དུས",
 "སྐྱེས་ལ་མ་འགགས་པ",
 "རང་དུས་ན་སྐྱེས་ལ་མ་འགག་པ"
 ],
@@ -2466,6 +2464,42 @@
 "aliases": [],
 "kind": "class",
 "same": "present"
+},
+{
+"id": "past_time",
+"bo": "འདས་པའི་དུས",
+"en": "the past time",
+"parents": [
+"present",
+"time"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "future_time",
+"bo": "མ་འོངས་པའི་དུས",
+"en": "the future time",
+"parents": [
+"present",
+"time"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "present_time",
+"bo": "ད་ལྟ་བའི་དུས",
+"en": "the present time",
+"parents": [
+"present",
+"time"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
 },
 {
 "id": "positive",
@@ -2556,7 +2590,7 @@
 "en": "emptiness",
 "parents": [
 "nonaffirming_neg",
-"ultimate_truth"
+"mmk_ultimate"
 ],
 "aliases": [
 "སྟོང་པ་ཉིད"
@@ -2662,25 +2696,23 @@
 "id": "specific_char",
 "bo": "རང་མཚན",
 "en": "specifically characterized phenomenon",
-"parents": [
-"functioning"
-],
+"parents": [],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"same": "functioning"
 },
 {
 "id": "generally_char",
 "bo": "སྤྱི་མཚན",
 "en": "generally characterized phenomenon",
-"parents": [
-"permanent"
-],
+"parents": [],
 "aliases": [
 "སྒྲ་རྟོག་གིས་བཏགས་པ་ཙམ་ཡིན་གྱི་རང་གི་མཚན་ཉིད་ཀྱིས་མ་གྲུབ་པའི་ཆོས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"same": "permanent"
 },
 {
 "id": "statement",
@@ -2876,6 +2908,26 @@
 "id": "conventional_truth",
 "bo": "ཀུན་རྫོབ་བདེན་པ",
 "en": "conventional truth",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"same": "permanent"
+},
+{
+"id": "ultimate_truth",
+"bo": "དོན་དམ་བདེན་པ",
+"en": "ultimate truth",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"same": "functioning"
+},
+{
+"id": "mmk_conventional",
+"bo": "དབུ་མའི་ལུགས་ཀྱི་ཀུན་རྫོབ་བདེན་པ",
+"en": "conventional truth (Middle Way)",
 "parents": [
 "existent"
 ],
@@ -2884,9 +2936,9 @@
 "self_is": []
 },
 {
-"id": "ultimate_truth",
-"bo": "དོན་དམ་བདེན་པ",
-"en": "ultimate truth",
+"id": "mmk_ultimate",
+"bo": "དབུ་མའི་ལུགས་ཀྱི་དོན་དམ་བདེན་པ",
+"en": "ultimate truth (Middle Way)",
 "parents": [
 "existent"
 ],
@@ -4633,7 +4685,7 @@
 },
 {
 "id": "msg_048_def",
-"bo": "༡རང་ལྡོག་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"bo": "རང་ལྡོག་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) རང་ལྡོག་གཅིག་པ",
 "parents": [],
 "aliases": [],
@@ -4653,7 +4705,7 @@
 },
 {
 "id": "msg_049_def",
-"bo": "༤༢ངོ་པོ་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"bo": "ངོ་པོ་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) ངོ་པོ་གཅིག་པ",
 "parents": [],
 "aliases": [],
@@ -4693,7 +4745,7 @@
 },
 {
 "id": "msg_051_def",
-"bo": "༤རྫས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"bo": "རྫས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) རྫས་གཅིག་པ",
 "parents": [],
 "aliases": [],
@@ -5130,10 +5182,6 @@
 "hidden"
 ],
 [
-"specific_char",
-"generally_char"
-],
-[
 "potter",
 "student",
 "teacher"
@@ -5154,8 +5202,8 @@
 "syllogism"
 ],
 [
-"conventional_truth",
-"ultimate_truth"
+"mmk_conventional",
+"mmk_ultimate"
 ],
 [
 "black",

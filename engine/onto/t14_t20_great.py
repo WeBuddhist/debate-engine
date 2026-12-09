@@ -19,7 +19,11 @@ c('counter_perv','ལྡོག་ཁྱབ','counter-pervasion',['existent'],sel
 c('reverse_perv','ཐུར་ཁྱབ','reverse pervasion',['existent'],self_is=['permanent'])
 c('contra_perv','འགལ་ཁྱབ','contradictory pervasion',['existent'],self_is=['permanent'])
 c('neg_basis','དགག་གཞི','basis of negation',['existent'],self_is=['permanent'])
-c('conventional_truth','ཀུན་རྫོབ་བདེན་པ','conventional truth',['existent'])
-c('ultimate_truth','དོན་དམ་བདེན་པ','ultimate truth',['existent'],self_is=['permanent'])
+# the two truths as the Collected Topics teach them (Sautrantika): ultimate = functioning thing, conventional = permanent
+c('conventional_truth','ཀུན་རྫོབ་བདེན་པ','conventional truth',[],same='permanent')
+c('ultimate_truth','དོན་དམ་བདེན་པ','ultimate truth',[],same='functioning')
+# the Middle Way's two truths (t20), kept apart under their own names
+c('mmk_conventional','དབུ་མའི་ལུགས་ཀྱི་ཀུན་རྫོབ་བདེན་པ','conventional truth (Middle Way)',['existent'])
+c('mmk_ultimate','དབུ་མའི་ལུགས་ཀྱི་དོན་དམ་བདེན་པ','ultimate truth (Middle Way)',['existent'],self_is=['permanent'])
 c('true_existence','བདེན་གྲུབ','truly existent',[],nonexistent=True)
-DISJOINT=[['correct_conseq','pseudo_conseq'],['consequence_stmt','syllogism'],['conventional_truth','ultimate_truth']]
+DISJOINT=[['correct_conseq','pseudo_conseq'],['consequence_stmt','syllogism'],['mmk_conventional','mmk_ultimate']]
