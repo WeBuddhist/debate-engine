@@ -20,14 +20,17 @@ const STYLES = {
   stubborn: () => rnd() < 0.5 ? 'རྟགས་མ་གྲུབ' : 'མ་ཁྱབ',
 };
 function opening() {
-  if (rnd() < 0.5) { const g = pick(gold); return `${g.s.replace(/་$/, '')}་ཆོས་ཅན། ${g.p.replace(/་$/, '')}་པར་ཐལ། ${g.r.replace(/་$/, '')}་པའི་ཕྱིར།`; }
+  const x = rnd();
+  if (x < 0.2) { const S = kb.label(pick(ids)), P = kb.label(pick(ids)), R = kb.label(pick(ids)); return `${S}་ཆོས་ཅན། ${P}་${rnd() < 0.3 ? 'མ་' : ''}ཡིན་པར་ཐལ། ${R}་ཡིན་པའི་ཕྱིར།`; }
+  if (x < 0.55) { const g = pick(gold); return `${g.s.replace(/་$/, '')}་ཆོས་ཅན། ${g.p.replace(/་$/, '')}་པར་ཐལ། ${g.r.replace(/་$/, '')}་པའི་ཕྱིར།`; }
   return `${kb.label(pick(ids))}་ཡིན་ན་${kb.label(pick(ids))}་${rnd() < 0.3 ? 'མ་' : ''}ཡིན་པས་ཁྱབ།`;
 }
 const fails = {}; let rounds = 0, turnsTot = 0; const ends = { bot: 0, you: 0, open: 0 };
 function fail(kind, log) { (fails[kind] = fails[kind] || []).push(log.join('\n')); }
+let D = null;
 for (let i = 0; i < N; i++) {
-  const D = new E.Debate(kb), style = pick(Object.keys(STYLES)), log = [`style=${style}`];
-  const said = {}; let turns = 0, bad = null;
+  if (!D || rnd() < 0.3) D = new E.Debate(kb); const style = pick(Object.keys(STYLES)), log = [`style=${style}`];
+  const said = {}; let turns = 0, bad = null; D.over = D.over; // a session may hold several rounds
   const run = text => {
     log.push('YOU ' + text);
     let out; try { out = D.input(text); } catch (e) { bad = 'throws: ' + e.message; return; }
@@ -47,10 +50,10 @@ for (let i = 0; i < N; i++) {
     else { bad = 'stuck: nothing to answer and round not over'; break; }
   }
   if (bad) { fail(bad, log); continue; }
-  rounds++; turnsTot += turns; ends[D.over] = (ends[D.over] || 0) + 1;
+  rounds++; turnsTot += turns; if (turns > (globalThis.maxT || 0)) globalThis.maxT = turns; ends[D.over] = (ends[D.over] || 0) + 1;
   if (SHOW && i < SHOW) console.log(log.join('\n') + '\n');
 }
 const nf = Object.values(fails).reduce((a, b) => a + b.length, 0);
-console.log(`${N} rounds: ${rounds} clean, ${nf} failed. Bot won ${ends.bot}, person won ${ends.you}, statements answered ${ends.open}. Avg ${(turnsTot / Math.max(1, rounds - ends.open)).toFixed(1)} turns per defended round.`);
+console.log(`${N} rounds: ${rounds} clean, ${nf} failed. Bot won ${ends.bot}, person won ${ends.you}, statements answered ${ends.open}. Avg ${(turnsTot / Math.max(1, rounds - ends.open)).toFixed(1)} turns per defended round, longest ${globalThis.maxT}.`);
 for (const [k, v] of Object.entries(fails)) { console.log(`\n== ${k}: ${v.length}`); console.log(v.slice(0, 2).join('\n--\n')); }
 process.exitCode = nf ? 1 : 0;
