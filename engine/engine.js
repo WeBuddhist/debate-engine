@@ -1,244 +1,606 @@
-// Debate reasoning engine for the Collected Topics (bsdus grwa).
-// Pure functions over an ontology: is-a links + mutually exclusive divisions.
-// Three-valued: 'yes' | 'no' | 'unknown'. The engine never guesses.
+// debate-engine v2: a three-valued reasoner for the Collected Topics (bsdus grwa).
+// Knowledge: terms (each label is its own term), extensions (equivalent terms share one),
+// is-a links, mutually exclusive divisions, and explicit relations (cause, harm, definition).
+// Predicates are parsed into a small language so the book's compound phrases can be evaluated.
 (function (root) {
+  'use strict';
+  const YES = 'yes', NO = 'no', UNK = 'unknown';
+  const neg3 = v => v === YES ? NO : v === NO ? YES : UNK;
+  const and3 = (a, b) => a === NO || b === NO ? NO : a === YES && b === YES ? YES : UNK;
+  const or3 = (a, b) => a === YES || b === YES ? YES : a === NO && b === NO ? NO : UNK;
   const ANS = { ACCEPT: 'འདོད', NOT_EST: 'རྟགས་མ་གྲུབ', NO_PERV: 'མ་ཁྱབ', UNKNOWN: 'unknown' };
 
+  // ---------- text helpers ----------
+  const TS = '་';
+  function norm(s) { return (s || '').replace(/[\s།༔]+/g, '').replace(/་+/g, TS).replace(/^་|་$/g, ''); }
+  const J = (...xs) => xs.filter(Boolean).map(x => x.replace(/\s+$/, '')).reduce((a, b) => (a === '' ? b : /[།་]$/.test(a) ? a + b : a + TS + b), '');
+  const GEN = '(?:ཀྱི|གྱི|གི|འི|ཡི)';
+
+  // ---------- knowledge base ----------
   function KB(onto) {
-    this.terms = {}; this.index = {}; this.children = {};
-    for (const t of onto.terms) {
-      this.terms[t.id] = t; this.children[t.id] = this.children[t.id] || [];
-      for (const lab of [t.bo, ...(t.aliases || [])]) this.index[norm(lab)] = this.index[norm(lab)] || t.id;
-      if (t.en) this.index[t.en.toLowerCase()] = this.index[t.en.toLowerCase()] || t.id;
+    this.t = {}; this.idx = {}; this.kids = {}; this.disj = {}; this.rel = { cause: [], harm: [] }; this.pairs = {};
+    for (const x of onto.terms) {
+      this.t[x.id] = Object.assign({ parents: [], aliases: [], self_is: [], kind: 'class' }, x);
     }
-    for (const t of onto.terms) for (const p of t.parents) (this.children[p] = this.children[p] || []).push(t.id);
-    this.disj = {}; // id -> {otherId: groupIndex}
-    onto.disjoint.forEach((g, gi) => g.forEach(a => g.forEach(b => { if (a !== b) (this.disj[a] = this.disj[a] || {})[b] = gi; })));
+    // every alias becomes its own term that shares the extension of the main term
+    for (const x of onto.terms) for (const a of (x.aliases || [])) {
+      const id = x.id + '~' + norm(a);
+      if (!this.t[id]) this.t[id] = { id, bo: a, en: (x.en || '') + ' (as "' + a + '")', parents: [], aliases: [], self_is: [], kind: x.kind, same: x.id };
+    }
+    for (const id in this.t) {
+      const x = this.t[id];
+      for (const lab of [x.bo]) { const k = norm(lab); if (!this.idx[k]) this.idx[k] = id; }
+      if (x.en && !x.same) this.idx['en:' + x.en.toLowerCase()] = id;
+    }
+    for (const id in this.t) for (const p of this.t[id].parents) (this.kids[p] = this.kids[p] || []).push(id);
+    (onto.disjoint || []).forEach((g, gi) => g.forEach(a => g.forEach(b => { if (a !== b) (this.disj[a] = this.disj[a] || {})[b] = gi; })));
+    for (const r of (onto.relations || [])) (this.rel[r[0]] = this.rel[r[0]] || []).push(r);
+    for (const k in (onto.pairs || {})) this.pairs[norm(k)] = onto.pairs[k];
+    for (const r of this.rel.definition || []) { this.t[r[1]].defines = r[2]; this.t[r[2]].definedBy = r[1]; }
     this._anc = {};
   }
-  function norm(s) { return (s || '').replace(/[\s།༔]+/g, '').replace(/་+$/, '').replace(/་+/g, '་'); }
-
-  KB.prototype.lookup = function (label) {
-    let k = norm(label);
-    if (this.index[k]) return this.index[k];
-    if (this.index[label && label.toLowerCase && label.toLowerCase().trim()]) return this.index[label.toLowerCase().trim()];
-    // strip common trailing particles
-    for (const suf of ['་ཉིད', '་དེ', '་ཡང', '་ཀྱང', '་པ', '་བ']) if (k.endsWith(suf) && this.index[k.slice(0, -suf.length)]) return this.index[k.slice(0, -suf.length)];
-    for (const suf of ['་པ', '་བ']) if (this.index[k + suf]) return this.index[k + suf];
+  KB.prototype.ext = function (id) { let x = this.t[id]; while (x && x.same) x = this.t[x.same]; return x ? x.id : id; };
+  KB.prototype.label = function (n) {
+    if (typeof n === 'string') return this.t[n] ? this.t[n].bo : n;
+    if (n.not) return J(this.label(n.not), 'མ་ཡིན་པ');
+    if (n.pair) return J(this.label(n.pair[0]), 'དང་') + J(this.label(n.pair[1]), 'གཉིས');
+    if (n.rc) return n.raw || '?';
+    return '?';
+  };
+  KB.prototype.en = function (n) {
+    if (typeof n === 'string') return this.t[n] ? this.t[n].en : n;
+    if (n.not) return 'non-' + this.en(n.not);
+    if (n.pair) return this.en(n.pair[0]) + ' and ' + this.en(n.pair[1]);
+    if (n.rc) return 'what ' + this.predEn(n.rc);
+    return '?';
+  };
+  KB.prototype.lookup = function (s) {
+    let k = norm(s);
+    if (!k) return null;
+    if (this.idx[k]) return this.idx[k];
+    if (this.idx['en:' + s.toLowerCase().trim()]) return this.idx['en:' + s.toLowerCase().trim()];
+    for (const suf of ['་པ', '་བ', '་ཉིད', '་དེ', '་རྣམས', '་པོ']) if (k.endsWith(suf) && this.idx[k.slice(0, -suf.length)]) return this.idx[k.slice(0, -suf.length)];
+    for (const suf of ['་པ', '་བ', '་པོ']) if (this.idx[k + suf]) return this.idx[k + suf];
+    if (k.endsWith('འི') && this.idx[k.slice(0, -2)]) return this.idx[k.slice(0, -2)];
     return null;
   };
-  KB.prototype.label = function (id) { return this.terms[id] ? this.terms[id].bo : id; };
-  KB.prototype.en = function (id) { return this.terms[id] ? this.terms[id].en : id; };
-
-  // ancestors-or-self of a class, with the path used to reach each
-  KB.prototype.ancestors = function (id) {
+  KB.prototype.anc = function (id) {
+    id = this.ext(id);
     if (this._anc[id]) return this._anc[id];
     const out = { [id]: [id] }, q = [id];
-    while (q.length) { const x = q.shift(); for (const p of this.terms[x].parents) if (!out[p]) { out[p] = out[x].concat(p); q.push(p); } }
+    while (q.length) { const x = q.shift(); for (const p0 of this.t[x].parents) { const p = this.ext(p0); if (!out[p]) { out[p] = out[x].concat(p); q.push(p); } } }
     return (this._anc[id] = out);
   };
-  // What a subject "is": for an instance, its parents and their ancestors; for a class used as
-  // a subject (e.g. "colour"), itself and its ancestors, plus any explicit self_is classes.
+  KB.prototype.exists = function (n) {
+    if (n && n.rc) return YES;
+    if (n && n.not) return typeof n.not === 'string' && this.ext(n.not) === 'existent' ? NO : YES;
+    if (typeof n !== 'string') return and3(this.exists(n.pair[0]), this.exists(n.pair[1]));
+    return this.t[this.ext(n)].nonexistent ? NO : YES;
+  };
+  // what a subject "is": instances get their parents' ancestors; a class used as a subject is itself
+  // and its ancestors, plus explicit self_is (e.g. "object of knowledge" is itself permanent).
   KB.prototype.closure = function (s) {
-    const t = this.terms[s], out = {};
-    const add = (start, prefix) => { const a = this.ancestors(start); for (const k in a) if (!out[k]) out[k] = prefix.concat(a[k]); };
-    if (t.kind === 'instance') t.parents.forEach(p => add(p, [s]));
-    else add(s, []);
-    (t.self_is || []).forEach(p => add(p, [s]));
+    const id = this.ext(s), x = this.t[id], out = {};
+    const add = (st, pre) => { const a = this.anc(st); for (const k in a) if (!out[k]) out[k] = pre.concat(a[k]); };
+    if (x.nonexistent) return out;
+    if (x.kind === 'instance') x.parents.forEach(p => add(p, [s]));
+    else add(id, []);
+    (x.self_is || []).forEach(p => add(p, [s]));
+    if (!out.existent) Object.assign(out, { existent: [s, 'existent'] });
     return out;
   };
-  // find a pair (a in A, b in B) that are in one mutually exclusive division
   KB.prototype.conflict = function (A, B) {
     for (const a in A) { const d = this.disj[a]; if (!d) continue; for (const b in B) if (b in d) return { a, b }; }
     return null;
   };
-  // Is subject s a P?  neg=true means "is not a P".
-  KB.prototype.isA = function (s, p, neg) {
-    const C = this.closure(s); let r;
-    if (C[p]) r = { v: 'yes', path: C[p] };
-    else { const c = this.conflict(C, this.ancestors(p)); r = c ? { v: 'no', via: c.a, against: c.b, path: C[c.a] } : { v: 'unknown' }; }
-    if (neg) r = Object.assign({}, r, { v: r.v === 'yes' ? 'no' : r.v === 'no' ? 'yes' : 'unknown' });
-    return r;
+  // a known subject that is a member of class c, other than `but`
+  KB.prototype.members = function (c, limit) {
+    c = this.ext(c); const out = [];
+    for (const id in this.t) { if (this.t[id].same) continue; if (this.closure(id)[c]) out.push(id); if (limit && out.length >= limit) break; }
+    return out;
   };
-  KB.prototype.subjects = function () { return Object.keys(this.terms); };
-  // Does being R entail being P (or not-P)?  Returns proof or counterexample.
-  KB.prototype.pervades = function (r, p, neg, prefer) {
-    const A = this.ancestors(r);
-    if (!neg && A[p]) return { v: 'yes', path: A[p] };
-    if (neg) { const c = this.conflict(A, this.ancestors(p)); if (c) return { v: 'yes', via: c.a, against: c.b }; }
-    // counterexample: something that is R but fails the predicate
-    const cands = (prefer ? [prefer] : []).concat(this.subjects().sort((x, y) => (this.terms[x].kind === 'instance' ? 0 : 1) - (this.terms[y].kind === 'instance' ? 0 : 1)));
-    for (const x of cands) {
-      if (this.isA(x, r).v === 'yes' && this.isA(x, p, neg).v === 'no') return { v: 'no', counter: x };
+
+  // ---------- truth of "s is T" for a plain term T ----------
+  KB.prototype.isTerm = function (s, T) {
+    if (T && T.rc) return this.holds(s, T.rc);
+    if (typeof T === 'string' && this.t[T] && this.t[this.ext(T)].meta && typeof s !== 'string') return this.meta(s, this.t[this.ext(T)].meta);
+    if (s && s.rc) { // a class defined by a relation, e.g. "what is one with pot": a permanent generality
+      const e = typeof T === 'string' ? this.ext(T) : null;
+      if (e === 'existent' || e === 'permanent') return { v: YES };
+      if (e === 'functioning') return { v: NO, why: 'such a class is permanent' };
+      return { v: UNK };
     }
-    return { v: 'unknown' };
+    if (typeof s !== 'string') {
+      if (s.not && this.exists(s) === NO) return { v: T === 'nonexistent' ? YES : NO, why: 'nothing is that' };
+      if (s.not) { // a negation used as a subject: a permanent, negative phenomenon
+        const e = this.ext(T);
+        if (typeof T === 'string' && ['existent', 'permanent', 'negative', 'nonaffirming_neg'].includes(e)) return { v: e === 'nonaffirming_neg' ? UNK : YES };
+        if (typeof T === 'string' && e === 'functioning') return { v: NO, why: 'a negation is permanent' };
+        return { v: UNK };
+      }
+      if (s.pair) { const a = this.isTerm(s.pair[0], T), b = this.isTerm(s.pair[1], T); return { v: and3(a.v, b.v), why: a.v === NO ? a.why : b.why }; }
+    }
+    if (T && T.not) { const r = this.isTerm(s, T.not); return { v: neg3(r.v), path: r.path, why: r.why }; }
+    if (typeof T !== 'string' || !this.t[T]) return { v: UNK };
+    const sid = this.ext(s), tid = this.ext(T), tx = this.t[tid];
+    if (tid === 'nonexistent') return { v: neg3(this.exists(s)) };
+    if (tx.meta) return this.meta(s, tx.meta);
+    if (this.t[sid].nonexistent) return { v: tid === 'nonexistent' ? YES : NO, why: this.label(s) + ' does not exist' };
+    if (tx.nonexistent) return { v: NO, why: this.label(T) + ' does not exist' };
+    const C = this.closure(s);
+    if (C[tid]) return { v: YES, path: C[tid] };
+    const c = this.conflict(C, this.anc(tid));
+    if (c) return { v: NO, via: c.a, against: c.b, why: `${this.en(s)} is ${this.en(c.a)}, which excludes ${this.en(c.b)}` };
+    // a leaf instance is not some other leaf instance
+    if (this.t[tid].kind === 'instance' && sid !== tid) return { v: NO, why: 'different individuals' };
+    return { v: UNK };
   };
-  // Evaluate "S ཆོས་ཅན། (not) P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།" and choose the correct reply.
+
+  // ---------- relations between two subjects ----------
+  KB.prototype.relation = function (rel, a, b) {
+    const ea = typeof a === 'string' ? this.ext(a) : null, eb = typeof b === 'string' ? this.ext(b) : null;
+    const same = JSON.stringify(a) === JSON.stringify(b);
+    const exA = this.exists(a), exB = this.exists(b);
+    const diff = () => same ? NO : and3(exA, exB); // different = two existents that are not the same
+    switch (rel) {
+      case 'one': return { v: same ? YES : NO };
+      case 'different': return { v: diff() };
+      case 'equivalent': // དོན་གཅིག / ཡིན་ཁྱབ་མཉམ
+        if (same) return { v: NO, why: 'equivalence needs two different things' };
+        if (ea && eb) return { v: ea === eb ? YES : (this.compare(a, b).kind === 'equivalent' ? YES : (this.compare(a, b).kind === UNK ? UNK : NO)) };
+        return { v: UNK };
+      case 'contradictory': { // འགལ་བ: different, with no common locus
+        if ((a.not && a.not === b) || (b.not && b.not === a)) return { v: YES, why: 'direct contradictories' };
+        if (diff() !== YES) return { v: diff() === NO ? NO : UNK, why: 'contradictories must be two different existents' };
+        if (typeof a !== 'string' || typeof b !== 'string') return { v: UNK };
+        const k = this.compare(a, b).kind;
+        return { v: k === 'contradictory' ? YES : k === UNK ? UNK : NO };
+      }
+      case 'coexist_incompatible': { // ལྷན་ཅིག་མི་གནས་འགལ
+        const h = this.rel.harm.some(r => (this.ext(r[1]) === ea && this.ext(r[2]) === eb) || (this.ext(r[1]) === eb && this.ext(r[2]) === ea));
+        return { v: h ? YES : (this.isTerm(a, 'functioning').v === NO || this.isTerm(b, 'functioning').v === NO ? NO : UNK) };
+      }
+      case 'mutually_exclusive': { // ཕན་ཚུན་སྤང་འགལ
+        const c = this.relation('contradictory', a, b).v;
+        const nonThing = or3(neg3(this.isTerm(a, 'functioning').v), neg3(this.isTerm(b, 'functioning').v));
+        return { v: and3(c, nonThing) };
+      }
+      case 'related': { // a is related to b: same-nature or causal
+        const d = diff(); if (d !== YES) return { v: d === NO ? NO : UNK };
+        const s = this.relation('same_nature', a, b).v; if (s === YES) return { v: YES, why: 'same-nature relation' };
+        const c = this.relation('causally_related', a, b).v; if (c === YES) return { v: YES, why: 'causal relation' };
+        return { v: s === NO && c === NO ? NO : UNK };
+      }
+      case 'same_nature': { // བདག་གཅིག་འབྲེལ: different, and a is b
+        const d = diff(); if (d !== YES) return { v: d === NO ? NO : UNK };
+        if (typeof a !== 'string' || typeof b !== 'string') return { v: UNK };
+        const r = this.isTerm(a, b).v;
+        if (r !== YES) return { v: r };
+        if (this.isTerm(a, 'functioning').v === NO && this.isTerm(b, 'functioning').v === NO) return { v: YES };
+        return { v: YES };
+      }
+      case 'causally_related': // དེ་བྱུང་འབྲེལ: a arises from b
+        if (typeof a !== 'string' || typeof b !== 'string') return { v: UNK };
+        if (this.causes(b, a) === YES) return { v: YES };
+        return { v: this.isTerm(a, 'functioning').v === NO || this.isTerm(b, 'functioning').v === NO ? NO : UNK };
+    }
+    return { v: UNK };
+  };
+  // does c cause e (directly or indirectly)?
+  KB.prototype.causes = function (c, e, kind) {
+    c = this.ext(c); e = this.ext(e);
+    const edges = this.rel.cause.filter(r => !kind || r[3] === kind || (kind === 'indirect' && r[3] === 'indirect'));
+    const direct = edges.filter(r => this.ext(r[1]) === c && this.ext(r[2]) === e);
+    if (direct.length) return YES;
+    if (kind && kind !== 'indirect') return this.isTerm(c, 'functioning').v === NO || this.isTerm(e, 'functioning').v === NO ? NO : UNK;
+    // transitive
+    const seen = { [c]: 1 }, q = [c];
+    while (q.length) { const x = q.shift(); for (const r of this.rel.cause) if (this.ext(r[1]) === x) { const y = this.ext(r[2]); if (y === e) return YES; if (!seen[y]) { seen[y] = 1; q.push(y); } } }
+    if (c === e) return NO;
+    return this.isTerm(c, 'functioning').v === NO || this.isTerm(e, 'functioning').v === NO ? NO : UNK;
+  };
+  // compare two class terms: equivalent / three possibilities / four possibilities / contradictory
+  KB.prototype.compare = function (a, b) {
+    const A = this.anc(a), B = this.anc(b), ea = this.ext(a), eb = this.ext(b);
+    if (ea === eb) return { kind: 'equivalent' };
+    if (this.conflict(A, B) || (this.t[ea].kind === 'instance' && this.t[eb].kind === 'instance')) return { kind: 'contradictory' };
+    if (A[eb]) return { kind: 'three', wider: b };
+    if (B[ea]) return { kind: 'three', wider: a };
+    const both = this.members(ea).filter(x => this.closure(x)[eb]);
+    if (both.length) return { kind: 'four', witness: both[0] };
+    return { kind: UNK };
+  };
+
+  // ---------- "of" relations: S is X's cause / effect / particular / generality / definition ... ----------
+  KB.prototype.ofRel = function (rel, s, x) {
+    if (typeof s !== 'string' || typeof x !== 'string') return { v: UNK };
+    const es = this.ext(s), ex = this.ext(x);
+    switch (rel) {
+      case 'cause': return { v: this.causes(s, x) };
+      case 'effect': return { v: this.causes(x, s) };
+      case 'direct_cause': return { v: this.causes(s, x, 'direct') };
+      case 'substantial_cause': return { v: this.causes(s, x, 'substantial') };
+      case 'cooperative_condition': return { v: this.causes(s, x, 'cooperative') };
+      case 'particular': { // s is a particular of x
+        if (s === x) return { v: NO, why: 'a thing is not its own particular' };
+        const r = this.isTerm(s, x).v; if (r !== YES) return { v: r };
+        const others = this.members(ex, 3).filter(m => m !== es && m !== ex);
+        return { v: others.length ? YES : UNK, why: others.length ? `${this.en(others[0])} is also ${this.en(x)}` : '' };
+      }
+      case 'generality': return this.ofRel('particular', x, s);
+      case 'definition': return { v: this.t[es].defines ? (this.ext(this.t[es].defines) === ex ? YES : NO) : (this.t[s].same && this.t[ex].definedBy && this.ext(this.t[ex].definedBy) === es ? YES : NO) };
+      case 'definiendum': return this.ofRel('definition', x, s);
+      case 'illustration': return s === x ? { v: NO } : { v: this.isTerm(s, x).v };
+      case 'isolate': return { v: s === x ? YES : NO };
+    }
+    return { v: UNK };
+  };
+
+  // ---------- predicate language ----------
+  // {k:'is',t} {k:'not',p} {k:'rel',rel,o} {k:'of',rel,o} {k:'exists'} {k:'self'} {k:'perv',t} {k:'meta',m}
+  KB.prototype.holds = function (s, p, ctx) {
+    ctx = ctx || {};
+    const self = o => o === 'SELF' ? s : (o && o.not === 'SELF') ? { not: s } : o;
+    switch (p.k) {
+      case 'not': { const r = this.holds(s, p.p, ctx); return Object.assign({}, r, { v: neg3(r.v) }); }
+      case 'is': {
+        const t = self(p.t);
+        if (typeof t !== 'string' && !t.not && !t.pair) return { v: UNK };
+        if (t === s) return { v: this.exists(s) === YES ? YES : NO, why: 'anything that exists is itself' };
+        if (typeof s === 'string' && typeof t === 'string' && this.t[this.ext(t)].kind === 'instance' && this.ext(s) !== this.ext(t) && this.t[this.ext(s)].kind !== 'instance') return { v: NO };
+        return this.isTerm(s, t);
+      }
+      case 'exists': return { v: this.exists(s) };
+      case 'self': return s.pair ? { v: NO, why: 'nothing is both members of a pair, so the pair is not itself' } : { v: this.exists(s) };
+      case 'rel': {
+        if (s.pair && p.o === 'PAIR') return this.relation(p.rel, s.pair[0], s.pair[1]);
+        return this.relation(p.rel, s, self(p.o));
+      }
+      case 'of': return this.ofRel(p.rel, s, self(p.o));
+      case 'inv': return this.ofRel(p.rel, self(p.o), s); // "X is your particular"
+      case 'perv': { // whatever is S is T
+        if (typeof s !== 'string') return { v: UNK };
+        return { v: this.pervades({ k: 'is', t: s }, { k: 'is', t: self(p.t) }).v };
+      }
+      case 'meta': return this.meta(s, p.m);
+      case 'xis': { const o = self(p.o); return this.holds(o, { k: 'is', t: s }); } // "X is you"
+      case 'pervBy': return { v: typeof s === 'string' ? this.pervades({ k: 'is', t: self(p.t) }, { k: 'is', t: s }).v : UNK }; // whatever is X is you
+      case 'has': { // you have a generality / definition / particular
+        if (p.rel === 'generality') return this.meta(s, 'particular');
+        if (p.rel === 'particular') return this.meta(s, 'generality');
+        if (p.rel === 'definition') return { v: typeof s === 'string' && this.t[this.ext(s)].definedBy ? YES : UNK };
+        if (p.rel === 'cause' || p.rel === 'effect') return this.isTerm(s, 'functioning');
+        return { v: UNK };
+      }
+      case 'possible': { // ཡིན་པ་སྲིད་པ: something can be it
+        if (s.pair) return { v: NO, why: 'nothing is both members of a pair' };
+        return { v: this.exists(s) };
+      }
+      case 'common': { const o = self(p.o); if (typeof s !== 'string' || typeof o !== 'string') return { v: UNK }; const k = this.compare(s, o).kind; return { v: k === 'contradictory' ? NO : k === UNK ? UNK : YES }; }
+      case 'anyOf': { let v = NO; for (const it of p.items) { v = or3(v, this.isTerm(s, it).v); if (v === YES) break; } return { v }; }
+      case 'and': return { v: and3(this.holds(s, p.a, ctx).v, this.holds(s, p.b, ctx).v) };
+    }
+    return { v: UNK };
+  };
+  // meta-classes computed from the graph
+  KB.prototype.meta = function (s, m) {
+    if (typeof s !== 'string') {
+      if (s.pair && ['substance_phen', 'definition', 'definiendum'].includes(m)) return { v: NO, why: 'a pair is not itself' };
+      if (s.pair && m === 'isolate_phen') return { v: YES };
+      if (s.pair && m === 'same_essence') { const [a, b] = s.pair; if (typeof a !== 'string' || typeof b !== 'string') return { v: UNK }; if (a === b) return { v: NO }; const x = or3(this.isTerm(a, b).v, this.isTerm(b, a).v); if (x === YES) return { v: YES }; if (this.relation('contradictory', a, b).v === YES) return { v: NO }; return { v: UNK }; }
+      if (s.pair && m === 'direct_contradictory') { const [a, b] = s.pair; return { v: (a.not && a.not === b) || (b.not && b.not === a) ? YES : UNK }; }
+      if (s.pair && ['contradictory', 'related', 'different', 'one', 'equivalent', 'same_nature', 'causally_related', 'mutually_exclusive', 'coexist_incompatible'].includes(m)) return this.relation(m, s.pair[0], s.pair[1]);
+      return { v: UNK };
+    }
+    const id = this.ext(s), x = this.t[s];
+    switch (m) {
+      case 'definiendum': return { v: x.defines ? NO : this.t[id].definedBy ? YES : UNK };
+      case 'definition': return { v: x.defines ? YES : this.t[id].definedBy && !x.same ? NO : UNK };
+      case 'illustration': return { v: this.t[id].kind === 'instance' ? YES : UNK };
+      case 'substance_phen': return { v: this.t[id].meta || x.nonexistent ? UNK : YES };
+
+      case 'isolate_phen': return { v: this.t[id].meta || x.nonexistent ? UNK : NO };
+      case 'contradictory': case 'related': case 'mutually_exclusive': case 'coexist_incompatible': case 'same_nature': case 'causally_related': case 'equivalent': case 'direct_contradictory': return { v: UNK };
+      case 'generality': { const ms = this.members(id, 3).filter(y => y !== id); return { v: ms.length >= 2 ? YES : this.t[id].kind === 'instance' && !(this.kids[id] || []).length ? NO : UNK }; }
+      case 'particular': { const r = this.t[id].parents.length || this.t[id].kind === 'instance'; return { v: r ? YES : UNK }; }
+    }
+    return { v: UNK };
+  };
+  // the universe of known subjects (for counterexamples)
+  KB.prototype.universe = function () {
+    if (!this._u) {
+      this._u = Object.keys(this.t).filter(id => !this.t[id].same).sort((x, y) => (this.t[x].kind === 'instance' ? 0 : 1) - (this.t[y].kind === 'instance' ? 0 : 1));
+      const seen = {}; for (const k in this.pairs) { const key = this.pairs[k].join('|'); if (!seen[key]) { seen[key] = 1; this._u.push({ pair: this.pairs[k].slice() }); } }
+    }
+    return this._u;
+  };
+  const isPlain = p => p.k === 'is' && typeof p.t === 'string' && p.t !== 'SELF';
+  KB.prototype.pervades = function (R, P, prefer) {
+    // structural proof for plain class terms
+    const r = isPlain(R) ? R.t : null, pn = P.k === 'not' && isPlain(P.p) ? P.p.t : null, pp = isPlain(P) ? P.t : null;
+    if (r && pp && this.anc(r)[this.ext(pp)]) return { v: YES, path: this.anc(r)[this.ext(pp)] };
+    const rn = R.k === 'not' && isPlain(R.p) ? R.p.t : null;
+    if (rn && pn && this.anc(pn)[this.ext(rn)]) return { v: YES }; // not-A ⇒ not-B when every B is A
+    if (r && pn && this.conflict(this.anc(r), this.anc(pn))) return { v: YES };
+    if (JSON.stringify(R) === JSON.stringify(P)) return { v: YES };
+    if (P.k === 'exists' || (pp && this.ext(pp) === 'existent')) return { v: YES };
+    // counterexample search
+    const cands = (prefer ? [prefer] : []).concat(this.universe());
+    for (const x of cands) {
+      if (this.holds(x, R).v === YES && this.holds(x, P).v === NO) return { v: NO, counter: x };
+    }
+    return { v: UNK };
+  };
+  // Evaluate S ཆོས་ཅན། P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།
+  const simp = p => { if (!p || typeof p !== 'object') return p; if (p.k === 'not' && p.p && p.p.k === 'not') return simp(p.p.p); if (p.k === 'not') return { k: 'not', p: simp(p.p) }; return p; };
   KB.prototype.evaluate = function (q) {
-    const reason = this.isA(q.s, q.r, q.rneg);
-    const perv = q.rneg ? { v: 'unknown' } : this.pervades(q.r, q.p, q.pneg, q.s);
-    const thesis = this.isA(q.s, q.p, q.pneg);
+    q = Object.assign({}, q, { p: simp(q.p), r: simp(q.r) });
+    const reason = this.holds(q.s, q.r), thesis = this.holds(q.s, q.p);
+    let perv = this.pervades(q.r, q.p, typeof q.s === 'string' ? q.s : null);
+    if (perv.v === UNK && reason.v === YES && thesis.v === NO) perv = { v: NO, counter: q.s };
+    // no counterexample anywhere in the knowledge base, and the thesis is true of this subject
+    if (perv.v === UNK && reason.v === YES && thesis.v === YES) perv = { v: YES, closedWorld: true };
     let answer;
-    if (reason.v === 'no') answer = ANS.NOT_EST;
-    else if (perv.v === 'no') answer = ANS.NO_PERV;
-    else if (reason.v === 'yes' && perv.v === 'yes') answer = ANS.ACCEPT;
-    else if (reason.v === 'yes' && thesis.v === 'no') answer = ANS.NO_PERV; // S itself is the counterexample
+    if (reason.v === NO) answer = ANS.NOT_EST;
+    else if (perv.v === NO) answer = ANS.NO_PERV;
+    else if (reason.v === YES && perv.v === YES) answer = ANS.ACCEPT;
+    else if (reason.v === YES && thesis.v === YES && perv.v === UNK) answer = ANS.UNKNOWN;
     else answer = ANS.UNKNOWN;
     return { answer, reason, perv, thesis };
   };
 
-  // ---------- wording ----------
-  const B = (kb, id) => kb.label(id);
-  const J = (...xs) => xs.filter(Boolean).map(x => x.replace(/\s+$/, '')).reduce((a, b) => (a === '' ? b : /[།་]$/.test(a) ? a + b : a + '་' + b), '');
-  function fmtQ(kb, q) {
-    return J(B(kb, q.s), 'ཆོས་ཅན།') + ' ' + J(B(kb, q.p), q.pneg ? 'མ་' : '', 'ཡིན་པར་ཐལ།') + (q.r ? ' ' + J(q.rlabel || B(kb, q.r), q.rneg ? 'མ་' : '', 'ཡིན་པའི་ཕྱིར།') : '');
-  }
-  function fmtQen(kb, q) {
-    return `Take ${kb.en(q.s)}: it follows that it is ${q.pneg ? 'not ' : ''}${kb.en(q.p)}` + (q.r ? (q.rlabel ? `, because it fits its definition (${q.rlabel}).` : `, because it is ${q.rneg ? 'not ' : ''}${kb.en(q.r)}.`) : '.');
-  }
-  function explain(kb, q, ev) {
-    const L = [];
-    const chain = p => p.map(x => kb.en(x)).join(' → ');
-    if (ev.reason.v === 'yes') L.push(`Reason holds: ${kb.en(q.s)} is ${q.rneg ? 'not ' : ''}${kb.en(q.r)}${ev.reason.path ? ' (' + chain(ev.reason.path) + ')' : ''}.`);
-    if (ev.reason.v === 'no') L.push(`Reason fails: ${kb.en(q.s)} is ${kb.en(ev.reason.via)}, and ${kb.en(ev.reason.via)} excludes ${kb.en(ev.reason.against)}.`);
-    if (ev.reason.v === 'unknown') L.push(`The knowledge base cannot settle whether ${kb.en(q.s)} is ${kb.en(q.r)}.`);
-    if (ev.perv.v === 'yes') L.push(`Pervasion holds: whatever is ${kb.en(q.r)} is ${q.pneg ? 'not ' : ''}${kb.en(q.p)}.`);
-    if (ev.perv.v === 'no') L.push(`No pervasion: ${kb.en(ev.perv.counter)} is ${kb.en(q.r)} but is ${q.pneg ? '' : 'not '}${kb.en(q.p)}.`);
-    return L.join(' ');
-  }
-  // Tibetan justification line for the engine's answer
-  function justifyBo(kb, q, ev) {
-    if (ev.answer === ANS.NOT_EST && ev.reason.via) return J(B(kb, q.s), 'ཆོས་ཅན།') + ' ' + J(B(kb, ev.reason.via), 'ཡིན་པས།') + ' ' + J(B(kb, ev.reason.against), 'མ་ཡིན།');
-    if (ev.answer === ANS.NO_PERV && ev.perv.counter) return J(B(kb, ev.perv.counter), 'ཆོས་ཅན།') + ' ' + J(B(kb, q.r), 'ཡིན་ཡང་') + J(B(kb, q.p), q.pneg ? 'ཡིན་པའི་ཕྱིར།' : 'མ་ཡིན་པའི་ཕྱིར།');
-    return '';
-  }
-
   // ---------- parsing ----------
-  function parse(kb, text) {
-    const t = text.trim();
-    const ansMap = [[/^(འདོད|accept|i accept|yes)/i, ANS.ACCEPT], [/^(རྟགས་?མ་གྲུབ|reason (is )?not established|not established)/i, ANS.NOT_EST], [/^(མ་ཁྱབ|no pervasion|not pervaded)/i, ANS.NO_PERV]];
-    for (const [re, a] of ansMap) if (re.test(t)) return { type: 'answer', answer: a };
-    let m = t.match(/^(.+?)\s*ཆོས་ཅན[།\s]*(.+?)(་མ་|\s+མ་)?(?:ཡིན|ཡོད)་?པར་ཐལ[།\s]*(?:(.+?)(་མ་|\s+མ་)?ཡིན་?པའི་ཕྱིར)?/);
-    if (m) {
-      const subj = m[1] === 'དེ' ? 'PREV' : kb.lookup(m[1]);
-      return { type: 'consequence', s: subj, p: kb.lookup(m[2]), pneg: !!m[3], r: m[4] ? kb.lookup(m[4]) : null, rneg: !!m[5], raw: { s: m[1], p: m[2], r: m[4] } };
-    }
-    m = t.match(/^(.+?)(?:་)?ཡིན་?ན[་\s]*(.+?)(་མ་|\s+མ་)?ཡིན་?པས་ཁྱབ/);
-    if (m) return { type: 'pervasion', r: kb.lookup(m[1]), p: kb.lookup(m[2]), pneg: !!m[3], raw: { r: m[1], p: m[2] } };
-    return { type: 'unparsed' };
-  }
+  const REL_WITH = [ // X དང་ ...
+    ['ལྷན་ཅིག་མི་གནས་འགལ', 'coexist_incompatible'], ['ཕན་ཚུན་སྤང་འགལ', 'mutually_exclusive'], ['བདག་གཅིག་འབྲེལ', 'same_nature'], ['དེ་བྱུང་འབྲེལ', 'causally_related'],
+    ['ཐ་མི་དད', '!different'], ['ཐ་དད', 'different'], ['མ་འབྲེལ', '!related'], ['འབྲེལ', 'related'], ['མི་འགལ', '!contradictory'], ['འགལ', 'contradictory'],
+    ['དོན་གཅིག', 'equivalent'], ['ཡིན་ཁྱབ་མཉམ', 'equivalent'], ['ཁྱབ་མཉམ', 'equivalent'], ['གཅིག', 'one']];
+  const REL_OF = [['ལྷན་ཅིག་བྱེད་རྐྱེན', 'cooperative_condition'], ['ཉེར་ལེན', 'substantial_cause'], ['དངོས་རྒྱུ', 'direct_cause'], ['རྒྱུ', 'cause'], ['སྐྱེད་བྱེད', 'cause'],
+    ['དངོས་འབྲས', 'effect'], ['འབྲས་བུ', 'effect'], ['བསྐྱེད་བྱ', 'effect'], ['བྱེ་བྲག', 'particular'], ['སྤྱི', 'generality'], ['མཚན་ཉིད', 'definition'], ['མཚོན་བྱ', 'definiendum'], ['མཚན་གཞི', 'illustration'], ['རང་ལྡོག', 'isolate'], ['ལྡོག་པ', 'isolate']];
+  const META = [['མཚོན་བྱ', 'definiendum'], ['མཚན་ཉིད', 'definition'], ['སྤྱི', 'generality'], ['བྱེ་བྲག', 'particular'],
+    ['འགལ་བ', 'contradictory'], ['འབྲེལ་བ', 'related'], ['ཐ་དད', 'different'], ['གཅིག', 'one'], ['དོན་གཅིག', 'equivalent'], ['བདག་གཅིག་འབྲེལ', 'same_nature'], ['དེ་བྱུང་འབྲེལ', 'causally_related']];
 
-  // ---------- debate state ----------
-  function Debate(kb) { this.kb = kb; this.stack = []; this.commit = { you: [], bot: [] }; this.over = null; this.score = { you: 0, bot: 0 }; }
-  const key = c => c.type === 'thesis' ? `T|${c.s}|${c.p}|${c.neg ? 1 : 0}` : `P|${c.r}|${c.p}|${c.neg ? 1 : 0}`;
-  Debate.prototype.commitTo = function (side, c) { if (!this.commit[side].some(x => key(x) === key(c))) this.commit[side].push(c); };
-  // does a new thesis contradict something this side already accepted?
-  Debate.prototype.contradiction = function (side, c) {
-    const kb = this.kb;
-    for (const x of this.commit[side]) if (x.type === 'thesis' && x.s === c.s && x.p === c.p && x.neg !== c.neg) return x;
-    for (const x of this.commit[side]) {
-      if (x.type !== 'thesis' || x.s !== c.s) continue;
-      if (!x.neg && !c.neg && kb.conflict(kb.ancestors(x.p), kb.ancestors(c.p))) return x;
-    }
+  KB.prototype.parseSubject = function (str, prev) {
+    let k = norm(str).replace(/་?(?:ཡིན|ཡོད)$/, '');
+    if (!k) return null;
+    if (k === 'དེ' || k === 'དེ་ཉིད') return prev && !this._pred ? prev : null;
+    if (k === 'ཁྱོད') return 'SELF';
+    if (this.pairs[k]) return { pair: this.pairs[k].slice() };
+    let m = k.match(/^(.+?)་?དང་(.+?)་གཉིས(?:་པོ|་ཀ)?$/);
+    if (m) { const a = this.parseSubject(m[1]), b = this.parseSubject(m[2]); return a && b ? { pair: [a, b] } : null; }
+    m = k.match(/^(.+)་གཉིས(?:་པོ|་ཀ)?$/); if (m && this.pairs[m[1]]) return { pair: this.pairs[m[1]].slice() };
+    m = k.match(/^(.+?)་?མ་ཡིན་པ$/); if (m) { const b = this.parseSubject(m[1]); return b && typeof b === 'string' ? { not: b } : null; }
+    m = k.match(/^(.+?)་?(?:ཡིན་པ་)?ལས་ལོག་པ$/); if (m) { const b = this.parseSubject(m[1]); return b && typeof b === 'string' ? { not: b } : null; }
+    const hit = this.lookup(k); if (hit) return hit;
+    if (!this._pred && (m = k.match(/^(.+?)་དང་(.+)$/))) { const p = this.parsePred(k + '་ཡིན', prev); if (p && p.k !== 'is') return { rc: p, raw: k }; }
     return null;
   };
-  // a reason the bot can give for "S is (not) P", one step down the tree
-  Debate.prototype.proofStep = function (s, p, neg) {
-    const kb = this.kb, r = kb.isA(s, p, neg);
-    if (!neg && r.v === 'yes') {
-      const path = r.path; // s ... p
-      const i = path.indexOf(p);
-      const step = i > 1 ? path[i - 1] : null;
-      if (step && step !== s) return { s, p, pneg: false, r: step };
-      const def = kb.terms[p].definition;
-      return { s, p, pneg: false, r: p, rlabel: def || kb.label(p) };
+  // a predicate phrase such as "དངོས་པོ་མ་ཡིན", "ཁྱོད་བུམ་པ་དང་འགལ་བ་ཡིན", "བུམ་པའི་རྒྱུ་ཡིན"
+  KB.prototype.parsePred = function (str, prev) {
+    let k = norm(str), pol = true, m, hasExist = false;
+    if ((m = k.match(/^(.*?)་?(མ་ཡིན|མིན)$/))) { k = m[1]; pol = false; }
+    else if ((m = k.match(/^(.*?)་?ཡིན$/))) k = m[1];
+    else if ((m = k.match(/^(.*?)་?མེད$/))) { const p = this.parsePred(m[1] + '་ཡོད', prev); return p && { k: 'not', p }; }
+    else if ((m = k.match(/^(.*?)་?ཡོད$/))) { k = m[1]; hasExist = true; if (!k || k === 'ཁྱོད') return { k: 'exists' }; }
+    const wrap = p => p ? (pol ? p : { k: 'not', p }) : null;
+    // X ལས་ལོག་པ (isolate from X) = not X ; double negations
+    if (hasExist && /ལས་ལོག་པ/.test(k)) return null;
+    if ((m = k.match(/^(.+?)་?(?:ཡིན་པ་)?ལས་ལོག་པ$/))) { const inner = this.parsePred(m[1].replace(/་མ$/, '་མ་ཡིན').replace(/་?(?<!མ་)$/, ''), prev); return inner && wrap({ k: 'not', p: m[1].endsWith('མ') ? { k: 'not', p: inner.p || inner } : inner }); }
+    if (k === 'ཁྱོད་ཁྱོད་རང' || k === 'ཁྱོད་རང') return wrap({ k: 'self' });
+    if ((m = k.match(/^ཁྱོད་ཡིན་ན་(.+?)་?ཡིན་པས་ཁྱབ$/))) { const t = this.parseSubject(m[1], prev); return t && wrap({ k: 'perv', t }); }
+    if ((m = k.match(/^(.+?)་?ཡིན་ན་ཁྱོད་ཡིན་པས་ཁྱབ$/))) { const t = this.parseSubject(m[1], prev); return t && wrap({ k: 'pervBy', t }); }
+    if ((m = k.match(/^ཁྱོད་ཀྱི་(སྤྱི|བྱེ་བྲག|མཚན་ཉིད|རྒྱུ|འབྲས་བུ)$/)) && hasExist) return wrap({ k: 'has', rel: { 'སྤྱི': 'generality', 'བྱེ་བྲག': 'particular', 'མཚན་ཉིད': 'definition', 'རྒྱུ': 'cause', 'འབྲས་བུ': 'effect' }[m[1]] });
+    if ((m = k.match(/^(?:ཁྱོད་)?ཡིན་པ་(མི་)?སྲིད་པའི་(.+)$/))) { const t = this.parseSubject(m[2], prev); if (t) { const p = { k: 'and', a: { k: 'is', t }, b: m[1] ? { k: 'not', p: { k: 'possible' } } : { k: 'possible' } }; return wrap(p); } }
+    if ((m = k.match(/^(?:ཁྱོད་དང་)?(.+?)(?:་གཉིས)?(?:་ཀྱི|་གྱི|་གི|འི|་ཡི)་གཞི་མཐུན$/)) && hasExist) { const o = this.parseSubject(m[1].replace(/^ཁྱོད་དང་/, ''), prev); return o && wrap({ k: 'common', o }); }
+    if ((m = k.match(/^(.+?)་(?:གཉིས|གསུམ|བཞི|ལྔ|དྲུག|བདུན|བརྒྱད|དགུ|བཅུ|བཅུ་གཅིག)(?:་པོ)?་གང་རུང$/))) {
+      const c = this.lookup(m[1]); if (c && (this.kids[this.ext(c)] || []).length) return wrap({ k: 'anyOf', items: this.kids[this.ext(c)].slice() });
+      const pr = this.pairs[norm(m[1])] || (this.pairs[norm(m[1]) + '་གཉིས']); if (pr) return wrap({ k: 'anyOf', items: pr.slice() });
     }
-    if (neg && r.v === 'yes') { // s is not p: give the excluding class
-      const ex = kb.isA(s, p, false);
-      return { s, p, pneg: true, r: ex.via };
-    }
-    return null;
-  };
-  Debate.prototype.say = function (who, bo, en, extra) { return Object.assign({ who, bo, en }, extra || {}); };
-  Debate.prototype.posit = function (q, origin) {
-    q.origin = origin || 'bot'; this.stack.push(q);
-    return this.say('bot', fmtQ(this.kb, q), fmtQen(this.kb, q), { q });
-  };
-  // You state a pervasion; the bot looks for a counterexample.
-  Debate.prototype.youClaim = function (r, p, pneg) {
-    const kb = this.kb, out = [];
-    this.commitTo('you', { type: 'perv', r, p, neg: pneg });
-    const pv = kb.pervades(r, p, pneg);
-    if (pv.v === 'yes') { out.push(this.say('bot', 'འདོད། ཁྱབ་པ་ཡོད།', `I accept: whatever is ${kb.en(r)} is ${pneg ? 'not ' : ''}${kb.en(p)}.`)); return out; }
-    if (pv.v === 'unknown') { out.push(this.say('bot', 'ཐེ་ཚོམ།', `I can't find a counterexample in my knowledge base, so I won't contest it.`)); return out; }
-    out.push(this.say('bot', J(kb.label(r), 'ཡིན་ན་') + J(kb.label(p), pneg ? 'མ་' : '', 'ཡིན་པས་ཁྱབ་ཟེར་ན།'), `You say: whatever is ${kb.en(r)} is ${pneg ? 'not ' : ''}${kb.en(p)}.`));
-    out.push(this.posit({ s: pv.counter, p, pneg, r }, 'root'));
-    return out;
-  };
-  // The bot challenges you with a consequence.
-  Debate.prototype.challenge = function (q) { return [this.posit(q, 'root')]; };
-  Debate.prototype.youAnswer = function (answer) {
-    const kb = this.kb, out = [], q = this.stack[this.stack.length - 1];
-    if (!q || this.over) return [this.say('bot', '', 'There is no open consequence. Make a claim or start a new challenge.')];
-    const ev = kb.evaluate(q);
-    const right = ev.answer === answer;
-    const win = (bo, en) => { this.over = 'bot'; this.score.bot++; out.push(this.say('bot', bo, en, { end: true })); };
-    if (answer === ANS.ACCEPT) {
-      const c = { type: 'thesis', s: q.s, p: q.p, neg: !!q.pneg };
-      const clash = this.contradiction('you', c);
-      this.commitTo('you', c);
-      if (clash) { win(`ཁས་བླངས་འགལ། ཙཱ་ཐ།`, `Contradiction with your own commitments: you already accepted that ${kb.en(clash.s)} is ${clash.neg ? 'not ' : ''}${kb.en(clash.p)}.`); return out; }
-      if (ev.thesis.v === 'no') { // push the contradiction
-        const step = this.proofStep(q.s, q.p, !q.pneg);
-        if (step) { out.push(this.posit(step, 'refute')); return out; }
+    if ((m = k.match(/^(.+?)་?(?:དང་)?(.+?)་གང་རུང$/))) { const a = this.lookup(m[1]), b = this.lookup(m[2]); if (a && b) return wrap({ k: 'anyOf', items: [a, b] }); const pr = this.pairs[norm(m[1] + m[2])]; if (pr) return wrap({ k: 'anyOf', items: pr.slice() }); }
+    k = k.replace(/^ཁྱོད་གཉིས་(?!ཀྱི)/, '').replace(/^ཁྱོད་(?=ཁྱོད་དང)/, '');
+    if ((m = k.match(/^(.+?)་ཁྱོད$/))) { const o = m[1] === 'ཁྱོད་མ་ཡིན་པ' ? { not: 'SELF' } : this.parseSubject(m[1], prev); return o && wrap({ k: 'xis', o }); }
+    k = k.replace(/^ཁྱོད་(?!ཡིན|ཀྱི|ཁྱོད)/, '');
+    if ((m = k.match(/^ཁྱོད་ཀྱི་(.+)$/))) k = 'ཁྱོད་' + m[1];
+    // relations "X དང་REL"
+    for (const [w, rel] of REL_WITH) {
+      const re = new RegExp('^(.+?)་?དང་(?:ཕན་ཚུན་)?' + w + '(?:་བ|་པ)?$');
+      if ((m = k.match(re))) {
+        const o = m[1] === 'ཁྱོད' ? 'SELF' : this.parseSubject(m[1], prev); if (!o) return null;
+        const p = rel[0] === '!' ? { k: 'not', p: { k: 'rel', rel: rel.slice(1), o } } : { k: 'rel', rel, o };
+        return wrap(p);
       }
-      if (ev.thesis.v === 'yes') { out.push(this.say('bot', 'ལེགས།', 'Correct, that follows.')); this.stack.pop(); return this.resume(out); }
-      out.push(this.say('bot', 'ཐེ་ཚོམ།', 'My knowledge base cannot settle that thesis, so I will not press it.')); this.stack.pop(); return this.resume(out);
     }
-    if (answer === ANS.NOT_EST) {
-      this.commitTo('you', { type: 'thesis', s: q.s, p: q.r, neg: !q.rneg });
-      if (ev.reason.v === 'no') { this.score.you++; out.push(this.say('bot', 'རྟགས་མ་གྲུབ་པ་བདེན།', 'Right, the reason is not established. ' + explain(kb, q, ev))); this.stack.pop(); return this.resolveRoot(out, q); }
-      if (ev.reason.v === 'yes') { const step = this.proofStep(q.s, q.r, !!q.rneg); out.push(this.say('bot', 'མ་གྲུབ་ན།', 'You say the reason is not established. Then:')); out.push(this.posit(step, 'prove-reason')); return out; }
-      out.push(this.say('bot', 'ཐེ་ཚོམ།', 'I cannot prove the reason from my knowledge base. Point to you.')); this.stack.pop(); return this.resolveRoot(out, q);
+    // "X ཁྱོད་ཀྱི་REL" (X is your REL)
+    for (const [w, rel] of REL_OF) {
+      const re = new RegExp('^(.+?)་ཁྱོད་ཀྱི་' + w + '(?:་པ)?$');
+      if ((m = k.match(re))) { const o = this.parseSubject(m[1], prev); return o && wrap({ k: 'inv', rel, o }); }
     }
-    if (answer === ANS.NO_PERV) {
-      if (this.commit.you.some(x => x.type === 'perv' && x.r === q.r && x.p === q.p && x.neg === !!q.pneg)) { win('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', `You yourself asserted that whatever is ${kb.en(q.r)} is ${q.pneg ? 'not ' : ''}${kb.en(q.p)}.`); return out; }
-      if (ev.perv.v === 'no' || (ev.answer === ANS.NO_PERV)) { this.score.you++; out.push(this.say('bot', 'མ་ཁྱབ་པ་བདེན།', 'Right, there is no pervasion. ' + explain(kb, q, ev))); this.stack.pop(); return this.resolveRoot(out, q); }
-      if (ev.perv.v === 'yes') { this.commitTo('bot', { type: 'perv', r: q.r, p: q.p, neg: !!q.pneg }); out.push(this.say('bot', J(kb.label(q.r), 'ཡིན་ན་') + J(kb.label(q.p), q.pneg ? 'མ་' : '', 'ཡིན་པས་ཁྱབ་སྟེ།'), 'There is pervasion. ' + explain(kb, q, ev) + ' Answer the consequence again.')); return out; }
-      out.push(this.say('bot', 'ཐེ་ཚོམ།', 'I cannot settle the pervasion. Point to you.')); this.stack.pop(); return this.resolveRoot(out, q);
+    // "X ཡི་REL"
+    for (const [w, rel] of REL_OF) {
+      const re = new RegExp('^(.+?)' + GEN + '་' + w + '(?:་པ)?$');
+      if ((m = k.match(re))) {
+        const o = m[1] === 'ཁྱོད' || m[1] === 'ཁྱོད་ཀ' ? 'SELF' : this.parseSubject(m[1], prev);
+        // "the definiendum that is triply-qualified-imputed" reads as a kind, not "X's definiendum"
+        const cls = this.lookup(w); if (o && cls && typeof o === 'string' && this.ext(o) === this.ext(cls)) return wrap({ k: 'is', t: cls });
+        if (o) return wrap({ k: 'of', rel, o });
+      }
+      const re2 = new RegExp('^ཁྱོད་ཀྱི་' + w + '$');
+      if (k.match(re2)) return null;
+    }
+    if (hasExist) return null;
+    for (const [w, mm] of META) if (k === w || k === w + '་བ' || k === w + '་པ') {
+      const t = this.lookup(k); if (t && !['contradictory', 'related', 'different', 'one', 'equivalent', 'same_nature', 'causally_related'].includes(mm)) return wrap({ k: 'is', t });
+      return wrap({ k: 'meta', m: mm });
+    }
+    this._pred = true; const t = this.parseSubject(k, prev); this._pred = false;
+    return t ? wrap({ k: 'is', t }) : null;
+  };
+  // parse one line of input
+  KB.prototype.parse = function (text, prev) {
+    const t = (text || '').trim();
+    if (/^(འདོད|accept|yes|i accept)\b|^འདོད/i.test(t)) return { type: 'answer', answer: ANS.ACCEPT };
+    if (/^(རྟགས་?མ་གྲུབ|མ་གྲུབ|reason (is )?not established|not established)/i.test(t)) return { type: 'answer', answer: ANS.NOT_EST };
+    if (/^(མ་ཁྱབ|no pervasion|not pervaded|doesn'?t pervade)/i.test(t)) return { type: 'answer', answer: ANS.NO_PERV };
+    let m = t.match(/^(.+?)\s*ཆོས་ཅན[།\s]*(.+?)(?:པར|བར|ར)་?ཐལ[།\s]*(?:(.+?)(?:པའི|བའི|འི)་?ཕྱིར)?/);
+    if (m) {
+      const s = this.parseSubject(m[1], prev);
+      const p = this.parsePred(m[2], s), r = m[3] ? this.parsePred(m[3], s) : null;
+      return { type: 'consequence', s, p, r, raw: { s: m[1], p: m[2], r: m[3] } };
+    }
+    m = t.match(/^(.+?)(?:་)?ཡིན་?ན[་\s]*(.+?)(?:པས|བས|ས)་?ཁྱབ/);
+    if (m) { const r = this.parsePred(m[1] + '་ཡིན'), p = this.parsePred(m[2]); return { type: 'pervasion', r, p, raw: { r: m[1], p: m[2] } }; }
+    const term = this.lookup(t);
+    if (term) return { type: 'term', id: term };
+    return { type: 'unparsed' };
+  };
+
+  // ---------- wording ----------
+  KB.prototype.predBo = function (p) {
+    const L = x => x === 'SELF' ? 'ཁྱོད' : this.label(x);
+    switch (p.k) {
+      case 'not': { const inner = this.predBo(p.p); return inner.endsWith('ཡིན') ? inner.replace(/ཡིན$/, 'མ་ཡིན') : inner.replace(/ཡོད$/, 'མེད'); }
+      case 'is': return J(L(p.t), 'ཡིན');
+      case 'exists': return 'ཡོད';
+      case 'self': return 'ཁྱོད་ཁྱོད་རང་ཡིན';
+      case 'rel': { const w = REL_WITH.find(r => r[1] === p.rel); return J(L(p.o), 'དང་') + J(w ? w[0] : p.rel, 'ཡིན'); }
+      case 'of': { const w = REL_OF.find(r => r[1] === p.rel); return J(L(p.o) + 'འི', w ? w[0] : p.rel, 'ཡིན').replace(/([ཀ-ྼ])་འི/, '$1འི'); }
+      case 'inv': { const w = REL_OF.find(r => r[1] === p.rel); return J(L(p.o), 'ཁྱོད་ཀྱི', w ? w[0] : p.rel, 'ཡིན'); }
+      case 'perv': return J('ཁྱོད་ཡིན་ན', L(p.t), 'ཡིན་པས་ཁྱབ');
+      case 'meta': { const w = META.find(r => r[1] === p.m); return J(w ? w[0] : p.m, 'ཡིན'); }
+    }
+    return '?';
+  };
+  KB.prototype.predEn = function (p) {
+    const L = x => x === 'SELF' ? 'itself' : this.en(x);
+    switch (p.k) {
+      case 'not': { const x = this.predEn(p.p); return /^is /.test(x) ? x.replace(/^is /, 'is not ') : 'not: ' + x; }
+      case 'is': return 'is ' + L(p.t);
+      case 'exists': return 'exists';
+      case 'self': return 'is itself';
+      case 'rel': return `is ${p.rel.replace(/_/g, ' ')} with ${L(p.o)}`;
+      case 'of': return `is a ${p.rel.replace(/_/g, ' ')} of ${L(p.o)}`;
+      case 'inv': return `has ${L(p.o)} as its ${p.rel.replace(/_/g, ' ')}`;
+      case 'perv': return `is such that whatever is it is ${L(p.t)}`;
+      case 'meta': return 'is a ' + p.m.replace(/_/g, ' ');
+    }
+    return '?';
+  };
+  const lastTsheg = s => s.replace(/ཡིན$/, '');
+  KB.prototype.fmtQ = function (q) {
+    const p = this.predBo(q.p), r = q.r ? (q.rlabel ? J(q.rlabel, 'ཡིན') : this.predBo(q.r)) : '';
+    return J(this.label(q.s), 'ཆོས་ཅན།') + ' ' + J(p.replace(/(ཡིན|ཡོད|མེད)$/, '$1'), 'པར་ཐལ།').replace(/ཡིན་པར/, 'ཡིན་པར') + (r ? ' ' + J(r, 'པའི་ཕྱིར།') : '');
+  };
+  KB.prototype.fmtQen = function (q) {
+    return `Take ${this.en(q.s)}: it follows that it ${this.predEn(q.p)}` + (q.r ? (q.rlabel ? `, because it fits the definition (${q.rlabel}).` : `, because it ${this.predEn(q.r)}.`) : '.');
+  };
+  KB.prototype.explain = function (q, ev) {
+    const L = [];
+    const chain = p => p.map(x => this.en(x)).join(' → ');
+    if (ev.reason.v === YES) L.push(`The reason holds${ev.reason.path ? ' (' + chain(ev.reason.path) + ')' : ''}.`);
+    if (ev.reason.v === NO) L.push(`The reason does not hold${ev.reason.why ? ': ' + ev.reason.why : ''}.`);
+    if (ev.reason.v === UNK) L.push(`I can't settle whether the reason holds.`);
+    if (ev.perv.v === YES) L.push(ev.perv.closedWorld ? 'I know of no counterexample to the pervasion.' : 'The pervasion holds.');
+    if (ev.perv.v === NO) L.push(`There is no pervasion: ${this.en(ev.perv.counter)} ${this.predEn(q.r)}, but not (${this.predEn(q.p)}).`);
+    if (ev.perv.v === UNK && ev.reason.v !== NO) L.push(`I can't settle the pervasion from what I know.`);
+    return L.join(' ');
+  };
+
+  // ---------- one debate, chat style ----------
+  function Debate(kb) { this.kb = kb; this.stack = []; this.commit = { you: [], bot: [] }; this.over = null; this.prev = null; }
+  const ckey = c => JSON.stringify([c.s, c.p]);
+  Debate.prototype.commitTo = function (side, s, p) { const c = { s, p }; if (!this.commit[side].some(x => ckey(x) === ckey(c))) this.commit[side].push(c); };
+  Debate.prototype.clash = function (side, s, p) {
+    const opp = p.k === 'not' ? p.p : { k: 'not', p };
+    return this.commit[side].find(x => JSON.stringify(x.s) === JSON.stringify(s) && JSON.stringify(x.p) === JSON.stringify(opp)) ||
+      (p.k === 'is' && this.commit[side].find(x => JSON.stringify(x.s) === JSON.stringify(s) && x.p.k === 'is' && typeof x.p.t === 'string' && typeof p.t === 'string' && this.kb.conflict(this.kb.anc(x.p.t), this.kb.anc(p.t))));
+  };
+  // a reason that proves "s (not) is t", one step down the tree
+  Debate.prototype.step = function (s, p) {
+    const kb = this.kb;
+    if (p.k === 'is' && typeof p.t === 'string') {
+      const r = kb.holds(s, p);
+      if (r.v === YES && r.path) { const i = r.path.indexOf(kb.ext(p.t)); const st = i > 1 ? r.path[i - 1] : null; if (st && st !== s) return { s, p, r: { k: 'is', t: st } }; }
+      const def = kb.t[kb.ext(p.t)].definedBy;
+      if (r.v === YES) return { s, p, r: { k: 'is', t: def || p.t } };
+    }
+    if (p.k === 'not' && p.p.k === 'is') { const r = kb.holds(s, p.p); if (r.v === NO && r.via) return { s, p, r: { k: 'is', t: r.via } }; }
+    return null;
+  };
+  Debate.prototype.say = (bo, en, extra) => Object.assign({ who: 'bot', bo, en }, extra || {});
+  Debate.prototype.posit = function (q, origin) { q.origin = origin; this.stack.push(q); return this.say(this.kb.fmtQ(q), this.kb.fmtQen(q), { q, ask: true }); };
+  // the person types anything; the engine decides what it is
+  Debate.prototype.input = function (text) {
+    const kb = this.kb, x = kb.parse(text, this.prev);
+    if (x.type === 'answer') return this.answer(x.answer);
+    if (x.type === 'pervasion') {
+      if (!x.r || !x.p) return [this.say('', unknownMsg(kb, x))];
+      this.over = null; this.stack = [];
+      this.commit.you.push({ perv: true, r: x.r, p: x.p });
+      const pv = kb.pervades(x.r, x.p);
+      if (pv.v === YES) return [this.say('འདོད། ཁྱབ་པ་ཡོད།', 'Agreed, that pervasion holds.')];
+      if (pv.v === UNK) return [this.say('ཐེ་ཚོམ།', "I can't find a counterexample, so I won't contest it.")];
+      this.prev = pv.counter;
+      return [this.posit({ s: pv.counter, p: x.p, r: x.r, fromYou: true }, 'root')];
+    }
+    if (x.type === 'consequence') {
+      if (!x.s || !x.p || !x.r) return [this.say('', unknownMsg(kb, x))];
+      this.prev = x.s;
+      const ev = kb.evaluate(x);
+      if (ev.answer === ANS.ACCEPT) this.commitTo('bot', x.s, x.p);
+      if (ev.answer === ANS.NOT_EST) this.commitTo('bot', x.s, { k: 'not', p: x.r });
+      const bo = ev.answer === ANS.UNKNOWN ? 'ཐེ་ཚོམ།' : ev.answer + '།';
+      let extra = '';
+      if (ev.answer === ANS.NO_PERV && ev.perv.counter && ev.perv.counter !== x.s) extra = ' ' + J(kb.label(ev.perv.counter), 'ཆོས་ཅན།');
+      return [this.say(bo + extra, kb.explain(x, ev), { ev })];
+    }
+    if (x.type === 'term') return [this.say(kb.label(x.id), termText(kb, x.id), { term: x.id })];
+    return [this.say('', 'I could not read that. Write a consequence (… ཆོས་ཅན། … ཡིན་པར་ཐལ། … ཡིན་པའི་ཕྱིར།), a pervasion (… ཡིན་ན་ … ཡིན་པས་ཁྱབ།), an answer (འདོད / རྟགས་མ་གྲུབ / མ་ཁྱབ), or a single term.')];
+  };
+  Debate.prototype.answer = function (a) {
+    const kb = this.kb, q = this.stack[this.stack.length - 1], out = [];
+    if (!q || this.over) return [this.say('', 'There is nothing to answer right now. State a pervasion or a consequence.')];
+    const ev = kb.evaluate(q);
+    const end = (bo, en, who) => { this.over = who; this.stack = []; out.push(this.say(bo, en, { end: who })); return out; };
+    if (a === ANS.ACCEPT) {
+      const c = this.clash('you', q.s, q.p); this.commitTo('you', q.s, q.p);
+      if (c) return end('ཁས་བླངས་འགལ། ཙཱ་ཐ།', 'That contradicts what you accepted earlier.', 'bot');
+      if (ev.thesis.v === NO) { const st = this.step(q.s, q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }); if (st) { out.push(this.posit(st, 'refute')); return out; } }
+      this.stack.pop(); if (ev.thesis.v === YES) out.push(this.say('ལེགས།', 'Right.')); return this.resume(out);
+    }
+    if (a === ANS.NOT_EST) {
+      this.commitTo('you', q.s, { k: 'not', p: q.r });
+      if (ev.reason.v === NO) { this.stack.pop(); out.push(this.say('བདེན།', 'Right, the reason is not established. ' + kb.explain(q, ev))); return this.settle(out, q); }
+      if (ev.reason.v === YES) { const st = this.step(q.s, q.r); if (st) { out.push(this.say('མ་གྲུབ་ན།', 'You say the reason is not established. Then:')); out.push(this.posit(st, 'prove')); return out; } }
+      this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't prove the reason. Your point.")); return this.settle(out, q);
+    }
+    if (a === ANS.NO_PERV) {
+      if (q.fromYou) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You stated that pervasion yourself.', 'bot');
+      if (ev.perv.v === NO) { this.stack.pop(); out.push(this.say('བདེན།', 'Right, there is no pervasion. ' + kb.explain(q, ev))); return this.settle(out, q); }
+      if (ev.perv.v === YES) { out.push(this.say('ཁྱབ་སྟེ།', 'There is pervasion. ' + kb.explain(q, ev) + ' Answer again.', { ask: true })); return out; }
+      this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't settle the pervasion. Your point.")); return this.settle(out, q);
     }
     return out;
   };
-  Debate.prototype.resolveRoot = function (out, q) { if (q.origin === 'root') { this.over = 'you'; out.push(this.say('bot', 'ཁྱོད་ཀྱི་ལན་ཡང་དག', 'Your answer stands. This round is yours.', { end: true })); return out; } return this.resume(out); };
-  // after a sub-proof is settled, go back to the consequence it supported
+  Debate.prototype.settle = function (out, q) { if (q.origin === 'root') { this.over = 'you'; this.stack = []; out.push(this.say('ཁྱོད་ཀྱི་ལན་ཡང་དག', 'Your answer stands. This round is yours.', { end: 'you' })); return out; } return this.resume(out); };
   Debate.prototype.resume = function (out) {
     const q = this.stack[this.stack.length - 1];
-    if (!q) { this.over = this.over || 'bot'; out.push(this.say('bot', 'ཚར།', 'The debate is settled.', { end: true })); return out; }
-    out.push(this.say('bot', (q.origin === 'root' ? 'རྩ་བར། ' : '') + fmtQ(this.kb, q), 'Back to: ' + fmtQen(this.kb, q), { q }));
-    return out;
+    if (!q) { this.over = this.over || 'bot'; out.push(this.say('ཚར།', 'Settled.', { end: this.over })); return out; }
+    out.push(this.say(this.kb.fmtQ(q), 'Back to: ' + this.kb.fmtQen(q), { q, ask: true })); return out;
   };
-  // Random consequence for drill mode
-  function randomQ(kb, rnd) {
-    rnd = rnd || Math.random;
-    const ids = kb.subjects(), pick = a => a[Math.floor(rnd() * a.length)];
-    for (let k = 0; k < 200; k++) {
-      const s = pick(ids.filter(x => kb.terms[x].kind === 'instance'));
-      const C = Object.keys(kb.closure(s)).filter(x => x !== s && x !== 'existent');
-      const r = rnd() < 0.75 ? pick(C) : pick(ids.filter(x => kb.terms[x].kind === 'class'));
-      const other = pick(ids.filter(x => kb.terms[x].kind === 'instance' && x !== s));
-      const near = Object.keys(kb.closure(other)).filter(x => kb.terms[x].kind === 'class' && x !== 'existent');
-      const p = rnd() < 0.7 && near.length ? pick(near) : pick(ids.filter(x => kb.terms[x].kind === 'class' && x !== r));
-      if (p === r) continue;
-      const q = { s, p, pneg: rnd() < 0.2, r };
-      if (kb.evaluate(q).answer !== ANS.UNKNOWN) return q;
-    }
-    return null;
+  Debate.prototype.waiting = function () { return !this.over && this.stack.length > 0; };
+
+  function unknownMsg(kb, x) {
+    const miss = Object.entries(x.raw || {}).filter(([k, v]) => v && !x[k]).map(([, v]) => v.trim());
+    return miss.length ? `I don't know these terms yet: ${miss.join(', ')}.` : 'Please give every part.';
   }
-  // Answer a consequence the user posits to the bot
-  function botAnswer(kb, q) {
-    const ev = kb.evaluate(q);
-    return { ev, bo: ev.answer === ANS.UNKNOWN ? 'ཐེ་ཚོམ། (ཤེས་བྱའི་གཞི་ལ་མེད།)' : ev.answer + (justifyBo(kb, q, ev) ? ' ' + justifyBo(kb, q, ev) : ''), en: explain(kb, q, ev) };
+  function termText(kb, id) {
+    const t = kb.t[id], e = kb.t[kb.ext(id)];
+    const parts = [t.en || ''];
+    if (e.definedBy) parts.push('Definition: ' + kb.label(e.definedBy));
+    if (t.defines) parts.push('This is the definition of ' + kb.label(t.defines));
+    if (e.parents.length) parts.push('Is a: ' + e.parents.map(p => kb.label(p)).join(', '));
+    if ((kb.kids[e.id] || []).length) parts.push('Divisions: ' + kb.kids[e.id].map(p => kb.label(p)).join(', '));
+    return parts.filter(Boolean).join('. ');
   }
-  const api = { KB, Debate, parse, fmtQ, fmtQen, explain, randomQ, botAnswer, ANS, norm };
+  const api = { KB, Debate, ANS, norm, YES, NO, UNK };
   if (typeof module !== 'undefined') module.exports = api; else root.DebateEngine = api;
 })(this);

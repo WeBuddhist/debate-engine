@@ -1,1360 +1,3398 @@
 {
- "terms": [
-  {
-   "id": "existent",
-   "bo": "ཡོད་པ",
-   "en": "existent",
-   "parents": [],
-   "aliases": [
-    "ཤེས་བྱ",
-    "གཞལ་བྱ",
-    "གཞི་གྲུབ",
-    "ཆོས",
-    "ཡུལ",
-    "དམིགས་པ",
-    "རྟེན་འབྲེལ",
-    "ཚད་མས་དམིགས་པ",
-    "བློའི་ཡུལ་དུ་བྱ་རུང་བ",
-    "ཚད་མས་རྟོགས་པར་བྱ་བ",
-    "ཚད་མས་གྲུབ་པ"
-   ],
-   "definition": "ཚད་མས་དམིགས་པ",
-   "kind": "class",
-   "self_is": [
-    "permanent"
-   ],
-   "source": [
-    "p0587",
-    "p0951",
-    "p1614"
-   ]
-  },
-  {
-   "id": "functioning",
-   "bo": "དངོས་པོ",
-   "en": "functioning thing",
-   "parents": [
-    "existent"
-   ],
-   "aliases": [
-    "མི་རྟག་པ",
-    "འདུས་བྱས",
-    "བྱས་པ",
-    "སྐྱེས་པ",
-    "འཇིག་པ",
-    "དོན་བྱེད་ནུས་པ",
-    "རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ"
-   ],
-   "definition": "དོན་བྱེད་ནུས་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0588",
-    "p0715",
-    "p0791"
-   ]
-  },
-  {
-   "id": "permanent",
-   "bo": "རྟག་པ",
-   "en": "permanent phenomenon",
-   "parents": [
-    "existent"
-   ],
-   "aliases": [
-    "འདུས་མ་བྱས",
-    "མ་བྱས་པ",
-    "དངོས་མེད",
-    "མི་འཇིག་པའི་ཆོས",
-    "མ་སྐྱེས་པའི་ཆོས",
-    "དོན་བྱེད་ནུས་སྟོང་གི་ཆོས"
-   ],
-   "definition": "མི་འཇིག་པའི་ཆོས",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0589",
-    "p1027"
-   ]
-  },
-  {
-   "id": "matter",
-   "bo": "བེམ་པོ",
-   "en": "matter",
-   "parents": [
-    "functioning"
-   ],
-   "aliases": [
-    "རྡུལ་དུ་གྲུབ་པ"
-   ],
-   "definition": "རྡུལ་དུ་གྲུབ་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0527",
-    "p0529",
-    "p0563"
-   ]
-  },
-  {
-   "id": "consciousness",
-   "bo": "ཤེས་པ",
-   "en": "consciousness",
-   "parents": [
-    "functioning"
-   ],
-   "aliases": [
-    "བློ",
-    "རིག་པ",
-    "བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ"
-   ],
-   "definition": "བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0590"
-   ]
-  },
-  {
-   "id": "nonassoc",
-   "bo": "ལྡན་མིན་འདུ་བྱེད",
-   "en": "non-associated compositional factor",
-   "parents": [
-    "functioning"
-   ],
-   "aliases": [
-    "གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ"
-   ],
-   "definition": "གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0604"
-   ]
-  },
-  {
-   "id": "form",
-   "bo": "གཟུགས",
-   "en": "form",
-   "parents": [
-    "functioning"
-   ],
-   "aliases": [
-    "གཟུགས་སུ་རུང་བ"
-   ],
-   "definition": "གཟུགས་སུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0527",
-    "p0618"
-   ]
-  },
-  {
-   "id": "ext_matter",
-   "bo": "ཕྱི་དོན་བེམ་པོ",
-   "en": "external matter",
-   "parents": [
-    "matter",
-    "form"
-   ],
-   "aliases": [
-    "ཕྱིའི་རྡུལ་དུ་གྲུབ་པ"
-   ],
-   "definition": "ཕྱིའི་རྡུལ་དུ་གྲུབ་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0529"
-   ]
-  },
-  {
-   "id": "int_matter",
-   "bo": "ནང་དོན་བེམ་པོ",
-   "en": "internal matter (sense power)",
-   "parents": [
-    "matter",
-    "form"
-   ],
-   "aliases": [
-    "དབང་པོ",
-    "ནང་གི་རྡུལ་དུ་གྲུབ་པ"
-   ],
-   "definition": "ནང་གི་རྡུལ་དུ་གྲུབ་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0563"
-   ]
-  },
-  {
-   "id": "visible",
-   "bo": "གཟུགས་ཀྱི་སྐྱེ་མཆེད",
-   "en": "visible form",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [
-    "མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
-   ],
-   "definition": "བེམ་པོ་གང་ཞིག །མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0531"
-   ]
-  },
-  {
-   "id": "sound",
-   "bo": "སྒྲ",
-   "en": "sound",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [
-    "སྒྲའི་སྐྱེ་མཆེད",
-    "རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
-   ],
-   "definition": "བེམ་པོ་གང་ཞིག །རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0543"
-   ]
-  },
-  {
-   "id": "smell",
-   "bo": "དྲི",
-   "en": "smell",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [
-    "དྲིའི་སྐྱེ་མཆེད"
-   ],
-   "definition": "བེམ་པོ་གང་ཞིག །སྣའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0551"
-   ]
-  },
-  {
-   "id": "taste",
-   "bo": "རོ",
-   "en": "taste",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [
-    "རོའི་སྐྱེ་མཆེད"
-   ],
-   "definition": "བེམ་པོ་གང་ཞིག །ལྕེའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0555"
-   ]
-  },
-  {
-   "id": "tangible",
-   "bo": "རེག་བྱ",
-   "en": "tangible object",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [
-    "རེག་བྱའི་སྐྱེ་མཆེད"
-   ],
-   "definition": "བེམ་པོ་གང་ཞིག །ལུས་ཀྱི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0558"
-   ]
-  },
-  {
-   "id": "color",
-   "bo": "ཁ་དོག",
-   "en": "color",
-   "parents": [
-    "visible"
-   ],
-   "aliases": [
-    "མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0534",
-    "p0542"
-   ]
-  },
-  {
-   "id": "shape",
-   "bo": "དབྱིབས",
-   "en": "shape",
-   "parents": [
-    "visible"
-   ],
-   "aliases": [
-    "དབྱིབས་སུ་རུང་བ"
-   ],
-   "definition": "དབྱིབས་སུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0534"
-   ]
-  },
-  {
-   "id": "primary",
-   "bo": "རྩ་བའི་ཁ་དོག",
-   "en": "primary color",
-   "parents": [
-    "color"
-   ],
-   "aliases": [
-    "རྩ་བའི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "secondary",
-   "bo": "ཡན་ལག་གི་ཁ་དོག",
-   "en": "secondary color",
-   "parents": [
-    "color"
-   ],
-   "aliases": [
-    "ཡན་ལག་གི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "ཡན་ལག་གི་མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0542"
-   ]
-  },
-  {
-   "id": "blue",
-   "bo": "སྔོན་པོ",
-   "en": "blue",
-   "parents": [
-    "primary"
-   ],
-   "aliases": [
-    "སྔོན་པོའི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "སྔོན་པོའི་མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": []
-  },
-  {
-   "id": "yellow",
-   "bo": "སེར་པོ",
-   "en": "yellow",
-   "parents": [
-    "primary"
-   ],
-   "aliases": [
-    "སེར་པོའི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "སེར་པོའི་མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": []
-  },
-  {
-   "id": "white",
-   "bo": "དཀར་པོ",
-   "en": "white",
-   "parents": [
-    "primary"
-   ],
-   "aliases": [
-    "དཀར་པོའི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "དཀར་པོའི་མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": []
-  },
-  {
-   "id": "red",
-   "bo": "དམར་པོ",
-   "en": "red",
-   "parents": [
-    "primary"
-   ],
-   "aliases": [
-    "དམར་པོའི་མདོག་ཏུ་རུང་བ"
-   ],
-   "definition": "དམར་པོའི་མདོག་ཏུ་རུང་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": []
-  },
-  {
-   "id": "light",
-   "bo": "སྣང་བ",
-   "en": "light (colour of)",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "dark",
-   "bo": "མུན་པ",
-   "en": "darkness",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "smoke",
-   "bo": "དུ་བ",
-   "en": "smoke (colour of)",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "dust",
-   "bo": "རྡུལ",
-   "en": "dust (colour of)",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "mist",
-   "bo": "ཁུག་སྣ",
-   "en": "mist",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "sunlight",
-   "bo": "ཉི་མ",
-   "en": "sunlight (colour of)",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "shadow",
-   "bo": "གྲིབ་མ",
-   "en": "shadow",
-   "parents": [
-    "secondary"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "long",
-   "bo": "རིང་པོ",
-   "en": "long",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "short",
-   "bo": "ཐུང་ངུ",
-   "en": "short",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "square",
-   "bo": "ལྷམ་པ",
-   "en": "square",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "round",
-   "bo": "ཟླུམ་པོ",
-   "en": "round",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "high",
-   "bo": "མཐོན་པོ",
-   "en": "high",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "low",
-   "bo": "དམའ་བ",
-   "en": "low",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "even",
-   "bo": "ཕྱ་ལེ་བ",
-   "en": "even",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "uneven",
-   "bo": "ཕྱ་ལེ་མ་ཡིན་པའི་དབྱིབས",
-   "en": "uneven shape",
-   "parents": [
-    "shape"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "sweet",
-   "bo": "མངར་བ",
-   "en": "sweet",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "sour",
-   "bo": "སྐྱུར་བ",
-   "en": "sour",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "bitter",
-   "bo": "ཁ་བ",
-   "en": "bitter",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "astringent",
-   "bo": "བསྐ་བ",
-   "en": "astringent",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "hot",
-   "bo": "ཚ་བ",
-   "en": "pungent",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "salty",
-   "bo": "ལན་ཚྭ་བ",
-   "en": "salty",
-   "parents": [
-    "taste"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "fragrant",
-   "bo": "དྲི་ཞིམ་པ",
-   "en": "fragrant smell",
-   "parents": [
-    "smell"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "foul",
-   "bo": "དྲི་ང་བ",
-   "en": "foul smell",
-   "parents": [
-    "smell"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "element",
-   "bo": "འབྱུང་བ",
-   "en": "element",
-   "parents": [
-    "tangible"
-   ],
-   "aliases": [
-    "འབྱུང་བ་བཞི"
-   ],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "evolute",
-   "bo": "འབྱུང་འགྱུར",
-   "en": "tangible evolute of the elements",
-   "parents": [
-    "tangible"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "earth",
-   "bo": "ས",
-   "en": "earth",
-   "parents": [
-    "element"
-   ],
-   "aliases": [],
-   "definition": "སྲ་ཞིང་འཐས་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0562"
-   ]
-  },
-  {
-   "id": "water",
-   "bo": "ཆུ",
-   "en": "water",
-   "parents": [
-    "element"
-   ],
-   "aliases": [],
-   "definition": "གཤེར་ཞིང་བརླན་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0562"
-   ]
-  },
-  {
-   "id": "fire",
-   "bo": "མེ",
-   "en": "fire",
-   "parents": [
-    "element"
-   ],
-   "aliases": [],
-   "definition": "ཚ་ཞིང་སྲེག་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0562"
-   ]
-  },
-  {
-   "id": "wind",
-   "bo": "རླུང",
-   "en": "wind",
-   "parents": [
-    "element"
-   ],
-   "aliases": [],
-   "definition": "ཡང་ཞིང་གཡོ་བ",
-   "kind": "class",
-   "self_is": [],
-   "source": []
-  },
-  {
-   "id": "eyesense",
-   "bo": "མིག་གི་དབང་པོ",
-   "en": "eye sense power",
-   "parents": [
-    "int_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "earsense",
-   "bo": "རྣ་བའི་དབང་པོ",
-   "en": "ear sense power",
-   "parents": [
-    "int_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "nosesense",
-   "bo": "སྣའི་དབང་པོ",
-   "en": "nose sense power",
-   "parents": [
-    "int_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "tonguesense",
-   "bo": "ལྕེའི་དབང་པོ",
-   "en": "tongue sense power",
-   "parents": [
-    "int_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "bodysense",
-   "bo": "ལུས་ཀྱི་དབང་པོ",
-   "en": "body sense power",
-   "parents": [
-    "int_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "mind",
-   "bo": "གཙོ་སེམས",
-   "en": "main mind",
-   "parents": [
-    "consciousness"
-   ],
-   "aliases": [
-    "སེམས",
-    "རྣམ་ཤེས"
-   ],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "mentalfactor",
-   "bo": "སེམས་བྱུང",
-   "en": "mental factor",
-   "parents": [
-    "consciousness"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "feeling",
-   "bo": "ཚོར་བ",
-   "en": "feeling",
-   "parents": [
-    "mentalfactor"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "discrimination",
-   "bo": "འདུ་ཤེས",
-   "en": "discrimination",
-   "parents": [
-    "mentalfactor"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "intention",
-   "bo": "སེམས་པ",
-   "en": "intention (mental factor)",
-   "parents": [
-    "mentalfactor"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "valid",
-   "bo": "ཚད་མ",
-   "en": "valid cognizer",
-   "parents": [
-    "consciousness"
-   ],
-   "aliases": [
-    "རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ"
-   ],
-   "definition": "རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0592"
-   ]
-  },
-  {
-   "id": "nonvalid",
-   "bo": "ཚད་མིན་གྱི་བློ",
-   "en": "non-valid awareness",
-   "parents": [
-    "consciousness"
-   ],
-   "aliases": [
-    "ཚད་མིན",
-    "རང་ཡུལ་གསར་དུ་རྟོགས་པ་མ་ཡིན་པའི་བློ"
-   ],
-   "definition": "རང་ཡུལ་གསར་དུ་རྟོགས་པ་མ་ཡིན་པའི་བློ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0600"
-   ]
-  },
-  {
-   "id": "direct",
-   "bo": "མངོན་སུམ་ཚད་མ",
-   "en": "direct valid perceiver",
-   "parents": [
-    "valid"
-   ],
-   "aliases": [],
-   "definition": "རྟོག་བྲལ་མ་འཁྲུལ་པ་གང་ཞིག །རང་ཡུལ་གསར་དུ་རྟོགས་པ",
-   "kind": "class",
-   "self_is": [],
-   "source": [
-    "p0592",
-    "p0594",
-    "p0600"
-   ]
-  },
-  {
-   "id": "inferential",
-   "bo": "རྗེས་དཔག་ཚད་མ",
-   "en": "inferential valid cognizer",
-   "parents": [
-    "valid"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "non_even",
-   "bo": "ཕྱ་ལེ་བ་མ་ཡིན་པ",
-   "en": "non-even (whatever is not even)",
-   "parents": [
-    "existent"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": [
-    "permanent"
-   ]
-  },
-  {
-   "id": "person",
-   "bo": "གང་ཟག",
-   "en": "person",
-   "parents": [
-    "nonassoc"
-   ],
-   "aliases": [
-    "སྐྱེས་བུ"
-   ],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "time",
-   "bo": "དུས",
-   "en": "time",
-   "parents": [
-    "nonassoc"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "manjushri_color",
-   "bo": "འཇམ་དབྱངས་དཀར་པོའི་ཁ་དོག",
-   "en": "colour of White Manjushri",
-   "parents": [
-    "white"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "amitabha_color",
-   "bo": "སངས་རྒྱས་འོད་དཔག་མེད་ཀྱི་ཁ་དོག",
-   "en": "colour of Buddha Amitabha",
-   "parents": [
-    "red"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "ratnasambhava_color",
-   "bo": "སངས་རྒྱས་རིན་ཆེན་འབྱུང་ལྡན་གྱི་ཁ་དོག",
-   "en": "colour of Buddha Ratnasambhava",
-   "parents": [
-    "yellow"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "vairocana_color",
-   "bo": "སངས་རྒྱས་རྣམ་སྣང་གི་ཁ་དོག",
-   "en": "colour of Buddha Vairochana",
-   "parents": [
-    "white"
-   ],
-   "aliases": [
-    "སངས་རྒྱས་རྣམ་སྣང་དཀར་པོ"
-   ],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "akshobhya_color",
-   "bo": "སངས་རྒྱས་མི་བསྐྱོད་པའི་ཁ་དོག",
-   "en": "colour of Buddha Akshobhya",
-   "parents": [
-    "blue"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "conch_color",
-   "bo": "ཆོས་དུང་དཀར་པོའི་ཁ་དོག",
-   "en": "colour of a white conch",
-   "parents": [
-    "white"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "conch",
-   "bo": "ཆོས་དུང་དཀར་པོ",
-   "en": "white conch",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "whitecloud_color",
-   "bo": "སྤྲིན་དཀར་པོའི་ཁ་དོག",
-   "en": "colour of a white cloud",
-   "parents": [
-    "white"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "pot",
-   "bo": "བུམ་པ",
-   "en": "pot",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "class",
-   "self_is": []
-  },
-  {
-   "id": "goldpot",
-   "bo": "གསེར་བུམ",
-   "en": "golden pot",
-   "parents": [
-    "pot"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "claypot",
-   "bo": "རྫ་བུམ",
-   "en": "clay pot",
-   "parents": [
-    "pot"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "pillar",
-   "bo": "ཀ་བ",
-   "en": "pillar",
-   "parents": [
-    "ext_matter"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "space",
-   "bo": "འདུས་མ་བྱས་ཀྱི་ནམ་མཁའ",
-   "en": "uncompounded space",
-   "parents": [
-    "permanent"
-   ],
-   "aliases": [
-    "ནམ་མཁའ"
-   ],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "cessation",
-   "bo": "སོ་སོར་བརྟགས་པའི་འགོག་པ",
-   "en": "analytical cessation",
-   "parents": [
-    "permanent"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "year",
-   "bo": "ལོ",
-   "en": "year",
-   "parents": [
-    "time"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "month",
-   "bo": "ཟླ་བ",
-   "en": "month",
-   "parents": [
-    "time"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "eyecons",
-   "bo": "མིག་ཤེས",
-   "en": "eye consciousness",
-   "parents": [
-    "mind"
-   ],
-   "aliases": [
-    "མིག་གི་རྣམ་པར་ཤེས་པ"
-   ],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "sound_of_conch",
-   "bo": "དུང་སྒྲ",
-   "en": "sound of a conch",
-   "parents": [
-    "sound"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "sugar",
-   "bo": "ཀ་ར་ཡི་རོ",
-   "en": "taste of sugar",
-   "parents": [
-    "sweet"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "buddha",
-   "bo": "སངས་རྒྱས",
-   "en": "Buddha",
-   "parents": [
-    "person"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  },
-  {
-   "id": "devadatta",
-   "bo": "ལྷས་བྱིན",
-   "en": "Devadatta",
-   "parents": [
-    "person"
-   ],
-   "aliases": [],
-   "definition": null,
-   "kind": "instance",
-   "self_is": []
-  }
- ],
- "disjoint": [
-  [
-   "functioning",
-   "permanent"
-  ],
-  [
-   "matter",
-   "consciousness",
-   "nonassoc"
-  ],
-  [
-   "form",
-   "consciousness",
-   "nonassoc"
-  ],
-  [
-   "ext_matter",
-   "int_matter"
-  ],
-  [
-   "visible",
-   "sound",
-   "smell",
-   "taste",
-   "tangible"
-  ],
-  [
-   "color",
-   "shape"
-  ],
-  [
-   "primary",
-   "secondary"
-  ],
-  [
-   "blue",
-   "yellow",
-   "white",
-   "red"
-  ],
-  [
-   "light",
-   "dark",
-   "smoke",
-   "dust",
-   "mist",
-   "sunlight",
-   "shadow"
-  ],
-  [
-   "sweet",
-   "sour",
-   "bitter",
-   "astringent",
-   "hot",
-   "salty"
-  ],
-  [
-   "fragrant",
-   "foul"
-  ],
-  [
-   "element",
-   "evolute"
-  ],
-  [
-   "earth",
-   "water",
-   "fire",
-   "wind"
-  ],
-  [
-   "eyesense",
-   "earsense",
-   "nosesense",
-   "tonguesense",
-   "bodysense"
-  ],
-  [
-   "mind",
-   "mentalfactor"
-  ],
-  [
-   "valid",
-   "nonvalid"
-  ],
-  [
-   "direct",
-   "inferential"
-  ],
-  [
-   "person",
-   "time"
-  ],
-  [
-   "even",
-   "uneven"
-  ],
-  [
-   "long",
-   "short"
-  ],
-  [
-   "high",
-   "low"
-  ],
-  [
-   "pot",
-   "pillar",
-   "conch"
-  ]
- ]
+"terms": [
+{
+"id": "existent",
+"bo": "ཡོད་པ",
+"en": "existent",
+"parents": [],
+"aliases": [
+"རྟེན་འབྲེལ",
+"བརྟེན་ནས་སྣང་བའི་ཆོས",
+"ལྟོས་ནས་སྣང་བའི་ཆོས",
+"ཤེས་བྱ",
+"གཞལ་བྱ",
+"གཞི་གྲུབ",
+"ཆོས",
+"ཡུལ",
+"དམིགས་པ",
+"ཚད་མས་དམིགས་པ",
+"བློའི་ཡུལ་དུ་བྱ་རུང་བ",
+"ཚད་མས་རྟོགས་པར་བྱ་བ",
+"ཚད་མས་གྲུབ་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "existent_def",
+"bo": "ཚད་མས་དམིགས་པ",
+"en": "definition of existent",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "existent"
+},
+{
+"id": "functioning",
+"bo": "དངོས་པོ",
+"en": "functioning thing",
+"parents": [
+"existent"
+],
+"aliases": [
+"མི་རྟག་པ",
+"འདུས་བྱས",
+"བྱས་པ",
+"སྐྱེས་པ",
+"འཇིག་པ",
+"འཇིག་པའི་ཆོས",
+"རྫས",
+"དོན་བྱེད་ནུས་པ",
+"རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "functioning_def",
+"bo": "དོན་བྱེད་ནུས་པ",
+"en": "definition of functioning thing",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "functioning"
+},
+{
+"id": "permanent",
+"bo": "རྟག་པ",
+"en": "permanent phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [
+"འདུས་མ་བྱས",
+"མ་བྱས་པ",
+"མ་བྱས",
+"དངོས་མེད",
+"དོན་བྱེད་ནུས་སྟོང",
+"མི་འཇིག་པའི་ཆོས",
+"མ་སྐྱེས་པའི་ཆོས",
+"དོན་བྱེད་ནུས་སྟོང་གི་ཆོས"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "permanent_def",
+"bo": "མི་འཇིག་པའི་ཆོས",
+"en": "definition of permanent phenomenon",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "permanent"
+},
+{
+"id": "matter",
+"bo": "བེམ་པོ",
+"en": "matter",
+"parents": [
+"functioning"
+],
+"aliases": [
+"རྡུལ་དུ་གྲུབ་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "matter_def",
+"bo": "རྡུལ་དུ་གྲུབ་པ",
+"en": "definition of matter",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "matter"
+},
+{
+"id": "consciousness",
+"bo": "ཤེས་པ",
+"en": "consciousness",
+"parents": [
+"functioning"
+],
+"aliases": [
+"བློ",
+"རིག་པ",
+"བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "consciousness_def",
+"bo": "བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ",
+"en": "definition of consciousness",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "consciousness"
+},
+{
+"id": "nonassoc",
+"bo": "ལྡན་མིན་འདུ་བྱེད",
+"en": "non-associated compositional factor",
+"parents": [
+"functioning"
+],
+"aliases": [
+"གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nonassoc_def",
+"bo": "གཟུགས་ཤེས་གང་ཡང་མ་ཡིན་པའི་འདུས་བྱས་སུ་དམིགས་པ",
+"en": "definition of non-associated compositional factor",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "nonassoc"
+},
+{
+"id": "form",
+"bo": "གཟུགས",
+"en": "form",
+"parents": [
+"functioning"
+],
+"aliases": [
+"གཟུགས་སུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "form_def",
+"bo": "གཟུགས་སུ་རུང་བ",
+"en": "definition of form",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "form"
+},
+{
+"id": "ext_matter",
+"bo": "ཕྱི་དོན་བེམ་པོ",
+"en": "external matter",
+"parents": [
+"matter",
+"form"
+],
+"aliases": [
+"ཕྱིའི་རྡུལ་དུ་གྲུབ་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "ext_matter_def",
+"bo": "ཕྱིའི་རྡུལ་དུ་གྲུབ་པ",
+"en": "definition of external matter",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "ext_matter"
+},
+{
+"id": "int_matter",
+"bo": "ནང་དོན་བེམ་པོ",
+"en": "internal matter (sense power)",
+"parents": [
+"matter",
+"form"
+],
+"aliases": [
+"དབང་པོ",
+"ནང་གི་རྡུལ་དུ་གྲུབ་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "int_matter_def",
+"bo": "ནང་གི་རྡུལ་དུ་གྲུབ་པ",
+"en": "definition of internal matter (sense power)",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "int_matter"
+},
+{
+"id": "visible",
+"bo": "གཟུགས་ཀྱི་སྐྱེ་མཆེད",
+"en": "visible form",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "visible_def",
+"bo": "བེམ་པོ་གང་ཞིག །མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"en": "definition of visible form",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "visible"
+},
+{
+"id": "sound",
+"bo": "སྒྲ",
+"en": "sound",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"སྒྲའི་སྐྱེ་མཆེད",
+"རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sound_def",
+"bo": "བེམ་པོ་གང་ཞིག །རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"en": "definition of sound",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "sound"
+},
+{
+"id": "smell",
+"bo": "དྲི",
+"en": "smell",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"དྲིའི་སྐྱེ་མཆེད"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "smell_def",
+"bo": "བེམ་པོ་གང་ཞིག །སྣའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"en": "definition of smell",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "smell"
+},
+{
+"id": "taste",
+"bo": "རོ",
+"en": "taste",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"རོའི་སྐྱེ་མཆེད"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "taste_def",
+"bo": "བེམ་པོ་གང་ཞིག །ལྕེའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"en": "definition of taste",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "taste"
+},
+{
+"id": "tangible",
+"bo": "རེག་བྱ",
+"en": "tangible object",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"རེག་བྱའི་སྐྱེ་མཆེད"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "tangible_def",
+"bo": "བེམ་པོ་གང་ཞིག །ལུས་ཀྱི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"en": "definition of tangible object",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "tangible"
+},
+{
+"id": "color",
+"bo": "ཁ་དོག",
+"en": "color",
+"parents": [
+"visible"
+],
+"aliases": [
+"མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "color_def",
+"bo": "མདོག་ཏུ་རུང་བ",
+"en": "definition of color",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "color"
+},
+{
+"id": "shape",
+"bo": "དབྱིབས",
+"en": "shape",
+"parents": [
+"visible"
+],
+"aliases": [
+"དབྱིབས་སུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "shape_def",
+"bo": "དབྱིབས་སུ་རུང་བ",
+"en": "definition of shape",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "shape"
+},
+{
+"id": "primary",
+"bo": "རྩ་བའི་ཁ་དོག",
+"en": "primary color",
+"parents": [
+"color"
+],
+"aliases": [
+"རྩ་བའི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "secondary",
+"bo": "ཡན་ལག་གི་ཁ་དོག",
+"en": "secondary color",
+"parents": [
+"color"
+],
+"aliases": [
+"ཡན་ལག་གི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "secondary_def",
+"bo": "ཡན་ལག་གི་མདོག་ཏུ་རུང་བ",
+"en": "definition of secondary color",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "secondary"
+},
+{
+"id": "blue",
+"bo": "སྔོན་པོ",
+"en": "blue",
+"parents": [
+"primary"
+],
+"aliases": [
+"སྔོན་པོའི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "blue_def",
+"bo": "སྔོན་པོའི་མདོག་ཏུ་རུང་བ",
+"en": "definition of blue",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "blue"
+},
+{
+"id": "yellow",
+"bo": "སེར་པོ",
+"en": "yellow",
+"parents": [
+"primary"
+],
+"aliases": [
+"སེར་པོའི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "yellow_def",
+"bo": "སེར་པོའི་མདོག་ཏུ་རུང་བ",
+"en": "definition of yellow",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "yellow"
+},
+{
+"id": "white",
+"bo": "དཀར་པོ",
+"en": "white",
+"parents": [
+"primary"
+],
+"aliases": [
+"དཀར་པོའི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "white_def",
+"bo": "དཀར་པོའི་མདོག་ཏུ་རུང་བ",
+"en": "definition of white",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "white"
+},
+{
+"id": "red",
+"bo": "དམར་པོ",
+"en": "red",
+"parents": [
+"primary"
+],
+"aliases": [
+"དམར་པོའི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "red_def",
+"bo": "དམར་པོའི་མདོག་ཏུ་རུང་བ",
+"en": "definition of red",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "red"
+},
+{
+"id": "light",
+"bo": "སྣང་བ",
+"en": "light (colour of)",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "dark",
+"bo": "མུན་པ",
+"en": "darkness",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "smoke",
+"bo": "དུ་བ",
+"en": "smoke (colour of)",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "dust",
+"bo": "རྡུལ",
+"en": "dust (colour of)",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "mist",
+"bo": "ཁུག་སྣ",
+"en": "mist",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sunlight",
+"bo": "ཉི་མ",
+"en": "sunlight (colour of)",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "shadow",
+"bo": "གྲིབ་མ",
+"en": "shadow",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "long",
+"bo": "རིང་པོ",
+"en": "long",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "short",
+"bo": "ཐུང་ངུ",
+"en": "short",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "square",
+"bo": "ལྷམ་པ",
+"en": "square",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "round",
+"bo": "ཟླུམ་པོ",
+"en": "round",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "high",
+"bo": "མཐོན་པོ",
+"en": "high",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "low",
+"bo": "དམའ་བ",
+"en": "low",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "even",
+"bo": "ཕྱ་ལེ་བ",
+"en": "even",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "uneven",
+"bo": "ཕྱ་ལེ་མ་ཡིན་པའི་དབྱིབས",
+"en": "uneven shape",
+"parents": [
+"shape"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sweet",
+"bo": "མངར་བ",
+"en": "sweet",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sour",
+"bo": "སྐྱུར་བ",
+"en": "sour",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "bitter",
+"bo": "ཁ་བ",
+"en": "bitter",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "astringent",
+"bo": "བསྐ་བ",
+"en": "astringent",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "hot",
+"bo": "ཚ་བ",
+"en": "pungent",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "salty",
+"bo": "ལན་ཚྭ་བ",
+"en": "salty",
+"parents": [
+"taste"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "fragrant",
+"bo": "དྲི་ཞིམ་པ",
+"en": "fragrant smell",
+"parents": [
+"smell"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "foul",
+"bo": "དྲི་ང་བ",
+"en": "foul smell",
+"parents": [
+"smell"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "element",
+"bo": "འབྱུང་བ",
+"en": "element",
+"parents": [
+"tangible"
+],
+"aliases": [
+"འབྱུང་བ་བཞི"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "evolute",
+"bo": "འབྱུང་འགྱུར",
+"en": "tangible evolute of the elements",
+"parents": [
+"tangible"
+],
+"aliases": [
+"འབྱུང་འགྱུར་གྱི་རེག་བྱ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "earth",
+"bo": "ས",
+"en": "earth",
+"parents": [
+"element"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "earth_def",
+"bo": "སྲ་ཞིང་འཐས་པ",
+"en": "definition of earth",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "earth"
+},
+{
+"id": "water",
+"bo": "ཆུ",
+"en": "water",
+"parents": [
+"element"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "water_def",
+"bo": "གཤེར་ཞིང་བརླན་པ",
+"en": "definition of water",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "water"
+},
+{
+"id": "fire",
+"bo": "མེ",
+"en": "fire",
+"parents": [
+"element"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "fire_def",
+"bo": "ཚ་ཞིང་སྲེག་པ",
+"en": "definition of fire",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "fire"
+},
+{
+"id": "wind",
+"bo": "རླུང",
+"en": "wind",
+"parents": [
+"element"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "wind_def",
+"bo": "རྒྱུན་ཡུལ་གཞན་དང་གཞན་དུ་གཡོ་བ",
+"en": "definition of wind",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "wind"
+},
+{
+"id": "eyesense",
+"bo": "མིག་གི་དབང་པོ",
+"en": "eye sense power",
+"parents": [
+"int_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "earsense",
+"bo": "རྣ་བའི་དབང་པོ",
+"en": "ear sense power",
+"parents": [
+"int_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nosesense",
+"bo": "སྣའི་དབང་པོ",
+"en": "nose sense power",
+"parents": [
+"int_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "tonguesense",
+"bo": "ལྕེའི་དབང་པོ",
+"en": "tongue sense power",
+"parents": [
+"int_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "bodysense",
+"bo": "ལུས་ཀྱི་དབང་པོ",
+"en": "body sense power",
+"parents": [
+"int_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "mind",
+"bo": "གཙོ་སེམས",
+"en": "main mind",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"སེམས",
+"རྣམ་ཤེས"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "mentalfactor",
+"bo": "སེམས་བྱུང",
+"en": "mental factor",
+"parents": [
+"consciousness"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "feeling",
+"bo": "ཚོར་བ",
+"en": "feeling",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "discrimination",
+"bo": "འདུ་ཤེས",
+"en": "discrimination",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "intention",
+"bo": "སེམས་པ",
+"en": "intention (mental factor)",
+"parents": [
+"mentalfactor"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "valid",
+"bo": "ཚད་མ",
+"en": "valid cognizer",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "valid_def",
+"bo": "རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ",
+"en": "definition of valid cognizer",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "valid"
+},
+{
+"id": "nonvalid",
+"bo": "ཚད་མིན་གྱི་བློ",
+"en": "non-valid awareness",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"ཚད་མིན",
+"རང་ཡུལ་གསར་དུ་རྟོགས་པ་མ་ཡིན་པའི་བློ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nonvalid_def",
+"bo": "རང་ཡུལ་གསར་དུ་རྟོགས་པ་མ་ཡིན་པའི་བློ",
+"en": "definition of non-valid awareness",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "nonvalid"
+},
+{
+"id": "direct",
+"bo": "མངོན་སུམ་ཚད་མ",
+"en": "direct valid perceiver",
+"parents": [
+"valid"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "direct_def",
+"bo": "རྟོག་བྲལ་མ་འཁྲུལ་པ་གང་ཞིག །རང་ཡུལ་གསར་དུ་རྟོགས་པ",
+"en": "definition of direct valid perceiver",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "direct"
+},
+{
+"id": "inferential",
+"bo": "རྗེས་དཔག་ཚད་མ",
+"en": "inferential valid cognizer",
+"parents": [
+"valid"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "non_even",
+"bo": "ཕྱ་ལེ་བ་མ་ཡིན་པ",
+"en": "non-even (whatever is not even)",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "person",
+"bo": "གང་ཟག",
+"en": "person",
+"parents": [
+"nonassoc"
+],
+"aliases": [
+"སྐྱེས་བུ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "time",
+"bo": "དུས",
+"en": "time",
+"parents": [
+"nonassoc"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "blackhat_shape",
+"bo": "ཞྭ་ནག་མཐོང་བ་དོན་ལྡན་གྱི་དབྱིབས",
+"en": "shape of the Black Hat",
+"parents": [
+"uneven"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "cloud_color",
+"bo": "སྤྲིན་གྱི་ཁ་དོག",
+"en": "colour of clouds",
+"parents": [
+"color"
+],
+"aliases": [
+"སྤྲིན་གྱི་མདོག་ཏུ་རུང་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "virtue_unintended",
+"bo": "བསམ་བཞིན་མ་ཡིན་པའི་དགེ་བ་ཟག་བཅས",
+"en": "unintended contaminated virtue",
+"parents": [
+"functioning"
+],
+"aliases": [
+"བསམ་བཞིན་མ་ཡིན་པའི་ཟག་བཅས་ཀྱི་དགེ་བ"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "manjushri_color",
+"bo": "འཇམ་དབྱངས་དཀར་པོའི་ཁ་དོག",
+"en": "colour of White Manjushri",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "amitabha_color",
+"bo": "སངས་རྒྱས་འོད་དཔག་མེད་ཀྱི་ཁ་དོག",
+"en": "colour of Buddha Amitabha",
+"parents": [
+"red"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "ratnasambhava_color",
+"bo": "སངས་རྒྱས་རིན་ཆེན་འབྱུང་ལྡན་གྱི་ཁ་དོག",
+"en": "colour of Buddha Ratnasambhava",
+"parents": [
+"yellow"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "vairocana_color",
+"bo": "སངས་རྒྱས་རྣམ་སྣང་གི་ཁ་དོག",
+"en": "colour of Buddha Vairochana",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "akshobhya_color",
+"bo": "སངས་རྒྱས་མི་བསྐྱོད་པའི་ཁ་དོག",
+"en": "colour of Buddha Akshobhya",
+"parents": [
+"blue"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "conch_color",
+"bo": "ཆོས་དུང་དཀར་པོའི་ཁ་དོག",
+"en": "colour of a white conch",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "conch",
+"bo": "ཆོས་དུང་དཀར་པོ",
+"en": "white conch",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "whitecloud_color",
+"bo": "སྤྲིན་དཀར་པོའི་ཁ་དོག",
+"en": "colour of a white cloud",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot",
+"bo": "བུམ་པ",
+"en": "pot",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "goldpot",
+"bo": "གསེར་བུམ",
+"en": "golden pot",
+"parents": [
+"pot"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "claypot",
+"bo": "རྫ་བུམ",
+"en": "clay pot",
+"parents": [
+"pot"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pillar",
+"bo": "ཀ་བ",
+"en": "pillar",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "space",
+"bo": "འདུས་མ་བྱས་ཀྱི་ནམ་མཁའ",
+"en": "uncompounded space",
+"parents": [
+"permanent"
+],
+"aliases": [
+"ནམ་མཁའ"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "cessation",
+"bo": "སོ་སོར་བརྟགས་པའི་འགོག་པ",
+"en": "analytical cessation",
+"parents": [
+"permanent"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "year",
+"bo": "ལོ",
+"en": "year",
+"parents": [
+"time"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "month",
+"bo": "ཟླ་བ",
+"en": "month",
+"parents": [
+"time"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "eyecons",
+"bo": "མིག་ཤེས",
+"en": "eye consciousness",
+"parents": [
+"mind"
+],
+"aliases": [
+"མིག་གི་རྣམ་པར་ཤེས་པ"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sound_of_conch",
+"bo": "དུང་སྒྲ",
+"en": "sound of a conch",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sugar",
+"bo": "ཀ་ར་ཡི་རོ",
+"en": "taste of sugar",
+"parents": [
+"sweet"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "buddha",
+"bo": "སངས་རྒྱས",
+"en": "Buddha",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "vairocana",
+"bo": "སངས་རྒྱས་རྣམ་སྣང་དཀར་པོ",
+"en": "Buddha Vairochana (white)",
+"parents": [
+"person"
+],
+"aliases": [
+"རྣམ་སྣང་དཀར་པོ"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "devadatta",
+"bo": "ལྷས་བྱིན",
+"en": "Devadatta",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "isolate",
+"bo": "ལྡོག་པ",
+"en": "isolate",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "self_isolate",
+"bo": "རང་ལྡོག",
+"en": "self-isolate",
+"parents": [
+"isolate"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "basis_isolate",
+"bo": "གཞི་ལྡོག",
+"en": "illustration-isolate",
+"parents": [
+"isolate"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "meaning_isolate",
+"bo": "དོན་ལྡོག",
+"en": "meaning-isolate",
+"parents": [
+"isolate"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "substance_phen",
+"bo": "རྫས་ཆོས",
+"en": "substance phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "substance_phen"
+},
+{
+"id": "substance_phen_def",
+"bo": "ཁྱོད་ཁྱོད་རང་ཡིན། ཁྱོད་མ་ཡིན་པ་ཁྱོད་མ་ཡིན་པ",
+"en": "definition of substance phenomenon",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "substance_phen"
+},
+{
+"id": "isolate_phen",
+"bo": "ལྡོག་ཆོས",
+"en": "isolate phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "isolate_phen"
+},
+{
+"id": "contradictory_cls",
+"bo": "འགལ་བ",
+"en": "contradictory (things)",
+"parents": [
+"existent"
+],
+"aliases": [
+"མི་མཐུན་པར་གནས་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "contradictory"
+},
+{
+"id": "contradictory_cls_def",
+"bo": "མི་མཐུན་པར་གནས་པ",
+"en": "definition of contradictory (things)",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "contradictory_cls"
+},
+{
+"id": "coexist_incompat_cls",
+"bo": "ལྷན་ཅིག་མི་གནས་འགལ",
+"en": "contradictory in the sense of not abiding together",
+"parents": [
+"contradictory_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"meta": "coexist_incompatible"
+},
+{
+"id": "mutually_excl_cls",
+"bo": "ཕན་ཚུན་སྤང་འགལ",
+"en": "mutually exclusive contradictories",
+"parents": [
+"contradictory_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"meta": "mutually_exclusive"
+},
+{
+"id": "direct_contra",
+"bo": "དངོས་འགལ",
+"en": "direct contradictories",
+"parents": [
+"contradictory_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"meta": "direct_contradictory"
+},
+{
+"id": "indirect_contra",
+"bo": "བརྒྱུད་འགལ",
+"en": "indirect contradictories",
+"parents": [
+"contradictory_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "related_cls",
+"bo": "འབྲེལ་བ",
+"en": "related (things)",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "related"
+},
+{
+"id": "same_nature_cls",
+"bo": "བདག་གཅིག་འབྲེལ",
+"en": "related as same nature",
+"parents": [
+"related_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"meta": "same_nature"
+},
+{
+"id": "causal_rel_cls",
+"bo": "དེ་བྱུང་འབྲེལ",
+"en": "related as arisen from it",
+"parents": [
+"related_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"meta": "causally_related"
+},
+{
+"id": "one_cls",
+"bo": "གཅིག",
+"en": "one",
+"parents": [
+"existent"
+],
+"aliases": [
+"ཐ་མི་དད་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "one"
+},
+{
+"id": "one_cls_def",
+"bo": "ཆོས་གང་ཞིག །རྟོག་པ་ལ་ཐ་དད་དུ་མི་འཆར་བ",
+"en": "definition of one",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "one_cls"
+},
+{
+"id": "different_cls",
+"bo": "ཐ་དད",
+"en": "different",
+"parents": [
+"existent"
+],
+"aliases": [
+"ཐ་དད་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "different"
+},
+{
+"id": "same_essence",
+"bo": "ངོ་བོ་གཅིག",
+"en": "one in entity",
+"parents": [
+"existent"
+],
+"aliases": [
+"ངོ་བོ་གཅིག་པ",
+"བདག་ཉིད་གཅིག་པ",
+"རང་བཞིན་གཅིག་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "same_essence"
+},
+{
+"id": "same_essence_def",
+"bo": "ངོ་བོ་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of one in entity",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "same_essence"
+},
+{
+"id": "same_type",
+"bo": "རིགས་གཅིག",
+"en": "one type",
+"parents": [
+"existent"
+],
+"aliases": [
+"རིགས་གཅིག་པ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "same_type_def",
+"bo": "རིགས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of one type",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "same_type"
+},
+{
+"id": "subst_same_type",
+"bo": "རྫས་རིགས་གཅིག",
+"en": "same substantial type",
+"parents": [
+"same_type"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "subst_same_type_def",
+"bo": "རང་གི་ཉེར་ལེན་གཅིག་ལས་སྐྱེས་པའི་ཐ་དད་པའི་འདུས་བྱས",
+"en": "definition of same substantial type",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "subst_same_type"
+},
+{
+"id": "isolate_same_type",
+"bo": "ལྡོག་པ་རིགས་གཅིག",
+"en": "same isolate type",
+"parents": [
+"same_type"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "isolate_same_type_def",
+"bo": "ལྡོག་པ་རིགས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
+"en": "definition of same isolate type",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "isolate_same_type"
+},
+{
+"id": "equivalent_cls",
+"bo": "དོན་གཅིག",
+"en": "equivalent",
+"parents": [
+"existent"
+],
+"aliases": [
+"ཡིན་ཁྱབ་མཉམ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "equivalent"
+},
+{
+"id": "generality_cls",
+"bo": "སྤྱི",
+"en": "generality",
+"parents": [
+"existent"
+],
+"aliases": [
+"དུ་མ་ལ་རྗེས་སུ་འགྲོ་བ"
+],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "generality"
+},
+{
+"id": "generality_cls_def",
+"bo": "དུ་མ་ལ་རྗེས་སུ་འགྲོ་བ",
+"en": "definition of generality",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "generality_cls"
+},
+{
+"id": "type_generality",
+"bo": "རིགས་སྤྱི",
+"en": "type generality",
+"parents": [
+"generality_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "type_generality_def",
+"bo": "རང་གི་རིགས་ཅན་དུ་མ་ལ་རྗེས་སུ་འགྲོ་བའི་ཆོས",
+"en": "definition of type generality",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "type_generality"
+},
+{
+"id": "collection_generality",
+"bo": "ཚོགས་སྤྱི",
+"en": "collection generality",
+"parents": [
+"generality_cls",
+"form"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "collection_generality_def",
+"bo": "རང་གི་ཆ་ཤས་དུ་མ་འདུས་པའི་གཟུགས་རགས་པ",
+"en": "definition of collection generality",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "collection_generality"
+},
+{
+"id": "meaning_generality",
+"bo": "དོན་སྤྱི",
+"en": "meaning generality",
+"parents": [
+"generality_cls",
+"permanent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "meaning_generality_def",
+"bo": "རྟོག་པ་ལ་དེ་དང་གཅིག་མ་ཡིན་བཞིན་དུ་གཅིག་ལྟ་བུར་སྣང་བའི་སྒྲོ་བཏགས་ཀྱི་ཆོས",
+"en": "definition of meaning generality",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "meaning_generality"
+},
+{
+"id": "sound_generality",
+"bo": "སྒྲ་སྤྱི",
+"en": "sound generality",
+"parents": [
+"generality_cls",
+"permanent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sound_generality_def",
+"bo": "རྟོག་པ་ལ་མིང་དུ་སྣང་བ་གང་ཞིག །དངོས་པོ་མ་ཡིན་པའི་ཆོས་སུ་དམིགས་པ",
+"en": "definition of sound generality",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "sound_generality"
+},
+{
+"id": "particular_cls",
+"bo": "བྱེ་བྲག",
+"en": "particular",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "particular"
+},
+{
+"id": "particular_cls_def",
+"bo": "ཁྱོད་ཆོས་དེ་ཡིན། ཁྱོད་ཆོས་དེ་ལ་བདག་གཅིག་ཏུ་འབྲེལ། ཁྱོད་མ་ཡིན་ཞིང་ཆོས་དེ་ཡིན་པ་དུ་མ་གྲུབ་པ",
+"en": "definition of particular",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "particular_cls"
+},
+{
+"id": "crow",
+"bo": "བྱ་རོག",
+"en": "crow",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "owl",
+"bo": "འུག་པ",
+"en": "owl",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "animal",
+"bo": "དུད་འགྲོ",
+"en": "animal",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "heat_strong",
+"bo": "ཚ་རེག་སྟོབས་ཆེན",
+"en": "strong heat",
+"parents": [
+"tangible"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "heat",
+"bo": "ཚ་རེག",
+"en": "heat (tangible)",
+"parents": [
+"evolute"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "cold",
+"bo": "གྲང་རེག",
+"en": "cold (tangible)",
+"parents": [
+"evolute"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "smoke_obj",
+"bo": "དུ་བ་",
+"en": "smoke (the thing)",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"དུ་བ་རྫས"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "molasses_color",
+"bo": "བུ་རམ་གྱི་ཁ་དོག",
+"en": "colour of molasses",
+"parents": [
+"color"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "molasses_smell",
+"bo": "བུ་རམ་གྱི་དྲི",
+"en": "smell of molasses",
+"parents": [
+"smell"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "barley_big",
+"bo": "ནས་འབྲུ་ཆེ་བ",
+"en": "big barley grain",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "barley_small",
+"bo": "ནས་འབྲུ་ཆུང་བ",
+"en": "small barley grain",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "copperpot",
+"bo": "ཟངས་བུམ",
+"en": "copper pot",
+"parents": [
+"pot"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "ox_white",
+"bo": "བ་ལང་དཀར་ཟལ",
+"en": "white spotted ox",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "ox_black",
+"bo": "བ་གླང་ནག་སྒུར",
+"en": "black humped ox",
+"parents": [
+"animal"
+],
+"aliases": [
+"བ་ལང་ནག་སྒུར"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "east_space",
+"bo": "ཤར་གྱི་ནམ་མཁའ",
+"en": "eastern space",
+"parents": [
+"permanent"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "west_space",
+"bo": "ནུབ་ཀྱི་ནམ་མཁའ",
+"en": "western space",
+"parents": [
+"permanent"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "definition_cls",
+"bo": "མཚན་ཉིད",
+"en": "definition",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "definition"
+},
+{
+"id": "definition_cls_def",
+"bo": "རྫས་ཡོད་ཆོས་གསུམ་ཚང་བ",
+"en": "definition of definition",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "definition_cls"
+},
+{
+"id": "definiendum_cls",
+"bo": "མཚོན་བྱ",
+"en": "definiendum",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "definiendum"
+},
+{
+"id": "definiendum_cls_def",
+"bo": "བཏགས་ཡོད་ཆོས་གསུམ་ཚང་བ",
+"en": "definition of definiendum",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "definiendum_cls"
+},
+{
+"id": "illustration_cls",
+"bo": "མཚན་གཞི",
+"en": "illustration",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+],
+"meta": "illustration"
+},
+{
+"id": "illustration_cls_def",
+"bo": "མཚན་ཉིད་ཀྱིས་མཚོན་བྱ་མཚོན་པའི་གཞིར་གྱུར་པ",
+"en": "definition of illustration",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "illustration_cls"
+},
+{
+"id": "cause_cls",
+"bo": "རྒྱུ",
+"en": "cause",
+"parents": [
+"functioning"
+],
+"aliases": [
+"སྐྱེད་བྱེད"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "cause_cls_def",
+"bo": "སྐྱེད་བྱེད",
+"en": "definition of cause",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "cause_cls"
+},
+{
+"id": "effect_cls",
+"bo": "འབྲས་བུ",
+"en": "effect",
+"parents": [
+"functioning"
+],
+"aliases": [
+"བསྐྱེད་བྱ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "effect_cls_def",
+"bo": "བསྐྱེད་བྱ",
+"en": "definition of effect",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "effect_cls"
+},
+{
+"id": "substantial_cause",
+"bo": "ཉེར་ལེན",
+"en": "substantial cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [
+"ཉེར་ལེན་གྱི་རྒྱུ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "cooperative_cond",
+"bo": "ལྷན་ཅིག་བྱེད་རྐྱེན",
+"en": "cooperative condition",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "cooperative_cond_def",
+"bo": "འབྲས་བུའི་ཁྱད་པར་སྐྱེད་པ་ལ་གཙོ་བོར་གྱུར་པ",
+"en": "definition of cooperative condition",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "cooperative_cond"
+},
+{
+"id": "direct_cause",
+"bo": "དངོས་རྒྱུ",
+"en": "direct cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "indirect_cause",
+"bo": "བརྒྱུད་རྒྱུ",
+"en": "indirect cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "pillar_cause",
+"bo": "ཀ་བའི་རྒྱུ",
+"en": "cause of a pillar",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "pot_cause",
+"bo": "བུམ་པའི་རྒྱུ",
+"en": "cause of a pot",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "pot_effect",
+"bo": "བུམ་པའི་འབྲས་བུ",
+"en": "effect of a pot",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "potter",
+"bo": "རྫ་མཁན",
+"en": "potter",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "student",
+"bo": "སློབ་མ",
+"en": "student",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "teacher",
+"bo": "བླ་མ",
+"en": "teacher (lama)",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "clay",
+"bo": "འཇིམ་པ",
+"en": "clay",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "seed",
+"bo": "ས་བོན",
+"en": "seed",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sprout",
+"bo": "མྱུ་གུ",
+"en": "sprout",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "conch_sound_1",
+"bo": "དུང་སྒྲ་སྐད་ཅིག་དང་པོ",
+"en": "first moment of a conch sound",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "past",
+"bo": "འདས་པ",
+"en": "the past",
+"parents": [
+"permanent"
+],
+"aliases": [
+"འདས་པའི་དུས"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "past_def",
+"bo": "ཐལ་ཟིན་པ",
+"en": "definition of the past",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "past"
+},
+{
+"id": "future",
+"bo": "མ་འོངས་པ",
+"en": "the future",
+"parents": [
+"permanent"
+],
+"aliases": [
+"མ་འོངས་པའི་དུས"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "future_def",
+"bo": "མ་སླེབ་ཅིང་ཐལ་མ་ཟིན་པ",
+"en": "definition of the future",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "future"
+},
+{
+"id": "present",
+"bo": "ད་ལྟ་བ",
+"en": "the present",
+"parents": [
+"functioning"
+],
+"aliases": [
+"ད་ལྟ་བའི་དུས",
+"སྐྱེས་ལ་མ་འགགས་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "present_def",
+"bo": "སྐྱེས་ལ་མ་འགག་པ",
+"en": "definition of the present",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "present"
+},
+{
+"id": "positive",
+"bo": "སྒྲུབ་པ",
+"en": "positive phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "negative",
+"bo": "དགག་པ",
+"en": "negative phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nonaffirming_neg",
+"bo": "མེད་དགག",
+"en": "non-affirming negative",
+"parents": [
+"negative",
+"permanent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "affirming_neg",
+"bo": "མ་ཡིན་དགག",
+"en": "affirming negative",
+"parents": [
+"negative"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "selflessness",
+"bo": "བདག་མེད",
+"en": "selflessness",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent",
+"nonaffirming_neg"
+]
+},
+{
+"id": "selflessness_person",
+"bo": "གང་ཟག་གི་བདག་མེད",
+"en": "selflessness of persons",
+"parents": [
+"nonaffirming_neg"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "selflessness_phen",
+"bo": "ཆོས་ཀྱི་བདག་མེད",
+"en": "selflessness of phenomena",
+"parents": [
+"nonaffirming_neg"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "emptiness",
+"bo": "སྟོང་ཉིད",
+"en": "emptiness",
+"parents": [
+"nonaffirming_neg",
+"ultimate_truth"
+],
+"aliases": [
+"སྟོང་པ་ཉིད"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "omniscience",
+"bo": "རྣམ་མཁྱེན",
+"en": "omniscient mind",
+"parents": [
+"valid",
+"mind"
+],
+"aliases": [
+"རྣམ་པ་ཐམས་ཅད་མཁྱེན་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nonexistent",
+"bo": "མེད་པ",
+"en": "non-existent",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"nonexistent": true
+},
+{
+"id": "rabbit_horn",
+"bo": "རི་བོང་རྭ",
+"en": "horn of a rabbit",
+"parents": [],
+"aliases": [
+"རི་བོང་གི་རྭ"
+],
+"kind": "instance",
+"self_is": [],
+"nonexistent": true
+},
+{
+"id": "barren_son",
+"bo": "མོ་གཤམ་གྱི་བུ",
+"en": "son of a barren woman",
+"parents": [],
+"aliases": [],
+"kind": "instance",
+"self_is": [],
+"nonexistent": true
+},
+{
+"id": "manifest",
+"bo": "མངོན་གྱུར",
+"en": "manifest phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "manifest_def",
+"bo": "མངོན་སུམ་ཚད་མས་རྟོགས་པར་བྱ་བ",
+"en": "definition of manifest phenomenon",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "manifest"
+},
+{
+"id": "hidden",
+"bo": "ལྐོག་གྱུར",
+"en": "hidden phenomenon",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "hidden_def",
+"bo": "རྗེས་དཔག་ཚད་མས་རྟོགས་པར་བྱ་བ",
+"en": "definition of hidden phenomenon",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "hidden"
+},
+{
+"id": "specific_char",
+"bo": "རང་མཚན",
+"en": "specifically characterized phenomenon",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "generally_char",
+"bo": "སྤྱི་མཚན",
+"en": "generally characterized phenomenon",
+"parents": [
+"permanent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "statement",
+"bo": "ངག",
+"en": "verbal statement",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "consequence_stmt",
+"bo": "ཐལ་འགྱུར",
+"en": "consequence",
+"parents": [
+"statement"
+],
+"aliases": [
+"ཐལ་ངག"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "consequence_stmt_def",
+"bo": "ཐལ་འགྱུར་དུ་བཀོད་པ",
+"en": "definition of consequence",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "consequence_stmt"
+},
+{
+"id": "correct_conseq",
+"bo": "ཐལ་འགྱུར་ཡང་དག",
+"en": "correct consequence",
+"parents": [
+"consequence_stmt"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "pseudo_conseq",
+"bo": "ཐལ་འགྱུར་ལྟར་སྣང",
+"en": "pseudo-consequence",
+"parents": [
+"consequence_stmt"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "syllogism",
+"bo": "སྦྱོར་ངག",
+"en": "syllogism",
+"parents": [
+"statement"
+],
+"aliases": [
+"རྟགས་སྦྱོར"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sign",
+"bo": "རྟགས",
+"en": "sign (reason)",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "correct_sign",
+"bo": "རྟགས་ཡང་དག",
+"en": "correct sign",
+"parents": [
+"sign"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "correct_sign_def",
+"bo": "ཚུལ་གསུམ་ཚང་བ",
+"en": "definition of correct sign",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "correct_sign"
+},
+{
+"id": "three_modes",
+"bo": "ཚུལ་གསུམ",
+"en": "the three modes",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "subject_property",
+"bo": "ཕྱོགས་ཆོས",
+"en": "property of the subject",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "forward_perv",
+"bo": "རྗེས་ཁྱབ",
+"en": "forward pervasion",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "counter_perv",
+"bo": "ལྡོག་ཁྱབ",
+"en": "counter-pervasion",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "reverse_perv",
+"bo": "ཐུར་ཁྱབ",
+"en": "reverse pervasion",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "contra_perv",
+"bo": "འགལ་ཁྱབ",
+"en": "contradictory pervasion",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "neg_basis",
+"bo": "དགག་གཞི",
+"en": "basis of negation",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "conventional_truth",
+"bo": "ཀུན་རྫོབ་བདེན་པ",
+"en": "conventional truth",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "ultimate_truth",
+"bo": "དོན་དམ་བདེན་པ",
+"en": "ultimate truth",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "true_existence",
+"bo": "བདེན་གྲུབ",
+"en": "truly existent",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"nonexistent": true
+}
+],
+"disjoint": [
+[
+"functioning",
+"permanent"
+],
+[
+"matter",
+"consciousness",
+"nonassoc"
+],
+[
+"form",
+"consciousness",
+"nonassoc"
+],
+[
+"ext_matter",
+"int_matter"
+],
+[
+"visible",
+"sound",
+"smell",
+"taste",
+"tangible"
+],
+[
+"color",
+"shape"
+],
+[
+"primary",
+"secondary"
+],
+[
+"blue",
+"yellow",
+"white",
+"red"
+],
+[
+"light",
+"dark",
+"smoke",
+"dust",
+"mist",
+"sunlight",
+"shadow"
+],
+[
+"sweet",
+"sour",
+"bitter",
+"astringent",
+"hot",
+"salty"
+],
+[
+"fragrant",
+"foul"
+],
+[
+"element",
+"evolute"
+],
+[
+"earth",
+"water",
+"fire",
+"wind"
+],
+[
+"eyesense",
+"earsense",
+"nosesense",
+"tonguesense",
+"bodysense"
+],
+[
+"mind",
+"mentalfactor"
+],
+[
+"valid",
+"nonvalid"
+],
+[
+"direct",
+"inferential"
+],
+[
+"person",
+"time"
+],
+[
+"even",
+"uneven"
+],
+[
+"long",
+"short"
+],
+[
+"high",
+"low"
+],
+[
+"pot",
+"pillar",
+"conch"
+],
+[
+"crow",
+"owl"
+],
+[
+"heat",
+"cold"
+],
+[
+"copperpot",
+"goldpot",
+"claypot"
+],
+[
+"molasses_color",
+"molasses_smell"
+],
+[
+"ox_white",
+"ox_black"
+],
+[
+"barley_big",
+"barley_small"
+],
+[
+"east_space",
+"west_space"
+],
+[
+"past",
+"future",
+"present"
+],
+[
+"positive",
+"negative"
+],
+[
+"nonaffirming_neg",
+"affirming_neg"
+],
+[
+"definition_cls",
+"definiendum_cls"
+],
+[
+"manifest",
+"hidden"
+],
+[
+"specific_char",
+"generally_char"
+],
+[
+"potter",
+"student",
+"teacher"
+],
+[
+"clay",
+"seed",
+"sprout",
+"pot",
+"pillar"
+],
+[
+"correct_conseq",
+"pseudo_conseq"
+],
+[
+"consequence_stmt",
+"syllogism"
+],
+[
+"conventional_truth",
+"ultimate_truth"
+]
+],
+"relations": [
+[
+"harm",
+"fire",
+"water"
+],
+[
+"harm",
+"crow",
+"owl"
+],
+[
+"harm",
+"heat",
+"cold"
+],
+[
+"harm",
+"heat_strong",
+"cold"
+],
+[
+"cause",
+"fire",
+"smoke_obj",
+"direct"
+],
+[
+"cause",
+"clay",
+"pot",
+"substantial"
+],
+[
+"cause",
+"potter",
+"pot",
+"cooperative"
+],
+[
+"cause",
+"seed",
+"sprout",
+"substantial"
+],
+[
+"cause",
+"pot_cause",
+"pot",
+"direct"
+],
+[
+"cause",
+"pillar_cause",
+"pillar",
+"direct"
+],
+[
+"cause",
+"pot",
+"pot_effect",
+"direct"
+],
+[
+"cause",
+"teacher",
+"student",
+"cooperative"
+],
+[
+"definition",
+"existent_def",
+"existent"
+],
+[
+"definition",
+"functioning_def",
+"functioning"
+],
+[
+"definition",
+"permanent_def",
+"permanent"
+],
+[
+"definition",
+"matter_def",
+"matter"
+],
+[
+"definition",
+"consciousness_def",
+"consciousness"
+],
+[
+"definition",
+"nonassoc_def",
+"nonassoc"
+],
+[
+"definition",
+"form_def",
+"form"
+],
+[
+"definition",
+"ext_matter_def",
+"ext_matter"
+],
+[
+"definition",
+"int_matter_def",
+"int_matter"
+],
+[
+"definition",
+"visible_def",
+"visible"
+],
+[
+"definition",
+"sound_def",
+"sound"
+],
+[
+"definition",
+"smell_def",
+"smell"
+],
+[
+"definition",
+"taste_def",
+"taste"
+],
+[
+"definition",
+"tangible_def",
+"tangible"
+],
+[
+"definition",
+"color_def",
+"color"
+],
+[
+"definition",
+"shape_def",
+"shape"
+],
+[
+"definition",
+"secondary_def",
+"secondary"
+],
+[
+"definition",
+"blue_def",
+"blue"
+],
+[
+"definition",
+"yellow_def",
+"yellow"
+],
+[
+"definition",
+"white_def",
+"white"
+],
+[
+"definition",
+"red_def",
+"red"
+],
+[
+"definition",
+"earth_def",
+"earth"
+],
+[
+"definition",
+"water_def",
+"water"
+],
+[
+"definition",
+"fire_def",
+"fire"
+],
+[
+"definition",
+"wind_def",
+"wind"
+],
+[
+"definition",
+"valid_def",
+"valid"
+],
+[
+"definition",
+"nonvalid_def",
+"nonvalid"
+],
+[
+"definition",
+"direct_def",
+"direct"
+],
+[
+"definition",
+"substance_phen_def",
+"substance_phen"
+],
+[
+"definition",
+"contradictory_cls_def",
+"contradictory_cls"
+],
+[
+"definition",
+"one_cls_def",
+"one_cls"
+],
+[
+"definition",
+"same_essence_def",
+"same_essence"
+],
+[
+"definition",
+"same_type_def",
+"same_type"
+],
+[
+"definition",
+"subst_same_type_def",
+"subst_same_type"
+],
+[
+"definition",
+"isolate_same_type_def",
+"isolate_same_type"
+],
+[
+"definition",
+"generality_cls_def",
+"generality_cls"
+],
+[
+"definition",
+"type_generality_def",
+"type_generality"
+],
+[
+"definition",
+"collection_generality_def",
+"collection_generality"
+],
+[
+"definition",
+"meaning_generality_def",
+"meaning_generality"
+],
+[
+"definition",
+"sound_generality_def",
+"sound_generality"
+],
+[
+"definition",
+"particular_cls_def",
+"particular_cls"
+],
+[
+"definition",
+"definition_cls_def",
+"definition_cls"
+],
+[
+"definition",
+"definiendum_cls_def",
+"definiendum_cls"
+],
+[
+"definition",
+"illustration_cls_def",
+"illustration_cls"
+],
+[
+"definition",
+"cause_cls_def",
+"cause_cls"
+],
+[
+"definition",
+"effect_cls_def",
+"effect_cls"
+],
+[
+"definition",
+"cooperative_cond_def",
+"cooperative_cond"
+],
+[
+"definition",
+"past_def",
+"past"
+],
+[
+"definition",
+"future_def",
+"future"
+],
+[
+"definition",
+"present_def",
+"present"
+],
+[
+"definition",
+"manifest_def",
+"manifest"
+],
+[
+"definition",
+"hidden_def",
+"hidden"
+],
+[
+"definition",
+"consequence_stmt_def",
+"consequence_stmt"
+],
+[
+"definition",
+"correct_sign_def",
+"correct_sign"
+]
+],
+"pairs": {
+"ཀ་བུམ": [
+"pillar",
+"pot"
+],
+"མེ་དུ": [
+"fire",
+"smoke_obj"
+],
+"རྟག་དངོས": [
+"permanent",
+"functioning"
+],
+"རྟག་མི་རྟག": [
+"permanent",
+"functioning~མི་རྟག་པ"
+],
+"བྱས་མི་རྟག": [
+"functioning~བྱས་པ",
+"functioning~མི་རྟག་པ"
+],
+"མེ་ཆུ": [
+"fire",
+"water"
+],
+"ལོ་དང་ཟླ་བ": [
+"year",
+"month"
+],
+"ཤར་ནུབ་ཀྱི་ནམ་མཁའ": [
+"east_space",
+"west_space"
+],
+"བྱ་རོག་དང་འུག་པ": [
+"crow",
+"owl"
+],
+"ཀ་བ་དང་བུམ་པ": [
+"pillar",
+"pot"
+],
+"གསེར་བུམ་དང་ཟངས་བུམ": [
+"goldpot",
+"copperpot"
+],
+"བུ་རམ་གྱི་ཁ་དོག་དང་བུ་རམ་གྱི་དྲི": [
+"molasses_color",
+"molasses_smell"
+],
+"བ་ལང་ནག་སྒུར": [
+"ox_white",
+"ox_black"
+],
+"བ་ལང་དཀར་ཟལ་དང་བ་གླང་ནག་སྒུར": [
+"ox_white",
+"ox_black"
+],
+"གནོད་བྱེད་ཚ་རེག་དང་གནོད་བྱ་གྲང་རེག": [
+"heat",
+"cold"
+]
+}
 }

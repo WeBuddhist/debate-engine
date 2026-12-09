@@ -10,11 +10,15 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
   - `topics.json`: the 20 topics in small, middle and great tiers.
   - `text.md`: a readable full text.
 - `scripts/`: rebuild `data/` from the EPUB (`toc.py`, then `extract.py`, then `build.py`).
-- `engine/`: the reasoning engine and the seed ontology.
-  - `ontology_src.py` holds the hand-curated terms, is-a links and mutually exclusive divisions. `build_ontology.py` writes `ontology.json` and cites each definition's paragraph.
-  - `engine.js` evaluates "S ཆོས་ཅན། P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།" with three-valued logic and returns འདོད / རྟགས་མ་གྲུབ / མ་ཁྱབ, or "unknown". It never guesses. It also runs a debate: it finds counterexamples, presses wrong answers, and tracks each side's commitments (ཁས་བླངས་འགལ, ཁྱབ་པ་ཁས).
-  - Tests: `node engine/test.js`. Book check: `node engine/bookcheck.js data/debates.jsonl`.
-- `site/`: a static debate UI (open `site/index.html` from a local server).
+- `engine/`: the reasoning engine and the knowledge graph.
+  - `onto/t*.py` hold the curated ontology for all 20 topics. Every Tibetan label is its own term, and equivalents (དོན་གཅིག) share one extension. The files also hold is-a links, mutually exclusive divisions, explicit relations (cause and effect, harm, definition and definiendum) and pair abbreviations such as ཀ་བུམ or མེ་དུ.
+  - `build.py` writes `ontology.json` and cites the paragraph where each definition is stated: `python3 engine/build.py engine/ontology.json data/paragraphs.jsonl`.
+  - `engine.js` parses the book's phrasing into a small predicate language: plain terms, negation and double negation (ལས་ལོག་པ), pairs, ཁྱོད constructions, "X དང་ REL" (one, different, contradictory, related, equivalent and more), "X ཡི་ REL" (cause, effect, particular, generality, definition, definiendum, isolate), "possible to be" (ཡིན་པ་སྲིད་པ), common locus (གཞི་མཐུན), "any of the N" (གང་རུང) and relational classes as subjects. It evaluates "S ཆོས་ཅན། P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།" with three-valued logic and answers འདོད / རྟགས་མ་གྲུབ / མ་ཁྱབ, or "unknown". When the reason and thesis are true and no counterexample is known, it accepts and says so. It also runs a debate round: it presses counterexamples, proves reasons step by step, and tracks commitments (ཁས་བླངས་འགལ, ཁྱབ་པ་ཁས).
+  - Tests: `node engine/test.js`.
+- `eval/`: scoring against the whole book.
+  - `gold.py` derives expected answers from the debates' own markers. A reason proved after མ་གྲུབ་ན is expected to be accepted, and so is a refutation after འདོད་ན. The opening consequence against an opponent's false pervasion expects མ་ཁྱབ, and an author's reply to an objection gives its answer directly.
+  - `score.js` runs the engine on all of them: `cd eval && node score.js ../engine/engine.js ../engine/ontology.json ./gold.json` (add `wrong`, `unk` or `miss` to list cases). The latest run is in `results.txt`.
+- `site/`: a one-column chat UI (serve the folder with any static server).
 
 ## Status
-The seed ontology has 89 terms, mostly from colours and established bases (t01, t02). Extending it topic by topic is the next step. Natural-language input through an LLM, mapped onto the engine's formal consequences, is planned. The engine will keep the final say on validity.
+On the 449 consequences in the book that have a known answer, the engine parses 197 (44%) into known terms. Of those it answers 139 correctly, 8 wrongly and 50 "unknown", so 95% of the answers it commits to are right. Five of the eight misses are consequences whose reason rests on what the opponent asserted rather than on what is true. Coverage is strongest in topics 1–2, 9 and 12–13. It is weakest in the great-tier topics (14–19), where the subjects are themselves consequences and statements, and in the parts of 6–8 and 10 that need more relations and illustrations. To raise coverage, run `score.js ... miss` and add the missing terms and phrases to `onto/`.

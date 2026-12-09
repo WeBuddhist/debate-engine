@@ -1,0 +1,4 @@
+T=[]
+def c(id,bo,en,parents=(),aliases=(),definition=None,kind='class',self_is=(),**kw):
+    d=dict(id=id,bo=bo,en=en,parents=list(parents),aliases=list(aliases),definition=definition,kind=kind,self_is=list(self_is)); d.update(kw); T.append(d)
+def i(id,bo,en,parents,aliases=(),**kw): c(id,bo,en,parents,aliases,kind='instance',**kw)

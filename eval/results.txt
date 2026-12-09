@@ -1,0 +1,19 @@
+gold consequences 449; parsed into known terms 197 (44%); correct 139; unknown 50; wrong 8
+t01 n=25 parsed=21 correct=18 unknown=3 wrong=0
+t02 n=53 parsed=16 correct=15 unknown=1 wrong=0
+t03 n=29 parsed=10 correct=8 unknown=2 wrong=0
+t04 n=26 parsed=10 correct=8 unknown=0 wrong=2
+t05 n=27 parsed=10 correct=7 unknown=2 wrong=1
+t06 n=37 parsed=17 correct=5 unknown=12 wrong=0
+t07 n=16 parsed=3 correct=1 unknown=2 wrong=0
+t08 n=28 parsed=17 correct=8 unknown=9 wrong=0
+t09 n=57 parsed=38 correct=28 unknown=6 wrong=4
+t10 n=20 parsed=8 correct=3 unknown=5 wrong=0
+t11 n=27 parsed=11 correct=6 unknown=5 wrong=0
+t12 n=35 parsed=8 correct=8 unknown=0 wrong=0
+t13 n=32 parsed=21 correct=19 unknown=2 wrong=0
+t14 n=1 parsed=1 correct=0 unknown=1 wrong=0
+t15 n=21 parsed=2 correct=2 unknown=0 wrong=0
+t16 n=8 parsed=4 correct=3 unknown=0 wrong=1
+t18 n=1 parsed=0 correct=0 unknown=0 wrong=0
+t19 n=6 parsed=0 correct=0 unknown=0 wrong=0
