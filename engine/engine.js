@@ -580,8 +580,8 @@
     }
     if (a === ANS.NO_PERV) {
       if (q.fromYou) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You stated that pervasion yourself.', 'bot');
-      if (ev.perv.v === NO) { this.stack.pop(); out.push(this.say('བདེན།', 'Right, there is no pervasion. ' + kb.explain(q, ev))); return this.settle(out, q); }
-      if (ev.perv.v === YES) { out.push(this.say('ཁྱབ་སྟེ།', 'There is pervasion. ' + kb.explain(q, ev) + ' Answer again.', { ask: true })); return out; }
+      if (ev.perv.v === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + (ev.perv.counter && typeof ev.perv.counter === 'string' ? J(kb.label(ev.perv.counter), 'ཆོས་ཅན།') : ''), 'Right, there is no pervasion. ' + kb.explain(q, ev))); return this.settle(out, q); }
+      if (ev.perv.v === YES) { out.push(this.say('ཁྱབ་སྟེ། ' + kb.predBo(q.r) + '་ན་' + kb.predBo(q.p) + '་པས་ཁྱབ་པའི་ཕྱིར།', 'There is pervasion. ' + kb.explain(q, ev) + ' Answer again.', { ask: true })); return out; }
       this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't settle the pervasion. Your point.")); return this.settle(out, q);
     }
     return out;
