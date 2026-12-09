@@ -30,7 +30,8 @@ const fails = {}; let rounds = 0, turnsTot = 0; const ends = { bot: 0, you: 0, o
 function fail(kind, log) { (fails[kind] = fails[kind] || []).push(log.join('\n')); }
 let D = null;
 for (let i = 0; i < N; i++) {
-  if (!D || rnd() < 0.3) D = new E.Debate(kb); const style = pick(Object.keys(STYLES)), log = [`style=${style}`];
+  if (!D || rnd() < 0.3) { D = new E.Debate(kb); D.rnd = rnd; } // seeded: pickCounter otherwise falls back to Math.random and the run is not reproducible
+  const style = pick(Object.keys(STYLES)), log = [`style=${style}`];
   const said = {}; let turns = 0, bad = null; D.over = D.over; // a session may hold several rounds
   const run = text => {
     log.push('YOU ' + text);

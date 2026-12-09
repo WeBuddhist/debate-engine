@@ -34,6 +34,8 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
 
 Textbook layers: `engine/onto/overlays/` holds one overlay per textbook (epub, se, rgd). An overlay changes the base only through override records with a source. Pick a stack with `new KB(onto, {layers: ['base','se']})`, or `LAYERS=base,se` for the scorers. Each book is scored with its own stack. `node eval/validate.js engine/engine.js engine/ontology.json` runs the brief's graph checks (V1–V8). `docs/brief-gaps.md` compares the build brief with what is built and lists the [VERIFY] items.
 
+Toward other subjects (Lorig, Tagrig, Pramāṇa, Madhyamaka): `docs/architecture-review.md` reviews the data model and gives the plan. Its first step is in place. `build.py` also writes `engine/facts.json` (generated, not committed): the same knowledge as one typed fact per record, each with its own tenet frame, textbook layer, source and review status. `engine/onto/frames.py` lists the tenet frames (the base is assumed to be Sautrāntika following reasoning, to be confirmed), and `engine/onto/facts/` holds typed facts the term modules cannot express, such as comparisons. `node eval/check_facts.js engine/engine.js engine/ontology.json engine/facts.json` checks that the export matches what the engine loads and runs the brief's V4 on the comparison facts. `eval/simulate.js` is seeded, so a run is reproducible.
+
 Latest run (the three debate books):
 
 | Book | Gold | Parsed | Right | Wrong | Noted | Unknown |
