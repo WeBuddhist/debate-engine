@@ -25,6 +25,7 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
 - `engine/onto/t21_se_additions.py`: terms, aliases and definitions taken from Se. Its `EXTRA` table adds aliases and parents to earlier terms, or removes them.
 - `eval/`: scoring against both books (`gold.json` for the EPUB, `gold_se.json` for Se).
   - `gold.py` derives expected answers from the debates' own markers. A reason proved after མ་གྲུབ་ན is expected to be accepted, and so is a refutation after འདོད་ན. The opening consequence against an opponent's false pervasion expects མ་ཁྱབ, and an author's reply to an objection gives its answer directly.
+  - `simulate.js` plays random agents on both sides (random pervasions and book consequences; answer styles random, deny-reason, deny-pervasion, stubborn; random counterexamples) and fails any round that throws, loops, repeats a line 3 times, proves a thing by itself or gets stuck: `node eval/simulate.js $PWD/engine/engine.js $PWD/engine/ontology.json 30000 1`.
   - `score.js` runs the engine on all of them: `cd eval && node score.js ../engine/engine.js ../engine/ontology.json ./gold.json` (add `wrong`, `unk` or `miss` to list cases). The latest run is in `results.txt`.
 - `site/`: a one-column chat UI (serve the folder with any static server).
 

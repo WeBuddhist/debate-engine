@@ -557,7 +557,7 @@
       const r = kb.holds(s, p);
       if (r.v === YES && r.path) { const i = r.path.indexOf(kb.ext(p.t)); const st = i > 1 ? r.path[i - 1] : null; if (st && st !== s) return { s, p, r: { k: 'is', t: st } }; }
       const def = kb.t[kb.ext(p.t)].definedBy;
-      if (r.v === YES) return { s, p, r: { k: 'is', t: def || p.t } };
+      if (r.v === YES && def && kb.ext(def) !== kb.ext(p.t)) return { s, p, r: { k: 'is', t: def } };
     }
     if (p.k === 'not' && p.p.k === 'is') { const r = kb.holds(s, p.p); if (r.v === NO && r.via) return { s, p, r: { k: 'is', t: r.via } }; }
     return null;
@@ -582,7 +582,8 @@
       if (isR === NO) out.push(this.say(T + ' ' + kb.predBo(q.r.k === 'not' ? q.r.p : { k: 'not', p: q.r }) + '་པར་ཐལ།' + kb.whyBo(t, q.r, hR), `${kb.en(t)} is not a counterexample: it does not satisfy the reason (${kb.predEn(q.r)})${hR.why ? '; ' + hR.why : ''}.`));
       else out.push(this.say(T + ' ' + kb.predBo(q.p) + '་པར་ཐལ། ' + kb.predBo(q.r) + '་པའི་ཕྱིར།', `${kb.en(t)} is not a counterexample: it ${kb.predEn(q.p)}, because it ${kb.predEn(q.r)}.`));
       q.counterFailed = true;
-      out.push(this.say(kb.fmtQ(q), 'So the pervasion stands. Back to: ' + kb.fmtQen(q), { q, ask: true }));
+      if (out[out.length - 1].bo === kb.fmtQ(q)) { const last = out.pop(); out.push(this.say(last.bo, last.en + ' So the pervasion stands. Answer again.', { q, ask: true })); } // never say the same line twice in a row
+      else out.push(this.say(kb.fmtQ(q), 'So the pervasion stands. Back to: ' + kb.fmtQen(q), { q, ask: true }));
       return out;
     }
     if (x.type === 'answer') return this.answer(x.answer);
@@ -624,7 +625,15 @@
     if (a === ANS.NOT_EST) {
       this.commitTo('you', q.s, { k: 'not', p: q.r });
       if (ev.reason.v === NO) { this.stack.pop(); out.push(this.say('བདེན།', 'Right, the reason is not established. ' + kb.explain(q, ev))); return this.settle(out, q); }
-      if (ev.reason.v === YES) { const st = this.step(q.s, q.r); if (st) { out.push(this.say('མ་གྲུབ་ན།', 'You say the reason is not established. Then:')); out.push(this.posit(st, 'prove')); return out; } }
+      if (ev.reason.v === YES) {
+        const st = this.step(q.s, q.r);
+        if (st && JSON.stringify(st.r) !== JSON.stringify(st.p)) { out.push(this.say('མ་གྲུབ་ན།', 'You say the reason is not established. Then:')); out.push(this.posit(st, 'prove')); return out; }
+        // a basic fact with no further reason: assert it once, then end the round if it is denied again (never prove a thing by itself)
+        if (q.reasonPressed) return end('གྲུབ་པ་ལ་མ་གྲུབ་ཟེར་བ་མི་འཐད། ཙཱ་ཐ།', 'The reason is plainly established, and you denied it again. This round is mine.', 'bot');
+        q.reasonPressed = true; const selfR = q.r.k === 'is' && typeof q.r.t === 'string' && typeof q.s === 'string' && kb.ext(q.r.t) === kb.ext(q.s);
+        out.push(this.say('རྟགས་མ་གྲུབ་ན། ' + J(kb.label(q.s), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.r) + '་པར་ཐལ། ' + (selfR ? 'ཁྱོད་ཁྱོད་རང་ཡིན་པའི་ཕྱིར།' : kb.predBo(q.r) + '་པར་ཚད་མས་གྲུབ་པའི་ཕྱིར།'), selfR ? `The reason is established: ${kb.en(q.s)} is itself. Answer again.` : `The reason is established: valid cognition establishes that ${kb.en(q.s)} ${kb.predEn(q.r)}. There is nothing more basic to prove it by. Answer again.`, { ask: true }));
+        return out;
+      }
       this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't prove the reason. Your point.")); return this.settle(out, q);
     }
     if (a === ANS.NO_PERV) {
