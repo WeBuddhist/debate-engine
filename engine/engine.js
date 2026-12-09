@@ -510,6 +510,24 @@
     return L.join(' ');
   };
 
+  // Tibetan genitive particle for a label
+  const gen = w => { const last = w.replace(/་$/, '').split('་').pop(), f = last.slice(-1);
+    if (/[གང]$/.test(f)) return w + '་གི'; if (/[དབས]$/.test(f)) return w + '་ཀྱི'; if (/[ནམརལ]$/.test(f)) return w + '་གྱི';
+    return w.replace(/་$/, '') + 'འི'; };
+  // why "whatever is R is P" holds, as a Tibetan reason clause ("... ཕྱིར།") and its English gloss
+  KB.prototype.pervWhy = function (r, p) {
+    const L = x => this.label(x);
+    if (r.k === 'is' && typeof r.t === 'string' && p.k === 'is' && typeof p.t === 'string') {
+      if (this.ext(r.t) === this.ext(p.t)) return { bo: `${L(r.t)}་དང་${L(p.t)}་གཉིས་དོན་གཅིག་ཡིན་པའི་ཕྱིར།`, en: `${this.en(r.t)} and ${this.en(p.t)} are equivalent.` };
+      return { bo: J(L(r.t), gen(L(p.t)), 'བྱེ་བྲག་ཡིན་པའི་ཕྱིར།'), en: `Everything that is ${this.en(r.t)} is ${this.en(p.t)}.` };
+    }
+    if (r.k === 'is' && typeof r.t === 'string' && p.k === 'not' && p.p.k === 'is' && typeof p.p.t === 'string') {
+      const c = this.conflict(this.anc(r.t), this.anc(p.p.t)), a = c ? c.a : r.t, b = c ? c.b : p.p.t;
+      return { bo: `${L(a)}་དང་${L(b)}་གཉིས་འགལ་བའི་ཕྱིར།`, en: `Nothing is both ${this.en(a)} and ${this.en(b)}.` };
+    }
+    return null;
+  };
+
   // ---------- one debate, chat style ----------
   function Debate(kb) { this.kb = kb; this.stack = []; this.commit = { you: [], bot: [] }; this.over = null; this.prev = null; }
   const ckey = c => JSON.stringify([c.s, c.p]);
@@ -536,6 +554,19 @@
   // the person types anything; the engine decides what it is
   Debate.prototype.input = function (text) {
     const kb = this.kb, x = kb.parse(text, this.prev);
+    if (this.awaitCounter) {
+      const q = this.awaitCounter; this.awaitCounter = null;
+      if (x.type === 'answer') return this.answer(x.answer);
+      const t = x.type === 'term' ? x.id : null;
+      if (!t) { this.awaitCounter = q; return [this.say('', 'Name one thing, picked from the list, that you think is the counterexample.', { counter: true })]; }
+      const isR = kb.holds(t, q.r).v, isP = kb.holds(t, q.p).v, out = [];
+      if (isR === YES && isP === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + J(kb.label(t), 'ཆོས་ཅན།'), `Right, ${kb.en(t)} is a counterexample. There is no pervasion.`)); return this.settle(out, q); }
+      if (isR !== YES) out.push(this.say(J(kb.label(t), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.r.k === 'not' ? q.r.p : { k: 'not', p: q.r }) + '་པར་ཐལ།', `${kb.en(t)} is not a counterexample: it does not satisfy the reason (${kb.predEn(q.r)}).`));
+      else out.push(this.say(J(kb.label(t), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.p) + '་པར་ཐལ། ' + kb.predBo(q.r) + '་པའི་ཕྱིར།', `${kb.en(t)} is not a counterexample: it ${kb.predEn(q.p)}.`));
+      q.counterFailed = true;
+      out.push(this.say('ཁྱབ་པ་ཁས། ' + kb.fmtQ(q), 'So the pervasion stands. Back to: ' + kb.fmtQen(q), { q, ask: true }));
+      return out;
+    }
     if (x.type === 'answer') return this.answer(x.answer);
     if (x.type === 'pervasion') {
       if (!x.r || !x.p) return [this.say('', unknownMsg(kb, x))];
@@ -581,7 +612,19 @@
     if (a === ANS.NO_PERV) {
       if (q.fromYou) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You stated that pervasion yourself.', 'bot');
       if (ev.perv.v === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + (ev.perv.counter && typeof ev.perv.counter === 'string' ? J(kb.label(ev.perv.counter), 'ཆོས་ཅན།') : ''), 'Right, there is no pervasion. ' + kb.explain(q, ev))); return this.settle(out, q); }
-      if (ev.perv.v === YES) { out.push(this.say('ཁྱབ་སྟེ། ' + kb.predBo(q.r) + '་ན་' + kb.predBo(q.p) + '་པས་ཁྱབ་པའི་ཕྱིར།', 'There is pervasion. ' + kb.explain(q, ev) + ' Answer again.', { ask: true })); return out; }
+      if (ev.perv.v === YES) {
+        const perv = kb.predBo(q.r) + '་ན་' + kb.predBo(q.p) + '་པས་ཁྱབ', en = `Whatever ${kb.predEn(q.r)} ${kb.predEn(q.p)}`;
+        if (!q.pervPressed) { // first time: prove the pervasion
+          q.pervPressed = true; const w = kb.pervWhy(q.r, q.p);
+          out.push(this.say('མ་ཁྱབ་ན། ' + (w ? perv + '་པར་ཐལ། ' + w.bo : 'ཁྱབ་སྟེ། ' + perv + '་པའི་ཕྱིར།'), `There is pervasion: ${en.toLowerCase()}.${w ? ' ' + w.en : ''} Answer again.`, { ask: true }));
+          return out;
+        }
+        if (q.counterFailed) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You could not give a counterexample, so the pervasion stands. This round is mine.', 'bot');
+        // second time: ask for the counterexample
+        this.awaitCounter = q;
+        out.push(this.say('མུ་ཅི་ཡོད། ' + kb.predBo(q.r) + '་ལ་' + kb.predBo(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }) + '་པའི་གཞི་མཐུན་ཞིག་སྟོན།', `Then show me the counterexample: something that ${kb.predEn(q.r)} and ${kb.predEn(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p })}. Type it below.`, { counter: true }));
+        return out;
+      }
       this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't settle the pervasion. Your point.")); return this.settle(out, q);
     }
     return out;
@@ -592,7 +635,7 @@
     if (!q) { this.over = this.over || 'bot'; out.push(this.say('ཚར།', 'Settled.', { end: this.over })); return out; }
     out.push(this.say(this.kb.fmtQ(q), 'Back to: ' + this.kb.fmtQen(q), { q, ask: true })); return out;
   };
-  Debate.prototype.waiting = function () { return !this.over && this.stack.length > 0; };
+  Debate.prototype.waiting = function () { return !this.over && !this.awaitCounter && this.stack.length > 0; };
 
   function unknownMsg(kb, x) {
     const miss = Object.entries(x.raw || {}).filter(([k, v]) => v && !x[k]).map(([, v]) => v.trim());

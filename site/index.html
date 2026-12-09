@@ -94,6 +94,17 @@ function answers() {
 }
 function composer() {
   const d = document.createElement('div'); d.className = 'slot card';
+  if (D.awaitCounter) { // the bot asked for a counterexample: one term
+    d.innerHTML = `<div class="row"><input type="text" id="c" list="terms" placeholder="བུམ་པ" aria-label="Counterexample"><button class="go" id="goc">Give it</button></div>
+      <div class="row"><button class="link" id="back">I accept the pervasion</button></div>`;
+    add(d);
+    const c = d.querySelector('#c'); c.focus();
+    const send = () => { const id = byLabel[c.value.trim()] || kb.lookup(c.value.split('·')[0]); if (!id) { c.value = ''; c.placeholder = 'Pick a term from the list'; return; }
+      d.remove(); msg('you', kb.label(id) + '།', kb.en(id)); show(D.input(kb.label(id))); };
+    d.querySelector('#goc').onclick = send; c.onkeydown = e => { if (e.key === 'Enter') send(); };
+    d.querySelector('#back').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept'); show(D.input('འདོད')); };
+    return;
+  }
   d.innerHTML = `<div class="row"><input type="text" id="r" list="terms" placeholder="ཁ་དོག" aria-label="Whatever is"><span class="bo">ཡིན་ན་</span></div>
     <div class="row"><input type="text" id="p" list="terms" placeholder="དམར་པོ" aria-label="is"><label class="neg"><input type="checkbox" id="n"><span class="bo">མ་</span></label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
     <div class="row"><button class="go" id="go">State it</button><button class="link" id="type">Type a consequence instead</button></div>`;
