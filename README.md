@@ -32,12 +32,14 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
 ## Status
 - `data/rgd/`: a fourth book, Thubten Gelek Gyatso's བསྡུས་གྲྭའི་སྤྱི་དོན་རིན་ཆེན་སྒྲོན་མེ (BDRC W17162, OCR txt). It is a commentary, not a debate manual, so `scripts/rgd/extract.py` takes its stated proofs (`eval/gold_rgd.json`) and the pervasions it affirms or denies with a counterexample (`eval/perv_rgd.json`, scored by `eval/score_perv.js`). Its denied pervasions are also positions the courtyard opponent can hold.
 
+Textbook layers: `engine/onto/overlays/` holds one overlay per textbook (epub, se, rgd). An overlay changes the base only through override records with a source. Pick a stack with `new KB(onto, {layers: ['base','se']})`, or `LAYERS=base,se` for the scorers. Each book is scored with its own stack. `node eval/validate.js engine/engine.js engine/ontology.json` runs the brief's graph checks (V1–V8). `docs/brief-gaps.md` compares the build brief with what is built and lists the [VERIFY] items.
+
 Latest run (the three debate books):
 
 | Book | Gold | Parsed | Right | Wrong | Noted | Unknown |
 |---|---|---|---|---|---|---|
 | EPUB (`gold.json`) | 449 | 208 | 162 | 1 | 4 | 41 |
-| Se (`gold_se.json`) | 847 | 213 | 157 | 4 | 13 | 39 |
+| Se (`gold_se.json`) | 847 | 213 | 158 | 4 | 12 | 39 |
 | Yongzin (`gold_yz.json`) | 435 | 82 | 58 | 0 | 3 | 21 |
 
 "Noted" are cases listed in `eval/gold_notes.json`, which `score.js` counts apart from real errors. Each one has a reason. Some are gold-label artifacts, such as a consequence drawn from the opponent's own wrong acceptance, a ཁས་ལེན་སོང་ཚུལ item or a misparse. The others are places where the books disagree, and there the engine follows the EPUB:

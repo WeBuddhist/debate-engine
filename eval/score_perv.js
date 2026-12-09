@@ -1,6 +1,6 @@
 // Score the engine on pervasions a commentary states or denies (eval/perv_rgd.json).
 // usage: node score_perv.js ENGINE ONTOLOGY PERV.json [wrong|miss|unk]
-const E = require(process.argv[2]); const kb = new E.KB(require(process.argv[3])); const G = require(process.argv[4]); const v = process.argv[5];
+const E = require(process.argv[2]); const kb = new E.KB(require(process.argv[3]), process.env.LAYERS ? { layers: process.env.LAYERS.split(',') } : undefined); const G = require(process.argv[4]); const v = process.argv[5];
 let NOTES = []; try { NOTES = require(require('path').join(__dirname, 'gold_notes.json')); } catch (e) {} let noted = 0;
 let tot = 0, cov = 0, ok = 0, unk = 0, wrong = 0, cxOk = 0, cxN = 0; const miss = {}, ws = [];
 for (const g of G) {

@@ -1,3 +1,3 @@
-pervasions 325; parsed 88 (27%); correct 29; unknown 56; wrong 0; noted 3; book counterexamples parsed 7, confirmed by the engine 1
+pervasions 325; parsed 88 (27%); correct 30; unknown 56; wrong 0; noted 2; book counterexamples parsed 7, confirmed by the engine 2
 gold consequences 66; parsed into known terms 5 (8%); correct 4; unknown 1; wrong 0; noted disagreements/artifacts 0
 rgd n=66 parsed=5 correct=4 unknown=1 wrong=0

@@ -22,4 +22,18 @@ if (last.end !== 'bot') { fails++; console.log('FAIL round should end with a con
   const a = D.input('མ་ཁྱབ').pop(), b = D.input('མ་ཁྱབ').pop(), c = D.input('སྔོན་པོ'), d = D.input('མ་ཁྱབ').pop();
   const ok = /འགལ་བའི་ཕྱིར/.test(a.bo) && /^མུ་ཅི་ཡོད/.test(b.bo) && /ཆོས་ཅན/.test(c[0].bo) && d.end === 'bot';
   if (!ok) { fails++; console.log('FAIL repeated མ་ཁྱབ flow', a.bo, b.bo, c[0].bo, d); } else console.log('ok   repeated མ་ཁྱབ: proof, མུ་ཅི་ཡོད, counterexample checked, round ends'); }
+// build brief §7.1 fixture colors-001: textbook axis and consistency axis are kept apart
+{ const D = new E.Debate(kb); D.input('ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།'); D.input('འདོད'); D.input('འདོད');
+  const r = D.review().map(x => [x.textbook, x.consistency, x.preferred]);
+  const ok = r[0][0] === 'INCORRECT' && r[0][2] === 'མ་ཁྱབ' && r[0][1] === 'CONSISTENT' && r[1][0] === 'CORRECT' && r[1][1] === 'CONTRADICTION';
+  if (!ok) { fails++; console.log('FAIL colors-001 axes', JSON.stringify(r)); } else console.log('ok   colors-001: textbook error, then a correct answer that contradicts the defender'); }
+// layers: the textbooks disagree on whether wind is light; each stack answers by its own book, with the override as source
+{ const wind = { s: 'wind', p: { k: 'is', t: 'light_weight' } };
+  const epub = new E.KB(require('./ontology.json'), { layers: ['base', 'epub'] }), se = new E.KB(require('./ontology.json'), { layers: ['base', 'se'] }), base = new E.KB(require('./ontology.json'), { layers: ['base'] });
+  const a = epub.holds('wind', wind.p).v, b = se.holds('wind', wind.p).v, c = base.holds('wind', wind.p).v;
+  const src = se.judge({ s: 'wind', p: wind.p, r: null }, 'འདོད').trace.find(t => t.step === 'thesis').trace[0].source;
+  if (a !== 'no' || b !== 'yes' || c === 'yes' || src !== 'se:se01-D1') { fails++; console.log('FAIL layers', a, b, c, src); } else console.log('ok   layers: EPUB says wind is not light, Se says it is (source se01-D1), base alone does not assert it'); }
+// UNKNOWN passes through: a term with no facts is never guessed
+{ const id = kb.addTerm('མིང་མེད་པའི་ཆོས', 'existent'); const j = kb.judge({ s: id, p: { k: 'is', t: 'functioning' }, r: null }, 'འདོད');
+  if (j.textbook !== 'UNKNOWN') { fails++; console.log('FAIL unknown guessed', j); } else console.log('ok   an unknown fact is not guessed:', j.textbook); }
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);

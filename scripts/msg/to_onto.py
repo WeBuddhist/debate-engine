@@ -45,7 +45,9 @@ for r in rows:
         g = genus(d)
         if not g: continue
         tid = 'msg_%03d' % len(new); new.append((tid, term, g, d)); names[term] = tid
-    for x in r['illustrations']:
+    # an illustration of a category property (related, one, contradictory…) is not an instance of it (brief V8)
+    meta_ids = {t['id'] for t in onto['terms'] if t.get('meta')} | {'same_nature_cls','causal_rel_cls','related_cls','one_cls','contradictory_cls','coexist_incompat_cls','mutually_excl_cls','direct_contra','indirect_contra','different_cls','equivalent_cls'}
+    for x in ([] if tid in meta_ids else r['illustrations']):
         x = x.strip(' ་༌')
         if look(x) or BAD_ILL.search(x) or len(x.split('་')) < 3 or BAD.search(x) or x.endswith('ཡིན') or 'ལ་' in x[-3:]: continue
         iid = 'msgi_%03d' % len(inst); inst.append((iid, x, tid)); names[x] = iid

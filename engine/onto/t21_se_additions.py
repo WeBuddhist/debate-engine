@@ -17,7 +17,6 @@ EXTRA={
  # wind and lightness: Se (se01-D1) says wind is also light; the EPUB (t01-R9) says it is not. We follow the EPUB.
  'space':{'parents':['nonaffirming_neg']},
  'water':{'aliases':['རླན་ཞིང་གཤེར་བ']},
- 'wind':{'aliases':['ཡང་ཞིང་གཡོ་བ']},
  'consciousness':{'aliases':['གསལ་ཞིང་རིག་པ']},
  'valid':{'aliases':['གསར་དུ་མི་བསླུ་བའི་རིག་པ']},
  'direct':{'aliases':['མངོན་སུམ་གྱི་ཚད་མ','རྟོག་པ་དང་བྲལ་ཞིང་གསར་དུ་མི་བསླུ་བའི་རིག་པ']},
@@ -90,7 +89,7 @@ i('pot_knowable_word','བུམ་པ་ལ་ཤེས་བྱ་ཞེས་
 for id,bo,en in [('acting_cause','བྱེད་རྒྱུ','acting cause'),('simultaneous_cause','ལྷན་ཅིག་འབྱུང་བའི་རྒྱུ','simultaneously arising cause'),
   ('equal_fortune_cause','སྐལ་མཉམ་གྱི་རྒྱུ','cause of equal fortune'),('concomitant_cause','མཚུངས་ལྡན་གྱི་རྒྱུ','concomitant cause'),
   ('omnipresent_cause','ཀུན་འགྲོའི་རྒྱུ','omnipresent cause'),('ripening_cause','རྣམ་སྨིན་གྱི་རྒྱུ','ripening cause')]: c(id,bo,en,['cause_cls'])
-c('light_weight','ཡང་བ','lightness (tangible)',['evolute'])
+c('light_weight','ཡང་བ','lightness (tangible)',['tangible'])  # evolute or not: see overlays (epub vs se/rgd)
 i('white_horse','རྟ་དཀར་པོ','a white horse',['horse'])
 i('cow_word','བ་ལང་ཞེས་བརྗོད་པའི་སྒྲ','the sound "cow"',['expressive_sound'])
 c('pot_direct_subst','བུམ་པའི་དངོས་ཀྱི་ཉེར་ལེན','direct substantial cause of a pot',['substantial_cause','pot_cause'])

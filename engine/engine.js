@@ -17,13 +17,25 @@
   const GEN = '(?:ཀྱི|གྱི|གི|འི|ཡི)';
 
   // ---------- knowledge base ----------
-  function KB(onto) {
+  // opts.layers: the active textbook stack, e.g. ['base', 'epub'] (default). An overlay changes the base only
+  // through its explicit override records, which keep their source.
+  function KB(onto, opts) {
     this.t = {}; this.idx = {}; this.kids = {}; this.disj = {}; this.rel = { cause: [], harm: [] }; this.pairs = {};
+    this.layers = (opts && opts.layers) || ['base', 'epub']; this.overrides = [];
     for (const x of onto.terms) {
-      this.t[x.id] = Object.assign({ parents: [], aliases: [], self_is: [], kind: 'class' }, x);
+      this.t[x.id] = Object.assign({ parents: [], aliases: [], self_is: [], kind: 'class' }, x, { parents: (x.parents || []).slice(), aliases: (x.aliases || []).slice() });
+    }
+    for (const L of this.layers) if (L !== 'base') {
+      const o = (onto.overlays || {})[L]; if (!o) continue;
+      for (const r of o.overrides) {
+        const t = this.t[r.term]; if (!t) continue;
+        t.parents = t.parents.filter(p => !(r.remove_parents || []).includes(p)).concat((r.add_parents || []).filter(p => !t.parents.includes(p)));
+        t.aliases = t.aliases.filter(a => !(r.remove_aliases || []).includes(a)).concat((r.add_aliases || []).filter(a => !t.aliases.includes(a)));
+        this.overrides.push(Object.assign({ layer: L }, r));
+      }
     }
     // every alias becomes its own term that shares the extension of the main term
-    for (const x of onto.terms) for (const a of (x.aliases || [])) {
+    for (const x of Object.values(this.t)) if (!x.same) for (const a of (x.aliases || [])) {
       const id = x.id + '~' + norm(a);
       if (!this.t[id]) this.t[id] = { id, bo: a, en: (x.en || '') + ' (as "' + a + '")', parents: [], aliases: [], self_is: [], kind: x.kind, same: x.id };
     }
@@ -361,6 +373,44 @@
     return { answer, reason, perv, thesis };
   };
 
+  // ---------- judging an answer (build brief §4.3–4.5): textbook axis, all correct answers, policy, proof trace ----------
+  // [VERIFY] the order of answers (Perdue 2014 ch. 23); kept configurable
+  const ANSWER_POLICY = { prefer_accept_when_conclusion_true: true, order_when_conclusion_false: ['not_est', 'opposite', 'no_perv'] };
+  const A2 = { accept: ANS.ACCEPT, not_est: ANS.NOT_EST, no_perv: ANS.NO_PERV, opposite: 'ཁྱབ་པ་ཕྱིན་ཅི་ལོག', why: 'ཅིའི་ཕྱིར', faulty: 'ཆོས་ཅན་སྐྱོན་ཅན' };
+  KB.prototype.trace = function (s, pred, h) { // the is-a chain behind a quality, each step with its source
+    const out = [], src = (a, b) => { const x = this.t[this.ext(a)]; const ov = this.overrides.find(o => o.term === this.ext(a) && (o.add_parents || []).includes(this.ext(b))); return ov ? ov.layer + ':' + ov.source : x && x.prov ? x.prov.layer + ':' + x.prov.source : 'base'; };
+    if (h && h.path && h.path.length > 1) for (let i = 1; i < h.path.length; i++) out.push({ fact: `pervasion(${h.path[i - 1]} → ${h.path[i]})`, source: src(h.path[i - 1], h.path[i]) });
+    if (h && h.via) out.push({ fact: `exclusion(${h.via}, ${pred && pred.t || '?'})`, source: 'base:division' });
+    if (h && h.why) out.push({ note: h.why });
+    return out;
+  };
+  KB.prototype.judge = function (q, answer, policy) {
+    policy = Object.assign({}, ANSWER_POLICY, policy || {});
+    if (!q || !q.s || !q.p || q.s === 'SELF') return { textbook: answer === A2.faulty ? 'CORRECT' : 'UNKNOWN', correct: [A2.faulty], preferred: A2.faulty, trace: [{ note: 'a term does not resolve' }] };
+    const twoPart = !q.r, thesis = this.holds(q.s, q.p);
+    const correct = [], trace = [];
+    if (thesis.v === YES) correct.push(A2.accept);
+    if (twoPart) { if (thesis.v === NO) correct.push(A2.why); }
+    else {
+      const ev = this.evaluate(q);
+      if (ev.reason.v === NO) correct.push(A2.not_est);
+      if (ev.perv.v === NO) correct.push(A2.no_perv);
+      const opp = this.pervades(q.r, q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }); // [VERIFY] when "the pervasion is opposite" is used
+      if (opp.v === YES && ev.reason.v !== NO) correct.push(A2.opposite);
+      trace.push({ step: 'reason', value: ev.reason.v, trace: this.trace(q.s, q.r, ev.reason) });
+      trace.push({ step: 'pervasion', value: ev.perv.v, counterexample: ev.perv.counter || null, closedWorld: !!ev.perv.closedWorld });
+      if (ev.perv.closedWorld) trace.push({ note: 'no counterexample is known: closed-world assumption, not a textbook fact' });
+    }
+    trace.push({ step: 'thesis', value: thesis.v, trace: this.trace(q.s, q.p, thesis) });
+    const key = { [A2.accept]: 'accept', [A2.not_est]: 'not_est', [A2.no_perv]: 'no_perv', [A2.opposite]: 'opposite', [A2.why]: 'why' };
+    let preferred = null;
+    if (thesis.v === YES && policy.prefer_accept_when_conclusion_true) preferred = A2.accept;
+    else for (const k of policy.order_when_conclusion_false) if (correct.some(c => key[c] === k)) { preferred = A2[k]; break; }
+    if (!preferred && correct.length) preferred = correct[0];
+    const known = correct.length > 0;
+    const textbook = answer == null ? null : correct.includes(answer) ? 'CORRECT' : known ? 'INCORRECT' : 'UNKNOWN';
+    return { textbook, correct, preferred, trace, layers: this.layers.slice() };
+  };
   // ---------- parsing ----------
   const REL_WITH = [ // X དང་ ...
     ['ལྷན་ཅིག་མི་གནས་འགལ', 'coexist_incompatible'], ['ཕན་ཚུན་སྤང་འགལ', 'mutually_exclusive'], ['བདག་གཅིག་འབྲེལ', 'same_nature'], ['དེ་བྱུང་འབྲེལ', 'causally_related'],
@@ -458,7 +508,9 @@
     const t = (text || '').trim();
     if (/^(འདོད|accept|yes|i accept)\b|^འདོད/i.test(t)) return { type: 'answer', answer: ANS.ACCEPT };
     if (/^(རྟགས་?མ་གྲུབ|མ་གྲུབ|reason (is )?not established|not established)/i.test(t)) return { type: 'answer', answer: ANS.NOT_EST };
-    if (/^(མ་ཁྱབ|no pervasion|not pervaded|doesn'?t pervade)/i.test(t)) return { type: 'answer', answer: ANS.NO_PERV };
+    if (/^(མ་ཁྱབ|ཁྱབ་པ་མ་བྱུང|no pervasion|not pervaded|doesn'?t pervade)/i.test(t)) return { type: 'answer', answer: ANS.NO_PERV };
+    if (/^(ཅིའི་ཕྱིར|ཅི་ཕྱིར|why\??$)/i.test(t)) return { type: 'answer', answer: 'ཅིའི་ཕྱིར' };
+    if (/^(ཆོས་ཅན་སྐྱོན་ཅན|the subject is faulty|subject faulty)/i.test(t)) return { type: 'answer', answer: 'ཆོས་ཅན་སྐྱོན་ཅན' };
     let m = t.match(/^(.+?)\s*ཆོས་ཅན[།\s]*(.+?)(?:པར|བར|ར)་?ཐལ[།\s]*(?:(.+?)(?:པའི|བའི|འི)་?ཕྱིར)?/);
     if (m) {
       const s = this.parseSubject(m[1], prev);
@@ -627,9 +679,23 @@
     if (x.type === 'term') return [this.say(kb.label(x.id), termText(kb, x.id), { term: x.id })];
     return [this.say('', 'I could not read that. Write a consequence (… ཆོས་ཅན། … ཡིན་པར་ཐལ། … ཡིན་པའི་ཕྱིར།), a pervasion (… ཡིན་ན་ … ཡིན་པས་ཁྱབ།), an answer (འདོད / རྟགས་མ་གྲུབ / མ་ཁྱབ), or a single term.')];
   };
+  // the consistency axis: does this commitment contradict what this side already holds (directly, or through a pervasion it holds)?
+  Debate.prototype.closureClash = function (side, s, p) {
+    const c = this.clash(side, s, p); if (c) return [c];
+    for (const x of this.commit[side]) if (x.perv && JSON.stringify(x.r) === JSON.stringify(p)) { const d = this.clash(side, s, x.p); if (d) return [x, d]; }
+    return null;
+  };
+  Debate.prototype.review = function () { return (this.log || []).slice(); };
   Debate.prototype.answer = function (a) {
     const kb = this.kb, q = this.stack[this.stack.length - 1], out = [];
     if (!q || this.over) return [this.say('', 'There is nothing to answer right now. State a pervasion or a consequence.')];
+    { // record both axes for the review (brief §4.3-4.4): textbook truth and consistency with your own commitments
+      const j = kb.judge(q, a), made = a === ANS.ACCEPT ? q.p : a === ANS.NOT_EST ? { k: 'not', p: q.r } : null;
+      const chain = made ? this.closureClash('you', q.s, made) : null;
+      (this.log = this.log || []).push({ q, answer: a, textbook: j.textbook, correct: j.correct, preferred: j.preferred, consistency: chain ? 'CONTRADICTION' : 'CONSISTENT', chain, root: q.origin === 'root', trace: j.trace });
+    }
+    if (a === 'ཅིའི་ཕྱིར') return [this.say('རྟགས་བཀོད་ཟིན།', 'This consequence already gives its reason, so "why?" does not apply. Answer འདོད, རྟགས་མ་གྲུབ or མ་ཁྱབ.', { ask: true })];
+    if (a === 'ཆོས་ཅན་སྐྱོན་ཅན') return [this.say('ཆོས་ཅན་ལ་སྐྱོན་མེད།', 'The subject and every term are well formed and known. Answer again.', { ask: true })];
     const ev = kb.evaluate(q);
     const end = (bo, en, who) => { this.over = who; this.stack = []; out.push(this.say(bo, en, { end: who })); return out; };
     if (a === ANS.ACCEPT) {
@@ -785,6 +851,6 @@
     if ((kb.kids[e.id] || []).length) parts.push('Divisions: ' + kb.kids[e.id].map(p => kb.label(p)).join(', '));
     return parts.filter(Boolean).join('. ');
   }
-  const api = { KB, Debate, ANS, norm, YES, NO, UNK };
+  const api = { KB, Debate, ANS, A2, ANSWER_POLICY, norm, YES, NO, UNK };
   if (typeof module !== 'undefined') module.exports = api; else root.DebateEngine = api;
 })(this);

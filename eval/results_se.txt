@@ -1,5 +1,5 @@
-gold consequences 847; parsed into known terms 213 (25%); correct 157; unknown 39; wrong 4; noted disagreements/artifacts 13
-se01 n=31 parsed=27 correct=25 unknown=0 wrong=1
+gold consequences 847; parsed into known terms 213 (25%); correct 158; unknown 39; wrong 4; noted disagreements/artifacts 12
+se01 n=31 parsed=27 correct=26 unknown=0 wrong=1
 se02 n=37 parsed=25 correct=25 unknown=0 wrong=0
 se03 n=67 parsed=48 correct=44 unknown=4 wrong=0
 se04 n=35 parsed=11 correct=11 unknown=0 wrong=0
@@ -25,7 +25,6 @@ se23 n=18 parsed=0 correct=0 unknown=0 wrong=0
 se24 n=16 parsed=0 correct=0 unknown=0 wrong=0
 se25 n=3 parsed=0 correct=0 unknown=0 wrong=0
 se26 n=55 parsed=4 correct=2 unknown=2 wrong=0
-[noted: books] se01-D1 gold=མ་ཁྱབ got=རྟགས་མ་གྲུབ | རླུང་ | འབྱུང་འགྱུར་གྱི་རེག་བྱ་བདུན་པོ་གང་རུང་ཡིན་ | ཡང་བ་ཡིན་
 se01-D4 gold=མ་ཁྱབ got=འདོད | ཤེས་བྱ་ | ཕྱ་ལེ་བ་མ་ཡིན་པ་ཡིན་ | ཕྱ་ལེ་བ་མ་ཡིན་
 [noted: artifact] se08-R2 gold=འདོད got=མ་ཁྱབ | དངོས་པོ་ | ཁྱོད་ཀྱི་བྱེ་བྲག་ཡོད་ | བུམ་པ་དེ་ཡིན་
 se08-R3 gold=འདོད got=རྟགས་མ་གྲུབ | དོན་བྱེད་ནུས་པ་ | མཚན་ཉིད་མ་ཡིན་ | མཚོན་བྱ་ཡིན་

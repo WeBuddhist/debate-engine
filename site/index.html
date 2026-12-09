@@ -50,6 +50,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offse
 .sugg:empty{display:none}
 .sugg button{min-height:34px;padding:0 11px;border:1px solid var(--maroon);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font:15px/1.5 "Noto Serif Tibetan",serif}
 .sugg button:hover,.sugg button:focus-visible{background:var(--maroonBg);color:#fff}
+.rev{padding-inline-start:18px;margin:6px 0}.rev li{margin:6px 0;font-size:14px}.rev .bo{font-size:15px;border:0!important;padding:0!important}
 .picked{border-color:var(--maroon)!important}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
@@ -108,9 +109,16 @@ function cite(q) {
   const hits = debates.map(d => ({ d, n: labs.filter(l => d.text.includes(l)).length })).filter(h => h.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2);
   return hits.map(h => `<details><summary>From the book: ${esc(h.d.id)} · ${esc(h.d.topic)}</summary><div class="bo">${esc(h.d.text)}</div></details>`).join('');
 }
+let reviewed = 0;
 function show(out) {
-  for (const m of out) msg('bot', m.bo, m.en, m);
+  for (const m of out) { const d = msg('bot', m.bo, m.en, m); if (m.end) review(d); }
   next();
+}
+// after a round: each of your answers on two axes, textbook truth and consistency with what you held
+function review(d) {
+  const r = D.review().slice(reviewed); reviewed = D.review().length; if (!r.length) return;
+  const row = x => `<li><span class="bo">${esc(kb.fmtQ(x.q))}</span><br>You: <span class="bo">${esc(x.answer)}</span> · ${x.textbook === 'CORRECT' ? '✓ matches the textbook' : x.textbook === 'INCORRECT' ? '✗ the textbook answer is <span class="bo">' + esc(x.preferred) + '</span>' : '? not covered yet'} · ${x.consistency === 'CONTRADICTION' ? '✗ contradicts what you held' : '✓ consistent'}</li>`;
+  d.insertAdjacentHTML('beforeend', `<details><summary>Review this round</summary><ol class="rev">${r.map(row).join('')}</ol></details>`);
 }
 // what goes under the last turn: answer buttons while a consequence is open, otherwise the composer
 function next() {

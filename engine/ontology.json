@@ -33,7 +33,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "existent_def",
@@ -68,7 +73,12 @@
 "རང་གི་རྒྱུས་བསྐྱེད་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "functioning_def",
@@ -94,7 +104,12 @@
 "དོན་བྱེད་ནུས་སྟོང་གི་ཆོས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "permanent_def",
@@ -116,7 +131,12 @@
 "རྡུལ་དུ་གྲུབ་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "matter_def",
@@ -143,7 +163,12 @@
 "རང་ཡུལ་གསལ་བའི་བེམ་མིན"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "consciousness_def",
@@ -166,7 +191,12 @@
 "གཟུགས་ཤེས་གང་རུང་མ་ཡིན་པའི་འདུས་བྱས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "nonassoc_def",
@@ -190,7 +220,12 @@
 "གཟུགས་སུ་རུང"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "form_def",
@@ -213,7 +248,12 @@
 "ཕྱིའི་རྡུལ་དུ་གྲུབ་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "ext_matter_def",
@@ -237,7 +277,12 @@
 "ནང་གི་རྡུལ་དུ་གྲུབ་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "int_matter_def",
@@ -260,7 +305,12 @@
 "མིག་ཤེས་ཀྱི་གཟུང་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "visible_def",
@@ -286,7 +336,12 @@
 "རྣ་ཤེས་ཀྱིས་ཉན་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_def",
@@ -310,7 +365,12 @@
 "སྣ་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "smell_def",
@@ -333,7 +393,12 @@
 "ལྕེ་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "taste_def",
@@ -357,7 +422,12 @@
 "ལུས་ཤེས་ཀྱིས་མྱོང་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "tangible_def",
@@ -380,7 +450,12 @@
 "ཁ་དོག་གི་གཟུགས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "color_def",
@@ -402,7 +477,12 @@
 "དབྱིབས་སུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "shape_def",
@@ -424,7 +504,12 @@
 "རྩ་བའི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "secondary",
@@ -437,7 +522,12 @@
 "ཡན་ལག་གི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "secondary_def",
@@ -460,7 +550,12 @@
 "སྔོན་པོའི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "blue_def",
@@ -483,7 +578,12 @@
 "སེར་པོའི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "yellow_def",
@@ -506,7 +606,12 @@
 "དཀར་པོའི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "white_def",
@@ -529,7 +634,12 @@
 "དམར་པོའི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "red_def",
@@ -550,7 +660,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "dark",
@@ -562,7 +677,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "smoke",
@@ -574,7 +694,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "dust",
@@ -586,7 +711,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "mist",
@@ -598,7 +728,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sunlight",
@@ -610,7 +745,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "shadow",
@@ -622,7 +762,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "long",
@@ -633,7 +778,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "short",
@@ -644,7 +794,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "square",
@@ -655,7 +810,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "round",
@@ -668,7 +828,12 @@
 "ཟླུམ་པོའི་གཟུགས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "high",
@@ -679,7 +844,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "low",
@@ -690,7 +860,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "even",
@@ -701,7 +876,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "uneven",
@@ -712,7 +892,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sweet",
@@ -723,7 +908,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sour",
@@ -734,7 +924,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "bitter",
@@ -745,7 +940,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "astringent",
@@ -756,7 +956,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "hot",
@@ -767,7 +972,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "salty",
@@ -778,7 +988,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "fragrant",
@@ -789,7 +1004,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "foul",
@@ -800,7 +1020,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "element",
@@ -813,7 +1038,12 @@
 "འབྱུང་བ་བཞི"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "evolute",
@@ -826,7 +1056,12 @@
 "འབྱུང་འགྱུར་གྱི་རེག་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "earth",
@@ -837,7 +1072,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "earth_def",
@@ -860,7 +1100,12 @@
 "རྒྱན་ཞིང་གཤེར་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "water_def",
@@ -880,7 +1125,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "fire_def",
@@ -902,7 +1152,12 @@
 "ཡང་ཞིང་གཡོ་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "wind_def",
@@ -926,7 +1181,12 @@
 "རང་འབྲས་མིག་ཤེས་ཀྱི་ཐུན་མོང་མ་ཡིན་པའི་བདག་རྐྱེན་བྱེད་པའི་རིགས་སུ་གནས་པའི་ནང་གི་གཟུགས་ཅན་དྭངས་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "earsense",
@@ -937,7 +1197,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "nosesense",
@@ -948,7 +1213,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "tonguesense",
@@ -959,7 +1229,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "bodysense",
@@ -970,7 +1245,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "mind",
@@ -985,7 +1265,12 @@
 "རང་གི་འཁོར་དུ་གྱུར་པའི་སེམས་བྱུང་ཡོད་པའི་རྣམ་རིག"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "mentalfactor",
@@ -999,7 +1284,12 @@
 "རང་ཡུལ་དུ་གྱུར་པའི་དོན་གྱི་ཁྱད་པར་རང་སྟོབས་ཀྱིས་མཐོང་བའི་ཆ་ནས་བཞག་པའི་རིག་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "feeling",
@@ -1010,7 +1300,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "discrimination",
@@ -1021,7 +1316,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "intention",
@@ -1032,7 +1332,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "valid",
@@ -1046,7 +1351,12 @@
 "གསར་དུ་མི་བསླུ་བའི་རིག་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "valid_def",
@@ -1069,7 +1379,12 @@
 "རང་ཡུལ་གསར་དུ་རྟོགས་པ་མ་ཡིན་པའི་བློ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "nonvalid_def",
@@ -1093,7 +1408,12 @@
 "རྟོག་པ་དང་བྲལ་ཞིང་གསར་དུ་མི་བསླུ་བའི་རིག་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "direct_def",
@@ -1117,7 +1437,12 @@
 "རང་གི་རྟེན་རྟགས་ཡང་དག་བཀོད་པ་ལོ་བརྟེན་ནས་སྐྱེས་ཤིང་རང་གི་གཞལ་བྱ་ལྐོག་གྱུར་ལ་གསར་དུ་མི་བསླུ་བའི་ཞེན་རིག"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "non_even",
@@ -1130,7 +1455,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "person",
@@ -1143,7 +1473,12 @@
 "སྐྱེས་བུ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "time",
@@ -1154,7 +1489,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "blackhat_shape",
@@ -1165,7 +1505,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "cloud_color",
@@ -1178,7 +1523,12 @@
 "སྤྲིན་གྱི་མདོག་ཏུ་རུང་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "virtue_unintended",
@@ -1191,7 +1541,12 @@
 "བསམ་བཞིན་མ་ཡིན་པའི་ཟག་བཅས་ཀྱི་དགེ་བ"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "manjushri_color",
@@ -1202,7 +1557,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "amitabha_color",
@@ -1213,7 +1573,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "ratnasambhava_color",
@@ -1224,7 +1589,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "vairocana_color",
@@ -1235,7 +1605,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "akshobhya_color",
@@ -1246,7 +1621,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "conch_color",
@@ -1257,7 +1637,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "conch",
@@ -1268,7 +1653,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "whitecloud_color",
@@ -1280,7 +1670,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "pot",
@@ -1291,7 +1686,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "goldpot",
@@ -1302,7 +1702,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "claypot",
@@ -1313,7 +1718,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "pillar",
@@ -1324,7 +1734,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "space",
@@ -1338,7 +1753,12 @@
 "ནམ་མཁའ"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "cessation",
@@ -1349,7 +1769,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "year",
@@ -1360,7 +1785,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "month",
@@ -1371,7 +1801,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "eyecons",
@@ -1386,7 +1821,12 @@
 "རང་གི་ཐུན་མོང་མ་ཡིན་པའི་བདག་རྐྱེན་མིག་དབང་ལ་བརྟེན་ནས་བྱུང་བའི་རང་ཡུལ་དུ་གྱུར་པའི་གཟུགས་ཀྱི་སྐྱེ་མཆེད་ཀྱི་ངོ་པོ་རང་སྟོབས་ཀྱིས་མཐོང་བའི་རིག་པ"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_of_conch",
@@ -1397,7 +1837,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "sugar",
@@ -1408,7 +1853,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "buddha",
@@ -1419,7 +1869,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "vairocana",
@@ -1432,7 +1887,12 @@
 "རྣམ་སྣང་དཀར་པོ"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "devadatta",
@@ -1445,7 +1905,12 @@
 "ལྷས་སྦྱིན"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t01_t02_seed.py",
+"status": "draft"
+}
 },
 {
 "id": "isolate",
@@ -1458,7 +1923,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "self_isolate",
@@ -1469,7 +1939,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "basis_isolate",
@@ -1480,7 +1955,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "meaning_isolate",
@@ -1491,7 +1971,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "substance_phen",
@@ -1505,7 +1990,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "substance_phen"
+"meta": "substance_phen",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "substance_phen_def",
@@ -1528,7 +2018,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "isolate_phen"
+"meta": "isolate_phen",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "contradictory_cls",
@@ -1544,7 +2039,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "contradictory"
+"meta": "contradictory",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "contradictory_cls_def",
@@ -1567,7 +2067,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"meta": "coexist_incompatible"
+"meta": "coexist_incompatible",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "mutually_excl_cls",
@@ -1581,7 +2086,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"meta": "mutually_exclusive"
+"meta": "mutually_exclusive",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "direct_contra",
@@ -1593,7 +2103,12 @@
 "aliases": [],
 "kind": "class",
 "self_is": [],
-"meta": "direct_contradictory"
+"meta": "direct_contradictory",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "indirect_contra",
@@ -1604,7 +2119,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "related_cls",
@@ -1620,7 +2140,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "related"
+"meta": "related",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "same_nature_cls",
@@ -1634,7 +2159,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"meta": "same_nature"
+"meta": "same_nature",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "causal_rel_cls",
@@ -1648,7 +2178,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"meta": "causally_related"
+"meta": "causally_related",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "one_cls",
@@ -1665,7 +2200,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "one"
+"meta": "one",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "one_cls_def",
@@ -1690,7 +2230,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "different"
+"meta": "different",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "same_essence",
@@ -1708,7 +2253,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "same_essence"
+"meta": "same_essence",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "same_essence_def",
@@ -1733,7 +2283,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "same_type_def",
@@ -1753,7 +2308,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "subst_same_type_def",
@@ -1773,7 +2333,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "isolate_same_type_def",
@@ -1798,7 +2363,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "equivalent"
+"meta": "equivalent",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "generality_cls",
@@ -1815,7 +2385,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "generality"
+"meta": "generality",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "generality_cls_def",
@@ -1835,7 +2410,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "type_generality_def",
@@ -1856,7 +2436,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "collection_generality_def",
@@ -1877,7 +2462,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "meaning_generality_def",
@@ -1898,7 +2488,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_generality_def",
@@ -1923,7 +2518,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "particular"
+"meta": "particular",
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "particular_cls_def",
@@ -1943,7 +2543,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "owl",
@@ -1954,7 +2559,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "animal",
@@ -1965,7 +2575,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "heat_strong",
@@ -1976,7 +2591,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "heat",
@@ -1987,7 +2607,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "cold",
@@ -1998,7 +2623,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "smoke_obj",
@@ -2011,7 +2641,12 @@
 "དུ་བ་རྫས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "molasses_color",
@@ -2022,7 +2657,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "molasses_smell",
@@ -2033,7 +2673,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "barley_big",
@@ -2044,7 +2689,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "barley_small",
@@ -2055,7 +2705,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "copperpot",
@@ -2066,7 +2721,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "ox_white",
@@ -2077,7 +2737,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "ox_black",
@@ -2092,7 +2757,12 @@
 "བ་གླང་ནག་རྒུར"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "east_space",
@@ -2103,7 +2773,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "west_space",
@@ -2114,7 +2789,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t03_t08_relations.py",
+"status": "draft"
+}
 },
 {
 "id": "definition_cls",
@@ -2128,7 +2808,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "definition"
+"meta": "definition",
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "definition_cls_def",
@@ -2151,7 +2836,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "definiendum"
+"meta": "definiendum",
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "definiendum_cls_def",
@@ -2174,7 +2864,12 @@
 "self_is": [
 "permanent"
 ],
-"meta": "illustration"
+"meta": "illustration",
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "illustration_cls_def",
@@ -2196,7 +2891,12 @@
 "སྐྱེད་བྱེད"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "cause_cls_def",
@@ -2218,7 +2918,12 @@
 "བསྐྱེད་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "effect_cls_def",
@@ -2241,7 +2946,12 @@
 "རང་འབྲས་རང་གི་རྫས་རྒྱུན་དུ་གཙོ་བོར་སྐྱེད་བྱེད"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "cooperative_cond",
@@ -2252,7 +2962,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "cooperative_cond_def",
@@ -2274,7 +2989,12 @@
 "དངོས་སུ་སྐྱེད་བྱེད"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "indirect_cause",
@@ -2287,7 +3007,12 @@
 "བརྒྱུད་ནས་སྐྱེད་བྱེད"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "pillar_cause",
@@ -2298,7 +3023,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_cause",
@@ -2309,7 +3039,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_effect",
@@ -2322,7 +3057,12 @@
 "བུམ་པའི་བསྐྱེད་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "potter",
@@ -2333,7 +3073,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "student",
@@ -2344,7 +3089,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "teacher",
@@ -2355,7 +3105,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "clay",
@@ -2366,7 +3121,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "seed",
@@ -2377,7 +3137,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "sprout",
@@ -2388,7 +3153,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "conch_sound_1",
@@ -2399,7 +3169,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "past",
@@ -2412,7 +3187,12 @@
 "རང་གི་དགག་བྱའི་དངོས་པོ་སྐྱེས་ཟིན་ཞིག་པའི་ཆར་གྱུར་པའི་མེད་དགག"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "past_def",
@@ -2432,7 +3212,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "future_def",
@@ -2455,7 +3240,12 @@
 "རང་དུས་ན་སྐྱེས་ལ་མ་འགག་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "present_def",
@@ -2476,7 +3266,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "future_time",
@@ -2488,7 +3283,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "present_time",
@@ -2500,7 +3300,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "positive",
@@ -2511,7 +3316,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "negative",
@@ -2524,7 +3334,12 @@
 "རང་དངོས་སུ་རྟོགས་པའི་བློས་རང་གི་དགག་བྱ་དངོས་སུ་བཅད་ནས་རྟོགས་དགོས་པའི་ཆོས"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "nonaffirming_neg",
@@ -2536,7 +3351,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "affirming_neg",
@@ -2547,7 +3367,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "selflessness",
@@ -2561,7 +3386,12 @@
 "self_is": [
 "permanent",
 "nonaffirming_neg"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "selflessness_person",
@@ -2572,7 +3402,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "selflessness_phen",
@@ -2583,7 +3418,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "emptiness",
@@ -2597,7 +3437,12 @@
 "སྟོང་པ་ཉིད"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "omniscience",
@@ -2611,7 +3456,12 @@
 "རྣམ་པ་ཐམས་ཅད་མཁྱེན་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "nonexistent",
@@ -2625,7 +3475,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"nonexistent": true
+"nonexistent": true,
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "rabbit_horn",
@@ -2637,7 +3492,12 @@
 ],
 "kind": "instance",
 "self_is": [],
-"nonexistent": true
+"nonexistent": true,
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "barren_son",
@@ -2647,7 +3507,12 @@
 "aliases": [],
 "kind": "instance",
 "self_is": [],
-"nonexistent": true
+"nonexistent": true,
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "manifest",
@@ -2660,7 +3525,12 @@
 "མངོན་སུམ་ཚད་མས་དངོས་སུ་རྟོགས་པར་བྱ་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "manifest_def",
@@ -2682,7 +3552,12 @@
 "རྗེས་དཔག་ཚད་མས་དངོས་སུ་རྟོགས་པར་བྱ་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "hidden_def",
@@ -2701,7 +3576,12 @@
 "aliases": [],
 "kind": "class",
 "self_is": [],
-"same": "functioning"
+"same": "functioning",
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "generally_char",
@@ -2713,7 +3593,12 @@
 ],
 "kind": "class",
 "self_is": [],
-"same": "permanent"
+"same": "permanent",
+"prov": {
+"layer": "base",
+"source": "t09_t13_middle.py",
+"status": "draft"
+}
 },
 {
 "id": "statement",
@@ -2724,7 +3609,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "consequence_stmt",
@@ -2737,7 +3627,12 @@
 "ཐལ་ངག"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "consequence_stmt_def",
@@ -2757,7 +3652,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "pseudo_conseq",
@@ -2768,7 +3668,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "syllogism",
@@ -2781,7 +3686,12 @@
 "རྟགས་སྦྱོར"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "sign",
@@ -2792,7 +3702,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "correct_sign",
@@ -2803,7 +3718,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "correct_sign_def",
@@ -2825,7 +3745,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "subject_property",
@@ -2838,7 +3763,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "forward_perv",
@@ -2851,7 +3781,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "counter_perv",
@@ -2864,7 +3799,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "reverse_perv",
@@ -2877,7 +3817,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "contra_perv",
@@ -2890,7 +3835,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "neg_basis",
@@ -2903,7 +3853,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "conventional_truth",
@@ -2913,7 +3868,12 @@
 "aliases": [],
 "kind": "class",
 "self_is": [],
-"same": "permanent"
+"same": "permanent",
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "ultimate_truth",
@@ -2923,7 +3883,12 @@
 "aliases": [],
 "kind": "class",
 "self_is": [],
-"same": "functioning"
+"same": "functioning",
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "mmk_conventional",
@@ -2934,7 +3899,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "mmk_ultimate",
@@ -2947,7 +3917,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "true_existence",
@@ -2957,7 +3932,12 @@
 "aliases": [],
 "kind": "class",
 "self_is": [],
-"nonexistent": true
+"nonexistent": true,
+"prov": {
+"layer": "base",
+"source": "t14_t20_great.py",
+"status": "draft"
+}
 },
 {
 "id": "four_primary",
@@ -2970,7 +3950,12 @@
 "རྩ་བའི་ཁ་དོག་བཞི་པོ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "eight_secondary",
@@ -2983,7 +3968,12 @@
 "ཡན་ལག་གི་ཁ་དོག་བརྒྱད་པོ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "black",
@@ -2994,7 +3984,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "green",
@@ -3008,7 +4003,12 @@
 "ལྗང་ཁུ་བ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "orange",
@@ -3019,7 +4019,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "amitayus_color",
@@ -3030,7 +4035,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "amoghasiddhi_color",
@@ -3041,7 +4051,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "manjushri_orange",
@@ -3052,7 +4067,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "white_horse_color",
@@ -3063,7 +4083,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sandalwood",
@@ -3076,7 +4101,12 @@
 "ཙན་དན"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sandal_smell",
@@ -3089,7 +4119,12 @@
 "ཙན་དན་གྱི་དྲི"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "molasses",
@@ -3100,7 +4135,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "molasses_taste",
@@ -3111,7 +4151,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "lightning",
@@ -3122,7 +4167,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "lightning_last",
@@ -3133,7 +4183,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "jambu_daylight",
@@ -3144,7 +4199,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_space",
@@ -3155,7 +4215,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "house_space",
@@ -3166,7 +4231,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sandal_free_place",
@@ -3178,7 +4248,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_free_place",
@@ -3190,7 +4265,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_clay",
@@ -3201,7 +4281,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "horse",
@@ -3212,7 +4297,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "cow",
@@ -3225,7 +4315,12 @@
 "བ་གླང"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "amitayus",
@@ -3236,7 +4331,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "buddha_arya",
@@ -3247,7 +4347,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_maker_person",
@@ -3258,7 +4363,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "bad_life_faculty",
@@ -3271,7 +4381,12 @@
 "ངན་འགྲོ་བའི་སྲོག་དབང"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "consc_seed",
@@ -3282,7 +4397,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "liberation",
@@ -3293,7 +4413,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "subject_cls",
@@ -3304,7 +4429,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "subject_cls_def",
@@ -3333,7 +4463,12 @@
 "རྟོག་བཅས་ཀྱི་བློ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "nonconceptual",
@@ -3349,7 +4484,12 @@
 "སྒྲ་དོན་འདྲེས་རུང་དུ་འཛིན་པའི་ཞེན་རིག་དང་བྲལ་བའི་ཤེས་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sense_consc",
@@ -3362,7 +4502,12 @@
 "དབང་པོའི་ཤེས་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "mental_consc",
@@ -3373,7 +4518,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "self_cognizer",
@@ -3387,7 +4537,12 @@
 "རང་རིག་མངོན་སུམ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "blue_eye_consc",
@@ -3399,7 +4554,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "blue_selfcog",
@@ -3410,7 +4570,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "blue_snow_consc",
@@ -3422,7 +4587,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_perm_concept",
@@ -3434,7 +4604,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "form_concept",
@@ -3445,7 +4620,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_concept",
@@ -3456,7 +4636,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_imperm_infer",
@@ -3468,7 +4653,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "expressive_sound",
@@ -3481,7 +4671,12 @@
 "བརྡའི་དབང་གིས་རང་ཡུལ་གོ་བྱེད་ཀྱི་ཉན་བྱ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "expressive_sound_def",
@@ -3503,7 +4698,12 @@
 "kind": "class",
 "self_is": [
 "permanent"
-]
+],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "expressed_def",
@@ -3523,7 +4723,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "sound_imperm_word",
@@ -3535,7 +4740,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_knowable_word",
@@ -3546,7 +4756,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "acting_cause",
@@ -3559,7 +4774,12 @@
 "བྱེད་རྒྱུ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "simultaneous_cause",
@@ -3573,7 +4793,12 @@
 "ལྷན་ཅིག་འབྱུང་བའི་རྒྱུ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "equal_fortune_cause",
@@ -3584,7 +4809,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "concomitant_cause",
@@ -3595,7 +4825,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "omnipresent_cause",
@@ -3608,7 +4843,12 @@
 "ཀུན་འགྲོའི་རྒྱུ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "ripening_cause",
@@ -3619,18 +4859,28 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "light_weight",
 "bo": "ཡང་བ",
 "en": "lightness (tangible)",
 "parents": [
-"evolute"
+"tangible"
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "white_horse",
@@ -3641,7 +4891,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "cow_word",
@@ -3652,7 +4907,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_direct_subst",
@@ -3664,7 +4924,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "pot_cause_of_thing",
@@ -3675,7 +4940,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "indranila_color",
@@ -3688,7 +4958,12 @@
 "ཨིནྡྲ་ནཱི་ལའི་ཁ་དོག"
 ],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "refined_gold_color",
@@ -3699,7 +4974,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "amoghasiddhi_green",
@@ -3710,7 +4990,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "butterlamp_last",
@@ -3721,7 +5006,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t21_se_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_000",
@@ -3732,7 +5022,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_000_def",
@@ -3752,7 +5047,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_001_def",
@@ -3772,7 +5072,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_002_def",
@@ -3792,7 +5097,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_003_def",
@@ -3812,7 +5122,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_004_def",
@@ -3832,7 +5147,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_005_def",
@@ -3852,7 +5172,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_006_def",
@@ -3872,7 +5197,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_007_def",
@@ -3892,7 +5222,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_008_def",
@@ -3912,7 +5247,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_009_def",
@@ -3932,7 +5272,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_010_def",
@@ -3952,7 +5297,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_011_def",
@@ -3972,7 +5322,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_012_def",
@@ -3992,7 +5347,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_013_def",
@@ -4012,7 +5372,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_014_def",
@@ -4032,7 +5397,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_015_def",
@@ -4052,7 +5422,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_016_def",
@@ -4072,7 +5447,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_017_def",
@@ -4092,7 +5472,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_018_def",
@@ -4112,7 +5497,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_019_def",
@@ -4132,7 +5522,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_020_def",
@@ -4152,7 +5547,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_021_def",
@@ -4172,7 +5572,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_022_def",
@@ -4192,7 +5597,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_023_def",
@@ -4212,7 +5622,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_024_def",
@@ -4232,7 +5647,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_025_def",
@@ -4252,7 +5672,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_026_def",
@@ -4272,7 +5697,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_027_def",
@@ -4292,7 +5722,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_028_def",
@@ -4312,7 +5747,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_029_def",
@@ -4332,7 +5772,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_030_def",
@@ -4352,7 +5797,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_031_def",
@@ -4372,7 +5822,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_032_def",
@@ -4392,7 +5847,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_033_def",
@@ -4412,7 +5872,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_034_def",
@@ -4432,7 +5897,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_035_def",
@@ -4452,7 +5922,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_036_def",
@@ -4472,7 +5947,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_037_def",
@@ -4492,7 +5972,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_038_def",
@@ -4512,7 +5997,12 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_039_def",
@@ -4525,26 +6015,6 @@
 },
 {
 "id": "msg_040",
-"bo": "མངོན་སུམ",
-"en": "(msg) མངོན་སུམ",
-"parents": [
-"consciousness"
-],
-"aliases": [],
-"kind": "class",
-"self_is": []
-},
-{
-"id": "msg_040_def",
-"bo": "རྟོག་བྲལ་མ་འཁྲུལ་བའི་རིག་པ",
-"en": "definition of (msg) མངོན་སུམ",
-"parents": [],
-"aliases": [],
-"kind": "class",
-"same": "msg_040"
-},
-{
-"id": "msg_041",
 "bo": "ཡིད་དཔྱོད",
 "en": "(msg) ཡིད་དཔྱོད",
 "parents": [
@@ -4552,19 +6022,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_041_def",
+"id": "msg_040_def",
 "bo": "མྱོང་སྟོབས་དང་རང་གི་རྟེན་གཏན་ཚིགས་གང་རུང་ལ་བརྟེན་ནས་དངོས་སུ་སྒྲོ་འདོགས་གཅོད་པའི་ངེས་པ་དང་བྲལ་ཞིང་རང་ཡུལ་བདེན་པ་ལ་མཐའ་གཅིག་ཏུ་གསར་དུ་ཞེན་པའི་ཞེན་རིག",
 "en": "definition of (msg) ཡིད་དཔྱོད",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_041"
+"same": "msg_040"
 },
 {
-"id": "msg_042",
+"id": "msg_041",
 "bo": "ལོག་ཤེས",
 "en": "(msg) ལོག་ཤེས",
 "parents": [
@@ -4572,19 +6047,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_042_def",
+"id": "msg_041_def",
 "bo": "རང་གི་འཛིན་སྟངས་ཀྱི་ཡུལ་ལ་འཁྲུལ་བའི་རིག་པ",
 "en": "definition of (msg) ལོག་ཤེས",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_042"
+"same": "msg_041"
 },
 {
-"id": "msg_043",
+"id": "msg_042",
 "bo": "རྟོག་པ་ལོག་ཤེས",
 "en": "(msg) རྟོག་པ་ལོག་ཤེས",
 "parents": [
@@ -4592,19 +6072,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_043_def",
+"id": "msg_042_def",
 "bo": "རང་གི་འཛིན་སྟངས་ཀྱི་ཡུལ་ལ་འཁྲུལ་བའི་ཞེན་རིག",
 "en": "definition of (msg) རྟོག་པ་ལོག་ཤེས",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_043"
+"same": "msg_042"
 },
 {
-"id": "msg_044",
+"id": "msg_043",
 "bo": "རྐྱེན",
 "en": "(msg) རྐྱེན",
 "parents": [
@@ -4612,12 +6097,42 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
+},
+{
+"id": "msg_043_def",
+"bo": "རང་ལ་ཕན་འདོགས་པའི་རྣམ་པར་གནས་པའི་ཆོས",
+"en": "definition of (msg) རྐྱེན",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "msg_043"
+},
+{
+"id": "msg_044",
+"bo": "དམིགས་རྐྱེན",
+"en": "(msg) དམིགས་རྐྱེན",
+"parents": [
+"msg_043"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_044_def",
-"bo": "རང་ལ་ཕན་འདོགས་པའི་རྣམ་པར་གནས་པའི་ཆོས",
-"en": "definition of (msg) རྐྱེན",
+"bo": "རང་འབྲས་ཤེས་པ་རང་གི་རྣམ་ལྡན་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
+"en": "definition of (msg) དམིགས་རྐྱེན",
 "parents": [],
 "aliases": [],
 "kind": "class",
@@ -4625,19 +6140,24 @@
 },
 {
 "id": "msg_045",
-"bo": "དམིགས་རྐྱེན",
-"en": "(msg) དམིགས་རྐྱེན",
+"bo": "བདག་རྐྱེན",
+"en": "(msg) བདག་རྐྱེན",
 "parents": [
-"msg_044"
+"msg_043"
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msg_045_def",
-"bo": "རང་འབྲས་ཤེས་པ་རང་གི་རྣམ་ལྡན་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
-"en": "definition of (msg) དམིགས་རྐྱེན",
+"bo": "རང་འབྲས་རང་དབང་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
+"en": "definition of (msg) བདག་རྐྱེན",
 "parents": [],
 "aliases": [],
 "kind": "class",
@@ -4645,26 +6165,6 @@
 },
 {
 "id": "msg_046",
-"bo": "བདག་རྐྱེན",
-"en": "(msg) བདག་རྐྱེན",
-"parents": [
-"msg_044"
-],
-"aliases": [],
-"kind": "class",
-"self_is": []
-},
-{
-"id": "msg_046_def",
-"bo": "རང་འབྲས་རང་དབང་དུ་གཙོ་བོར་སྐྱེད་པའི་རྐྱེན",
-"en": "definition of (msg) བདག་རྐྱེན",
-"parents": [],
-"aliases": [],
-"kind": "class",
-"same": "msg_046"
-},
-{
-"id": "msg_047",
 "bo": "དངོས་འབྲས",
 "en": "(msg) དངོས་འབྲས",
 "parents": [
@@ -4672,19 +6172,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_047_def",
+"id": "msg_046_def",
 "bo": "དངོས་སུ་བསྐྱེད་བྱ",
 "en": "definition of (msg) དངོས་འབྲས",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_047"
+"same": "msg_046"
 },
 {
-"id": "msg_048",
+"id": "msg_047",
 "bo": "རང་ལྡོག་གཅིག་པ",
 "en": "(msg) རང་ལྡོག་གཅིག་པ",
 "parents": [
@@ -4692,19 +6197,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_048_def",
+"id": "msg_047_def",
 "bo": "རང་ལྡོག་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) རང་ལྡོག་གཅིག་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_048"
+"same": "msg_047"
 },
 {
-"id": "msg_049",
+"id": "msg_048",
 "bo": "ངོ་པོ་གཅིག་པ",
 "en": "(msg) ངོ་པོ་གཅིག་པ",
 "parents": [
@@ -4712,19 +6222,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_049_def",
+"id": "msg_048_def",
 "bo": "ངོ་པོ་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) ངོ་པོ་གཅིག་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_049"
+"same": "msg_048"
 },
 {
-"id": "msg_050",
+"id": "msg_049",
 "bo": "རྫས་རིགས་གཅིག་པ",
 "en": "(msg) རྫས་རིགས་གཅིག་པ",
 "parents": [
@@ -4732,19 +6247,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_050_def",
+"id": "msg_049_def",
 "bo": "ཐ་དད་དུ་གྱུར་པའི་འདུས་བྱས་གང་ཞིག གཞི་མཐུན་གྱི་ཉེར་ལེན་གཅིག་ལས་སྐྱེས་པ",
 "en": "definition of (msg) རྫས་རིགས་གཅིག་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_050"
+"same": "msg_049"
 },
 {
-"id": "msg_051",
+"id": "msg_050",
 "bo": "རྫས་གཅིག་པ",
 "en": "(msg) རྫས་གཅིག་པ",
 "parents": [
@@ -4752,19 +6272,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_051_def",
+"id": "msg_050_def",
 "bo": "རྫས་ཀྱི་སྒོ་ནས་སོ་སོ་བ་མ་ཡིན་པའི་ཆོས",
 "en": "definition of (msg) རྫས་གཅིག་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_051"
+"same": "msg_050"
 },
 {
-"id": "msg_052",
+"id": "msg_051",
 "bo": "ངོ་པོ་ཐ་དད",
 "en": "(msg) ངོ་པོ་ཐ་དད",
 "parents": [
@@ -4772,19 +6297,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_052_def",
+"id": "msg_051_def",
 "bo": "ངོ་པོ་སོ་སོ་བའི་ཆོས",
 "en": "definition of (msg) ངོ་པོ་ཐ་དད",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_052"
+"same": "msg_051"
 },
 {
-"id": "msg_053",
+"id": "msg_052",
 "bo": "རིགས་ཐ་དད་པ",
 "en": "(msg) རིགས་ཐ་དད་པ",
 "parents": [
@@ -4792,19 +6322,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_053_def",
+"id": "msg_052_def",
 "bo": "རིགས་སོ་སོ་བའི་ཆོས",
 "en": "definition of (msg) རིགས་ཐ་དད་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_053"
+"same": "msg_052"
 },
 {
-"id": "msg_054",
+"id": "msg_053",
 "bo": "བུམ་པ་མེད་པ",
 "en": "(msg) བུམ་པ་མེད་པ",
 "parents": [
@@ -4812,19 +6347,24 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_054_def",
+"id": "msg_053_def",
 "bo": "བུམ་པ་ཚད་མས་མ་དམིགས་པ",
 "en": "definition of (msg) བུམ་པ་མེད་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_054"
+"same": "msg_053"
 },
 {
-"id": "msg_055",
+"id": "msg_054",
 "bo": "རྟག་པར་ཡོད་པ",
 "en": "(msg) རྟག་པར་ཡོད་པ",
 "parents": [
@@ -4832,16 +6372,21 @@
 ],
 "aliases": [],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
-"id": "msg_055_def",
+"id": "msg_054_def",
 "bo": "རྟག་པར་ཚད་མས་དམིགས་པ",
 "en": "definition of (msg) རྟག་པར་ཡོད་པ",
 "parents": [],
 "aliases": [],
 "kind": "class",
-"same": "msg_055"
+"same": "msg_054"
 },
 {
 "id": "msgi_000",
@@ -4852,7 +6397,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_001",
@@ -4863,7 +6413,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_002",
@@ -4874,7 +6429,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_003",
@@ -4885,7 +6445,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_004",
@@ -4896,7 +6461,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_005",
@@ -4907,7 +6477,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_006",
@@ -4918,51 +6493,76 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_007",
 "bo": "གཟུགས་འཛིན་མངོན་སུམ",
 "en": "(msg illustration) གཟུགས་འཛིན་མངོན་སུམ",
 "parents": [
-"msg_040"
+"perception"
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_008",
 "bo": "སྒྲ་འཛིན་མངོན་སུམ",
 "en": "(msg illustration) སྒྲ་འཛིན་མངོན་སུམ",
 "parents": [
-"msg_040"
+"perception"
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_009",
 "bo": "སྒྲ་རྟག་འཛིན་རྟོག་པ",
 "en": "(msg illustration) སྒྲ་རྟག་འཛིན་རྟོག་པ",
 "parents": [
-"msg_042"
+"msg_041"
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_010",
 "bo": "དུང་དཀར་སེར་བོར་སྣང་བའི་དབང་ཤེས",
 "en": "(msg illustration) དུང་དཀར་སེར་བོར་སྣང་བའི་དབང་ཤེས",
 "parents": [
-"msg_042"
+"msg_041"
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_011",
@@ -4973,7 +6573,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_012",
@@ -4984,7 +6589,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_013",
@@ -4995,32 +6605,15 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "msgi_014",
-"bo": "བུམ་པའི་བྱེད་པ",
-"en": "(msg illustration) བུམ་པའི་བྱེད་པ",
-"parents": [
-"same_nature_cls"
-],
-"aliases": [],
-"kind": "instance",
-"self_is": []
-},
-{
-"id": "msgi_015",
-"bo": "སྒྲའི་བྱས་པ",
-"en": "(msg illustration) སྒྲའི་བྱས་པ",
-"parents": [
-"one_cls"
-],
-"aliases": [],
-"kind": "instance",
-"self_is": []
-},
-{
-"id": "msgi_016",
 "bo": "སྒྲ་མི་རྟག་པར་རྟོགས་པའི་བློ",
 "en": "(msg illustration) སྒྲ་མི་རྟག་པར་རྟོགས་པའི་བློ",
 "parents": [
@@ -5028,7 +6621,12 @@
 ],
 "aliases": [],
 "kind": "instance",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t22_msg_generated.py",
+"status": "draft"
+}
 },
 {
 "id": "fun_yak",
@@ -5040,6 +6638,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5052,6 +6655,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5064,6 +6672,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5076,6 +6689,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5088,6 +6706,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5100,6 +6723,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5112,6 +6740,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5124,6 +6757,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5136,6 +6774,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5148,6 +6791,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5160,6 +6808,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5172,6 +6825,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5184,6 +6842,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5196,6 +6859,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5208,6 +6876,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5220,6 +6893,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5232,6 +6910,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5244,6 +6927,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5256,6 +6944,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5268,6 +6961,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5280,6 +6978,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5292,6 +6995,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5304,6 +7012,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5316,6 +7029,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5328,6 +7046,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5340,6 +7063,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5352,6 +7080,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5364,6 +7097,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5376,6 +7114,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5388,6 +7131,11 @@
 "aliases": [],
 "kind": "instance",
 "fun": true,
+"prov": {
+"layer": "base",
+"source": "t23_fun.py",
+"status": "draft"
+},
 "self_is": []
 },
 {
@@ -5398,10 +7146,16 @@
 "nonconceptual"
 ],
 "aliases": [
-"མངོན་སུམ་པ"
+"མངོན་སུམ་པ",
+"རྟོག་བྲལ་མ་འཁྲུལ་བའི་རིག་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t24_rgd_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "perception_def",
@@ -5425,7 +7179,12 @@
 "དབང་པོའི་མངོན་སུམ་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t24_rgd_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "mistaken",
@@ -5438,7 +7197,12 @@
 "འཁྲུལ་བའི་ཤེས་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t24_rgd_additions.py",
+"status": "draft"
+}
 },
 {
 "id": "affliction",
@@ -5451,7 +7215,12 @@
 "ཉོན་མོངས་པ"
 ],
 "kind": "class",
-"self_is": []
+"self_is": [],
+"prov": {
+"layer": "base",
+"source": "t24_rgd_additions.py",
+"status": "draft"
+}
 }
 ],
 "disjoint": [
@@ -6322,11 +8091,6 @@
 ],
 [
 "definition",
-"msg_055_def",
-"msg_055"
-],
-[
-"definition",
 "perception_def",
 "perception"
 ]
@@ -6408,5 +8172,52 @@
 "ox_white",
 "ox_black"
 ]
+},
+"overlays": {
+"epub": {
+"source": "EPUB bsdus pa che 'bring chung gsum",
+"overrides": [
+{
+"term": "light_weight",
+"add_parents": [
+"evolute"
+],
+"source": "t01-R9",
+"note": "Lightness is an evolute tactile, so wind (an element) is not light."
+}
+]
+},
+"rgd": {
+"source": "Thubten Gelek Gyatso, bsdus grwa'i spyi don rin chen sgron me (BDRC W17162)",
+"overrides": [
+{
+"term": "wind",
+"add_parents": [
+"light_weight"
+],
+"add_aliases": [
+"ཡང་ཞིང་གཡོ་བ"
+],
+"source": "rgd-410020",
+"note": "ཡང་བ་ཡིན་ན་འབྱུང་འགྱུར་གྱི་རེག་བྱ་ཡིན་པས་མ་ཁྱབ་སྟེ། རླུང་དེ་ཡང་བ་ཡིན་པ་གང་ཞིག"
+}
+]
+},
+"se": {
+"source": "Se Ngawang Tashi, bse bsdus grwa",
+"overrides": [
+{
+"term": "wind",
+"add_parents": [
+"light_weight"
+],
+"add_aliases": [
+"ཡང་ཞིང་གཡོ་བ"
+],
+"source": "se01-D1",
+"note": "Wind is light; its definition is ཡང་ཞིང་གཡོ་བ. So \"light → evolute\" fails."
+}
+]
+}
 }
 }

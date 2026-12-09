@@ -1,5 +1,5 @@
 // Score the engine on every gold-labelled consequence from the book's debates.
-const E=require(process.argv[2]); const kb=new E.KB(require(process.argv[3])); const G=require(process.argv[4]);
+const E=require(process.argv[2]); const kb=new E.KB(require(process.argv[3]), process.env.LAYERS ? { layers: process.env.LAYERS.split(',') } : undefined); const G=require(process.argv[4]);
 const verbose=process.argv[5];
 // known gold-label artifacts and places where the books disagree (eval/gold_notes.json): counted apart from real errors
 let NOTES=[]; try{ NOTES=require(require('path').join(__dirname,'gold_notes.json')); }catch(e){}
