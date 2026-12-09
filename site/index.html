@@ -51,6 +51,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offse
 .sugg button{min-height:34px;padding:0 11px;border:1px solid var(--maroon);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font:15px/1.5 "Noto Serif Tibetan",serif}
 .sugg button:hover,.sugg button:focus-visible{background:var(--maroonBg);color:#fff}
 .rev{padding-inline-start:18px;margin:6px 0}.rev li{margin:6px 0;font-size:14px}.rev .bo{font-size:15px;border:0!important;padding:0!important}
+.ghost{background:var(--bg);color:var(--maroon);border:1.5px solid var(--maroon);border-radius:8px;min-height:46px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer;width:100%}.ghost .bo{font-weight:400;margin-inline-end:6px}
+.opprow{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .picked{border-color:var(--maroon)!important}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
@@ -137,12 +139,12 @@ function setArena(a) {
   pool = a ? allPool.filter(x => a.vocab.has(kb.ext(x.id))) : allPool;
   D = new E.Debate(kb);
   msg('you', arena.title, a ? '' : 'All sections');
-  msg('bot', 'ཁྱོད་ཀྱི་འདོད་པ་ཅི།', 'State a pervasion and I will look for a counterexample, or let me start.');
   next();
 }
 function opponentStarts() { msg('you', 'ཁྱེད་རང་ནས་འགོ་ཚུགས།', 'You start'); show(D.botOpens(debates, Math.random, arena.all ? null : arena)); }
 function links(d) {
-  d.insertAdjacentHTML('beforeend', `<div class="row"><button class="link" id="opp">Let the opponent start</button><button class="link" id="sec">Change section</button></div>`);
+  d.insertAdjacentHTML('afterbegin', `<div class="row opprow"><button class="ghost" id="opp"><span class="bo">ཁྱེད་རང་ནས་འགོ་ཚུགས།</span> Opponent starts</button></div>`);
+  d.insertAdjacentHTML('beforeend', `<div class="row"><button class="link" id="sec">Change section</button></div>`);
   d.querySelector('#opp').onclick = () => { d.remove(); opponentStarts(); };
   d.querySelector('#sec').onclick = () => { d.remove(); arena = null; next(); };
 }
@@ -223,7 +225,6 @@ Promise.all(['ontology.json', 'debates.json'].map(f => fetch(f).then(r => r.json
     const common = Object.entries(cnt).sort((p, q) => q[1] - p[1]).slice(0, 12).map(([k]) => allPool.find(x => x.id === k)).filter(Boolean);
     return { topic: a.topic, title: a.title, vocab, common };
   });
-  msg('bot', 'ཚན་པ་གང་ལ་རྩོད།', 'Which section of the book shall we debate?');
   next();
 }).catch(err => msg('bot', '', 'Could not load the knowledge base: ' + err.message));
 }
