@@ -8,6 +8,8 @@ EXTRA={
  'existent':{'aliases':['ཡོད','ཚད་མའི་གཞལ་བྱ','རྣམ་མཁྱེན་གྱི་གཞལ་བྱ','བློ་ཡུལ་དུ་བྱ་རུང','བློ་ཡུལ་དུ་བྱ་རུང་བ','ཚད་མས་གཞལ་བར་བྱ་བ','ཚད་མས་གཞལ་བྱ','ཡོད་མེད་གང་རུང་མ་ཡིན་པ་མ་ཡིན་པ']},
  'functioning':{'aliases':['སྐད་ཅིག་མ','རྫས་ཡོད་ཀྱི་ཆོས']},
  'form':{'aliases':['གཟུགས་རུང','གཟུགས་སུ་རུང']},
+ 'color':{'aliases':['ཁ་དོག་གི་གཟུགས']},
+ 'round':{'aliases':['ཟླུམ་པོའི་གཟུགས']},
  'visible':{'aliases':['མིག་ཤེས་ཀྱི་གཟུང་བྱ']},
  'sound':{'aliases':['རྣ་ཤེས་ཀྱི་མཉན་བྱ','མཉན་བྱ']},
  'smell':{'aliases':['སྣ་ཤེས་ཀྱི་མྱོང་བྱ']},
@@ -92,6 +94,11 @@ i('white_horse','རྟ་དཀར་པོ','a white horse',['horse'])
 i('cow_word','བ་ལང་ཞེས་བརྗོད་པའི་སྒྲ','the sound "cow"',['expressive_sound'])
 c('pot_direct_subst','བུམ་པའི་དངོས་ཀྱི་ཉེར་ལེན','direct substantial cause of a pot',['substantial_cause','pot_cause'])
 i('pot_cause_of_thing','དངོས་པོའི་རྒྱུར་གྱུར་པའི་བུམ་པ','a pot that is a cause of a functioning thing',['pot'])
+# from the Yongzin Collected Topics (data/yz/)
+i('indranila_color','ཡིནྡྲ་ནི་ལའི་ཁ་དོག','colour of sapphire (indranila)',['blue'],aliases=['ཨིནྡྲ་ནཱི་ལའི་ཁ་དོག'])
+i('refined_gold_color','གསེར་བཙོ་མའི་ཁ་དོག','colour of refined gold',['yellow'])
+i('amoghasiddhi_green','དོན་ཡོད་གྲུབ་པ་ལྗང་ཁུའི་ཁ་དོག','colour of green Amoghasiddhi',['green'])
+i('butterlamp_last','མར་མེ་སྐད་ཅིག་ཐ་མ','last moment of a butter lamp',['ext_matter'])
 RELATIONS=[['cause','pot_clay','claypot','substantial'],['cause','pot_maker_person','pot','cooperative'],['cause','molasses','molasses_taste','substantial']]
 DISJOINT=[['black','four_primary'],['green','primary','secondary'],['conceptual','nonconceptual'],['sense_consc','mental_consc'],['horse','cow'],
  ['pot_space','house_space']]

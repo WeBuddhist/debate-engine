@@ -364,7 +364,8 @@
 "visible"
 ],
 "aliases": [
-"མདོག་ཏུ་རུང་བ"
+"མདོག་ཏུ་རུང་བ",
+"ཁ་དོག་གི་གཟུགས"
 ],
 "kind": "class",
 "self_is": []
@@ -651,7 +652,9 @@
 "parents": [
 "shape"
 ],
-"aliases": [],
+"aliases": [
+"ཟླུམ་པོའི་གཟུགས"
+],
 "kind": "class",
 "self_is": []
 },
@@ -3557,6 +3560,52 @@
 "en": "a pot that is a cause of a functioning thing",
 "parents": [
 "pot"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "indranila_color",
+"bo": "ཡིནྡྲ་ནི་ལའི་ཁ་དོག",
+"en": "colour of sapphire (indranila)",
+"parents": [
+"blue"
+],
+"aliases": [
+"ཨིནྡྲ་ནཱི་ལའི་ཁ་དོག"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "refined_gold_color",
+"bo": "གསེར་བཙོ་མའི་ཁ་དོག",
+"en": "colour of refined gold",
+"parents": [
+"yellow"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "amoghasiddhi_green",
+"bo": "དོན་ཡོད་གྲུབ་པ་ལྗང་ཁུའི་ཁ་དོག",
+"en": "colour of green Amoghasiddhi",
+"parents": [
+"green"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "butterlamp_last",
+"bo": "མར་མེ་སྐད་ཅིག་ཐ་མ",
+"en": "last moment of a butter lamp",
+"parents": [
+"ext_matter"
 ],
 "aliases": [],
 "kind": "instance",

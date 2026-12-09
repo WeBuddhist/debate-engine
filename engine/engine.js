@@ -378,7 +378,8 @@
   // a predicate phrase such as "དངོས་པོ་མ་ཡིན", "ཁྱོད་བུམ་པ་དང་འགལ་བ་ཡིན", "བུམ་པའི་རྒྱུ་ཡིན"
   KB.prototype.parsePred = function (str, prev) {
     let k = norm(str), pol = true, m, hasExist = false;
-    if ((m = k.match(/^(.*?)་?(མ་ཡིན|མིན)$/))) { k = m[1]; pol = false; }
+    if (/་མ་ཡིན$/.test(k) && this.lookup(k.replace(/་ཡིན$/, ''))) k = k.replace(/་ཡིན$/, ''); // words ending in མ (སྐད་ཅིག་མ་ཡིན)
+    else if ((m = k.match(/^(.*?)་?(མ་ཡིན|མིན)$/))) { k = m[1]; pol = false; }
     else if ((m = k.match(/^(.*?)་?ཡིན$/))) k = m[1];
     else if ((m = k.match(/^(.*?)་?མེད$/))) { const p = this.parsePred(m[1] + '་ཡོད', prev); return p && { k: 'not', p }; }
     else if ((m = k.match(/^(.*?)་?ཡོད$/))) { k = m[1]; hasExist = true; if (!k || k === 'ཁྱོད') return { k: 'exists' }; }

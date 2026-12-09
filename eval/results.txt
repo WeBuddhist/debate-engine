@@ -1,6 +1,6 @@
-gold consequences 449; parsed into known terms 207 (46%); correct 148; unknown 50; wrong 9
+gold consequences 449; parsed into known terms 208 (46%); correct 149; unknown 50; wrong 9
 t01 n=25 parsed=22 correct=18 unknown=3 wrong=1
-t02 n=53 parsed=16 correct=15 unknown=1 wrong=0
+t02 n=53 parsed=17 correct=16 unknown=1 wrong=0
 t03 n=29 parsed=10 correct=8 unknown=2 wrong=0
 t04 n=26 parsed=10 correct=8 unknown=0 wrong=2
 t05 n=27 parsed=10 correct=7 unknown=2 wrong=1
