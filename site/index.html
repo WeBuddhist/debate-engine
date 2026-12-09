@@ -46,11 +46,10 @@ label.neg input{width:20px;height:20px}
 .answers button:hover{background:var(--maroonBg);color:#fff}.answers button:hover small{color:#f2d6d0}
 button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offset:2px}
 .hint{color:var(--muted);font-size:13px;margin:6px 0 0}
-.sugg{display:flex;flex-direction:column;margin-top:4px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .sugg:empty{display:none}
-.sugg button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:start;min-height:48px;padding:6px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
-.sugg button:first-child{border-top:0}.sugg button:hover,.sugg button:focus-visible{background:var(--you)}
-.sugg .bo{font-size:17px;line-height:1.6}.sugg small{color:var(--muted);font-size:13px;text-align:end}
+.sugg button{min-height:34px;padding:0 11px;border:1px solid var(--maroon);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font:15px/1.5 "Noto Serif Tibetan",serif}
+.sugg button:hover,.sugg button:focus-visible{background:var(--maroonBg);color:#fff}
 .picked{border-color:var(--maroon)!important}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
@@ -82,9 +81,9 @@ function picker(inp, onPick) {
     }
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const seen = new Set(), top = [];
-    for (const [, , x] of hits) { const k = kb.ext(x.id); if (seen.has(k)) continue; seen.add(k); top.push(x); if (top.length >= 6) break; }
-    box.innerHTML = top.length ? top.map(x => `<button type="button" data-id="${esc(x.id)}"><span class="bo">${esc(x.bo)}</span><small>${x.en !== x.bo ? esc(x.en) : ""}</small></button>`).join('')
-      : '<p class="hint" style="margin:8px 12px">No match. Try fewer letters, or English.</p>';
+    for (const [, , x] of hits) { const k = kb.ext(x.id); if (seen.has(k)) continue; seen.add(k); top.push(x); if (top.length >= 10) break; }
+    box.innerHTML = top.length ? top.map(x => `<button type="button" data-id="${esc(x.id)}" title="${esc(x.en)}">${esc(x.bo)}</button>`).join('')
+      : '<p class="hint">No match. Try fewer letters, or English.</p>';
   };
   inp.addEventListener('input', render);
   box.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
