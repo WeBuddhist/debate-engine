@@ -18,7 +18,7 @@ What the brief asks for, what is built (commit on main), and what is still open.
 
 ## Already in place before
 
-Three-valued logic. Gold debates from four books as the test suite (EPUB 162 right / 1 wrong, Se 158 / 4, Yongzin 58 / 0, rgd pervasions 30 / 0). Commitment store with ཁས་བླངས་འགལ། ཙཱ་ཐ། Challenger moves S1 (counterexample to a false pervasion), S2 (contradict a false quality), S3 (chain), S4 (establish a denied reason). Bot as defender (opponent starts) that concedes when cornered. Self-play: `eval/simulate.js`, 0 failures in 200,000+ rounds.
+Three-valued logic. Gold debates from four books as the test suite (EPUB 162 right / 1 wrong, Se 158 / 4, Yongzin 58 / 0, rgd pervasions 30 / 0). Commitment store with ཁས་བླངས་འགལ། ཚར། Challenger moves S1 (counterexample to a false pervasion), S2 (contradict a false quality), S3 (chain), S4 (establish a denied reason). Bot as defender (opponent starts) that concedes when cornered. Self-play: `eval/simulate.js`, 0 failures in 200,000+ rounds.
 
 ## Still open (largest first)
 

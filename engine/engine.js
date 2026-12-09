@@ -700,7 +700,7 @@
     const end = (bo, en, who) => { this.over = who; this.stack = []; out.push(this.say(bo, en, { end: who })); return out; };
     if (a === ANS.ACCEPT) {
       const c = this.clash('you', q.s, q.p); this.commitTo('you', q.s, q.p);
-      if (c) return end('ཁས་བླངས་འགལ། ཙཱ་ཐ།', 'That contradicts what you accepted earlier.', 'bot');
+      if (c) return end(c.root || q.origin === 'root' ? 'ཁས་བླངས་འགལ། རྩ་བའི་དམ་བཅའ་ཚར། ཚར། ཚར།' : 'ཁས་བླངས་འགལ། ཚར།', c.root || q.origin === 'root' ? 'That contradicts your root thesis: it is finished.' : 'That contradicts what you accepted earlier.', 'bot');
       if (ev.thesis.v === NO) { const st = this.step(q.s, q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }); if (st) { out.push(this.posit(st, 'refute')); return out; } }
       this.stack.pop(); if (ev.thesis.v === YES) out.push(this.say('ལེགས།', 'Right.')); if (q.origin === 'root' && ev.thesis.v === YES) return this.settle(out, q); return this.resume(out);
     }
@@ -711,7 +711,7 @@
         const st = this.step(q.s, q.r);
         if (st && JSON.stringify(st.r) !== JSON.stringify(st.p)) { out.push(this.say('མ་གྲུབ་ན།', 'You say the reason is not established. Then:')); out.push(this.posit(st, 'prove')); return out; }
         // a basic fact with no further reason: assert it once, then end the round if it is denied again (never prove a thing by itself)
-        if (q.reasonPressed) return end('གྲུབ་པ་ལ་མ་གྲུབ་ཟེར་བ་མི་འཐད། ཙཱ་ཐ།', 'The reason is plainly established, and you denied it again. This round is mine.', 'bot');
+        if (q.reasonPressed) return end('གྲུབ་པ་ལ་མ་གྲུབ་ཟེར་བ་མི་འཐད། ཚར།', 'The reason is plainly established, and you denied it again. This round is mine.', 'bot');
         q.reasonPressed = true; const selfR = q.r.k === 'is' && typeof q.r.t === 'string' && typeof q.s === 'string' && kb.ext(q.r.t) === kb.ext(q.s);
         out.push(this.say('རྟགས་མ་གྲུབ་ན། ' + J(kb.label(q.s), 'ཆོས་ཅན།') + ' ' + kb.predBo(q.r) + '་པར་ཐལ། ' + (selfR ? 'ཁྱོད་ཁྱོད་རང་ཡིན་པའི་ཕྱིར།' : kb.predBo(q.r) + '་པར་ཚད་མས་གྲུབ་པའི་ཕྱིར།'), selfR ? `The reason is established: ${kb.en(q.s)} is itself. Answer again.` : `The reason is established: valid cognition establishes that ${kb.en(q.s)} ${kb.predEn(q.r)}. There is nothing more basic to prove it by. Answer again.`, { ask: true }));
         return out;
@@ -719,7 +719,7 @@
       this.stack.pop(); out.push(this.say('ཐེ་ཚོམ།', "I can't prove the reason. Your point.")); return this.settle(out, q);
     }
     if (a === ANS.NO_PERV) {
-      if (q.fromYou) return end('ཁྱབ་པ་ཁས། ཙཱ་ཐ།', 'You stated that pervasion yourself.', 'bot');
+      if (q.fromYou) return end('ཁྱབ་པ་ཁས། ཚར།', 'You stated that pervasion yourself.', 'bot');
       if (ev.perv.v === NO) { this.stack.pop(); out.push(this.say('བདེན། ' + (ev.perv.counter && typeof ev.perv.counter === 'string' ? J(kb.label(ev.perv.counter), 'ཆོས་ཅན།') : ''), 'Right, there is no pervasion. ' + kb.explain(q, ev))); return this.settle(out, q); }
       if (ev.perv.v === YES) {
         const perv = kb.predBo(q.r) + '་ན་' + kb.predBo(q.p) + '་པས་ཁྱབ', en = `Whatever ${kb.predEn(q.r)} ${kb.predEn(q.p)}`;
@@ -728,7 +728,7 @@
           out.push(this.say('མ་ཁྱབ་ན། ' + (w ? perv + '་པར་ཐལ། ' + w.bo : 'ཁྱབ་སྟེ། ' + perv + '་པའི་ཕྱིར།'), `There is pervasion: ${en.toLowerCase()}.${w ? ' ' + w.en : ''} Answer again.`, { ask: true }));
           return out;
         }
-        if (q.counterFailed) return end('མུ་མ་སྟོན་པར་མ་ཁྱབ་ཟེར་བ་མི་འཐད། ཙཱ་ཐ།', 'You could not give a counterexample, so the pervasion stands. This round is mine.', 'bot');
+        if (q.counterFailed) return end('མུ་མ་སྟོན་པར་མ་ཁྱབ་ཟེར་བ་མི་འཐད། ཚར།', 'You could not give a counterexample, so the pervasion stands. This round is mine.', 'bot');
         // second time: ask for the counterexample
         this.awaitCounter = q;
         out.push(this.say('མུ་ཅི་ཡོད། ' + kb.predBo(q.r) + '་ལ་' + kb.predBo(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p }) + '་པའི་གཞི་མཐུན་ཞིག་སྟོན།', `Then show me the counterexample: something that ${kb.predEn(q.r)} and ${kb.predEn(q.p.k === 'not' ? q.p.p : { k: 'not', p: q.p })}. Type it below.`, { counter: true }));
@@ -811,14 +811,14 @@
     out.push(this.say(T + ' ' + kb.predBo(pos.p) + '་པར་ཐལ། ' + kb.predBo(pos.r) + '་པའི་ཕྱིར།', `You: take ${kb.en(s)}: it follows that it ${kb.predEn(pos.p)}, because it ${kb.predEn(pos.r)}.`, { who: 'you' }));
     out.pop(); // your line is shown by the page; the bot only answers
     const again = this.tries >= 3 ? null : ' Try another subject.';
-    const fail = (bo, en) => { if (!again) return end(bo + ' ཙཱ་ཐ།', en + ' Three tries without a counterexample: this round is mine.', 'bot'); out.push(this.say(bo, en + again, { holds: true })); return out; };
+    const fail = (bo, en) => { if (!again) return end(bo + ' ཚར།', en + ' Three tries without a counterexample: this round is mine.', 'bot'); out.push(this.say(bo, en + again, { holds: true })); return out; };
     if (hR.v === NO) return fail('རྟགས་མ་གྲུབ།' + kb.whyBo(s, pos.r, hR), `${kb.en(s)} ${kb.predEn(neg(pos.r))}, so it is no counterexample.`);
     if (hR.v === UNK || hP.v === UNK) { // vary the line, and after a few, give a hint
       const n = this.unk = (this.unk || 0) + 1;
       if (n >= 4) { // enough guessing: show the answer and end the round
         const c = kb.pervades(pos.r, pos.p).counter;
-        if (pos.holds || !c) return end('ཁྱབ་པ་ཡོད། ཙཱ་ཐ།', 'None of these could refute me, and my pervasion holds. This round is mine.', 'bot');
-        return end('མུ་ནི། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(neg(pos.p)) + '་པའི་ཕྱིར། ཙཱ་ཐ།', `You didn't find it. The counterexample was ${kb.en(c)}: it ${kb.predEn(pos.r)} but ${kb.predEn(neg(pos.p))}. This round is mine.`, 'bot');
+        if (pos.holds || !c) return end('ཁྱབ་པ་ཡོད། ཚར།', 'None of these could refute me, and my pervasion holds. This round is mine.', 'bot');
+        return end('མུ་ནི། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(neg(pos.p)) + '་པའི་ཕྱིར། ཚར།', `You didn't find it. The counterexample was ${kb.en(c)}: it ${kb.predEn(pos.r)} but ${kb.predEn(neg(pos.p))}. This round is mine.`, 'bot');
       }
       const lines = ['ཐེ་ཚོམ།', 'དེ་ལ་ཐག་གཅོད་མ་ནུས།', 'དེ་ཡང་ཐེ་ཚོམ་ཟ།'];
       let bo = lines[(n - 1) % 3], en = `I can't settle whether ${kb.en(s)} is a counterexample, so it doesn't count.`;
