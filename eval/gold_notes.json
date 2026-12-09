@@ -88,5 +88,23 @@
   "s": null,
   "kind": "artifact",
   "note": "Gold label looks inverted; needs a human check."
+ },
+ {
+  "debate": "rgd-207412",
+  "s": null,
+  "kind": "books",
+  "note": "Stated for the Cittamatra system (སེམས་ཙམ་པའི་ལུགས་ལ་ནི); the engine follows the Sautrantika presentation of the Collected Topics."
+ },
+ {
+  "debate": "rgd-410020",
+  "s": null,
+  "kind": "books",
+  "note": "Like Se, this book holds wind is light (its definition is ཡང་ཞིང་གཡོ་བ), so 'light → evolute tactile' fails. The EPUB (t01-R9) uses that pervasion; the engine follows the EPUB."
+ },
+ {
+  "debate": "rgd-683929",
+  "s": null,
+  "kind": "books",
+  "note": "This passage follows the Prasangika view that some conceptual cognitions are direct valid perceivers; the Collected Topics (and the engine) treat direct perceivers as nonconceptual."
  }
 ]

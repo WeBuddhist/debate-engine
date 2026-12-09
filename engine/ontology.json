@@ -1085,7 +1085,8 @@
 "bo": "མངོན་སུམ་ཚད་མ",
 "en": "direct valid perceiver",
 "parents": [
-"valid"
+"valid",
+"perception"
 ],
 "aliases": [
 "མངོན་སུམ་གྱི་ཚད་མ",
@@ -3319,14 +3320,17 @@
 "bo": "རྟོག་པ",
 "en": "conceptual consciousness",
 "parents": [
-"consciousness"
+"consciousness",
+"mistaken"
 ],
 "aliases": [
 "ཞེན་རིག",
 "རྟོག་བཅས་ཀྱི་ཤེས་པ",
 "སེལ་འཇུག",
 "སེལ་འཇུག་གི་བློ",
-"སྒྲ་དོན་འདྲེས་རུང་དུ་འཛིན་པའི་ཞེན་རིག"
+"སྒྲ་དོན་འདྲེས་རུང་དུ་འཛིན་པའི་ཞེན་རིག",
+"རྟོག་བཅས",
+"རྟོག་བཅས་ཀྱི་བློ"
 ],
 "kind": "class",
 "self_is": []
@@ -3551,7 +3555,9 @@
 "parents": [
 "cause_cls"
 ],
-"aliases": [],
+"aliases": [
+"བྱེད་རྒྱུ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -3562,7 +3568,10 @@
 "parents": [
 "cause_cls"
 ],
-"aliases": [],
+"aliases": [
+"ལྷན་ཅིག་འབྱུང་རྒྱུ",
+"ལྷན་ཅིག་འབྱུང་བའི་རྒྱུ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -3595,7 +3604,9 @@
 "parents": [
 "cause_cls"
 ],
-"aliases": [],
+"aliases": [
+"ཀུན་འགྲོའི་རྒྱུ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -5378,6 +5389,69 @@
 "kind": "instance",
 "fun": true,
 "self_is": []
+},
+{
+"id": "perception",
+"bo": "མངོན་སུམ",
+"en": "direct perceiver",
+"parents": [
+"nonconceptual"
+],
+"aliases": [
+"མངོན་སུམ་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "perception_def",
+"bo": "རྟོག་པ་དང་བྲལ་ཞིང་མ་འཁྲུལ་བའི་རིག་པ",
+"en": "definition of direct perceiver",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "perception"
+},
+{
+"id": "sense_direct",
+"bo": "དབང་མངོན",
+"en": "sense direct perceiver",
+"parents": [
+"perception",
+"sense_consc"
+],
+"aliases": [
+"དབང་པོའི་མངོན་སུམ",
+"དབང་པོའི་མངོན་སུམ་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "mistaken",
+"bo": "འཁྲུལ་ཤེས",
+"en": "mistaken consciousness",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"འཁྲུལ་བའི་ཤེས་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "affliction",
+"bo": "ཉོན་མོངས",
+"en": "affliction",
+"parents": [
+"mentalfactor"
+],
+"aliases": [
+"ཉོན་མོངས་པ"
+],
+"kind": "class",
+"self_is": []
 }
 ],
 "disjoint": [
@@ -5589,6 +5663,14 @@
 [
 "pot_space",
 "house_space"
+],
+[
+"perception",
+"mistaken"
+],
+[
+"perception",
+"conceptual"
 ]
 ],
 "relations": [
@@ -6242,6 +6324,11 @@
 "definition",
 "msg_055_def",
 "msg_055"
+],
+[
+"definition",
+"perception_def",
+"perception"
 ]
 ],
 "pairs": {

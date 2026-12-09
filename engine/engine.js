@@ -685,8 +685,9 @@
     if (this._pos) return this._pos;
     const out = [], seen = {};
     for (const d of debates || []) {
-      const m = (d.text || '').match(/^ཁ་ཅིག་ན་རེ།\s*([^།]+?ཡིན་ན།?\s*[^།]+?པས་ཁྱབ)(?:་པ)?(?:་ཟེར་ན|།)/); if (!m) continue;
-      const x = this.parse(m[1].replace(/\s+/g, ' ')); if (x.type !== 'pervasion' || !x.r || !x.p) continue;
+      // an opponent's pervasion, or one a commentary denies ("R་ཡིན་ན་P་ཡིན་པས་མ་ཁྱབ་སྟེ")
+      const m = (d.text || '').match(/^ཁ་ཅིག་ན་རེ།\s*([^།]+?ཡིན་ན།?\s*[^།]+?པས་ཁྱབ)(?:་པ)?(?:་ཟེར་ན|།)/) || (d.text || '').match(/^([^།]+?ཡིན་ན།?\s*[^།]+?པས་)(?:ཀྱང་)?མ་ཁྱབ་(?:སྟེ|དེ|ཏེ)/); if (!m) continue;
+      const x = this.parse(m[1].replace(/\s+/g, ' ').replace(/པས་$/, 'པས་ཁྱབ')); if (x.type !== 'pervasion' || !x.r || !x.p) continue;
       const k = JSON.stringify([x.r, x.p]); if (seen[k]) continue;
       const pv = this.pervades(x.r, x.p); if (pv.v !== NO || /\?/.test(this.predBo(x.r) + this.predBo(x.p))) continue;
       seen[k] = 1; out.push({ r: x.r, p: x.p, src: d.id, holds: false });

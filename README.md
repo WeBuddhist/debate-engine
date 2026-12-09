@@ -30,7 +30,9 @@ Knowledge base, reasoning engine and practice UI for Tibetan monastic debate on 
 - `site/`: a one-column chat UI (serve the folder with any static server).
 
 ## Status
-Latest run (all three books):
+- `data/rgd/`: a fourth book, Thubten Gelek Gyatso's བསྡུས་གྲྭའི་སྤྱི་དོན་རིན་ཆེན་སྒྲོན་མེ (BDRC W17162, OCR txt). It is a commentary, not a debate manual, so `scripts/rgd/extract.py` takes its stated proofs (`eval/gold_rgd.json`) and the pervasions it affirms or denies with a counterexample (`eval/perv_rgd.json`, scored by `eval/score_perv.js`). Its denied pervasions are also positions the courtyard opponent can hold.
+
+Latest run (the three debate books):
 
 | Book | Gold | Parsed | Right | Wrong | Noted | Unknown |
 |---|---|---|---|---|---|---|
