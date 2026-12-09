@@ -18,7 +18,15 @@
 "ཚད་མས་དམིགས་པ",
 "བློའི་ཡུལ་དུ་བྱ་རུང་བ",
 "ཚད་མས་རྟོགས་པར་བྱ་བ",
-"ཚད་མས་གྲུབ་པ"
+"ཚད་མས་གྲུབ་པ",
+"ཡོད",
+"ཚད་མའི་གཞལ་བྱ",
+"རྣམ་མཁྱེན་གྱི་གཞལ་བྱ",
+"བློ་ཡུལ་དུ་བྱ་རུང",
+"བློ་ཡུལ་དུ་བྱ་རུང་བ",
+"ཚད་མས་གཞལ་བར་བྱ་བ",
+"ཚད་མས་གཞལ་བྱ",
+"ཡོད་མེད་གང་རུང་མ་ཡིན་པ་མ་ཡིན་པ"
 ],
 "kind": "class",
 "self_is": [
@@ -50,7 +58,9 @@
 "འཇིག་པའི་ཆོས",
 "རྫས",
 "དོན་བྱེད་ནུས་པ",
-"རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ"
+"རང་གི་རྒྱུ་རྐྱེན་ལས་སྐྱེས་པ",
+"སྐད་ཅིག་མ",
+"རྫས་ཡོད་ཀྱི་ཆོས"
 ],
 "kind": "class",
 "self_is": []
@@ -73,9 +83,6 @@
 ],
 "aliases": [
 "འདུས་མ་བྱས",
-"མ་བྱས་པ",
-"མ་བྱས",
-"དངོས་མེད",
 "དོན་བྱེད་ནུས་སྟོང",
 "མི་འཇིག་པའི་ཆོས",
 "མ་སྐྱེས་པའི་ཆོས",
@@ -125,7 +132,8 @@
 "aliases": [
 "བློ",
 "རིག་པ",
-"བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ"
+"བེམ་པོ་ལས་ལོག་པའི་གསལ་ཞིང་རིག་པ",
+"གསལ་ཞིང་རིག་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -169,7 +177,9 @@
 "functioning"
 ],
 "aliases": [
-"གཟུགས་སུ་རུང་བ"
+"གཟུགས་སུ་རུང་བ",
+"གཟུགས་རུང",
+"གཟུགས་སུ་རུང"
 ],
 "kind": "class",
 "self_is": []
@@ -238,7 +248,8 @@
 "ext_matter"
 ],
 "aliases": [
-"མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
+"མིག་གི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"མིག་ཤེས་ཀྱི་གཟུང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -261,7 +272,9 @@
 ],
 "aliases": [
 "སྒྲའི་སྐྱེ་མཆེད",
-"རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ"
+"རྣ་བའི་དབང་ཤེས་ཀྱི་དངོས་ཡུལ་དུ་གྱུར་པ",
+"རྣ་ཤེས་ཀྱི་མཉན་བྱ",
+"མཉན་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -283,7 +296,8 @@
 "ext_matter"
 ],
 "aliases": [
-"དྲིའི་སྐྱེ་མཆེད"
+"དྲིའི་སྐྱེ་མཆེད",
+"སྣ་ཤེས་ཀྱི་མྱོང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -327,7 +341,8 @@
 "ext_matter"
 ],
 "aliases": [
-"རེག་བྱའི་སྐྱེ་མཆེད"
+"རེག་བྱའི་སྐྱེ་མཆེད",
+"ལུས་ཤེས་ཀྱི་མྱོང་བྱ"
 ],
 "kind": "class",
 "self_is": []
@@ -425,7 +440,8 @@
 "bo": "སྔོན་པོ",
 "en": "blue",
 "parents": [
-"primary"
+"primary",
+"four_primary"
 ],
 "aliases": [
 "སྔོན་པོའི་མདོག་ཏུ་རུང་བ"
@@ -447,7 +463,8 @@
 "bo": "སེར་པོ",
 "en": "yellow",
 "parents": [
-"primary"
+"primary",
+"four_primary"
 ],
 "aliases": [
 "སེར་པོའི་མདོག་ཏུ་རུང་བ"
@@ -469,7 +486,8 @@
 "bo": "དཀར་པོ",
 "en": "white",
 "parents": [
-"primary"
+"primary",
+"four_primary"
 ],
 "aliases": [
 "དཀར་པོའི་མདོག་ཏུ་རུང་བ"
@@ -491,7 +509,8 @@
 "bo": "དམར་པོ",
 "en": "red",
 "parents": [
-"primary"
+"primary",
+"four_primary"
 ],
 "aliases": [
 "དམར་པོའི་མདོག་ཏུ་རུང་བ"
@@ -513,7 +532,8 @@
 "bo": "སྣང་བ",
 "en": "light (colour of)",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -524,7 +544,8 @@
 "bo": "མུན་པ",
 "en": "darkness",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -535,7 +556,8 @@
 "bo": "དུ་བ",
 "en": "smoke (colour of)",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -546,7 +568,8 @@
 "bo": "རྡུལ",
 "en": "dust (colour of)",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -557,7 +580,8 @@
 "bo": "ཁུག་སྣ",
 "en": "mist",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -568,7 +592,8 @@
 "bo": "ཉི་མ",
 "en": "sunlight (colour of)",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -579,7 +604,8 @@
 "bo": "གྲིབ་མ",
 "en": "shadow",
 "parents": [
-"secondary"
+"secondary",
+"eight_secondary"
 ],
 "aliases": [],
 "kind": "class",
@@ -814,7 +840,9 @@
 "parents": [
 "element"
 ],
-"aliases": [],
+"aliases": [
+"རླན་ཞིང་གཤེར་བ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -854,7 +882,9 @@
 "parents": [
 "element"
 ],
-"aliases": [],
+"aliases": [
+"ཡང་ཞིང་གཡོ་བ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -874,7 +904,10 @@
 "parents": [
 "int_matter"
 ],
-"aliases": [],
+"aliases": [
+"མིག་དབང",
+"མིག་གི་དབང་པོ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -943,7 +976,9 @@
 "parents": [
 "consciousness"
 ],
-"aliases": [],
+"aliases": [
+"རང་འཁོར་དུ་འགྲོ་ཡུལ་གྱི་སེམས་ཡོད་པའི་ཤེས་པ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -988,7 +1023,8 @@
 "consciousness"
 ],
 "aliases": [
-"རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ"
+"རང་ཡུལ་གསར་དུ་རྟོགས་པའི་བློ",
+"གསར་དུ་མི་བསླུ་བའི་རིག་པ"
 ],
 "kind": "class",
 "self_is": []
@@ -1032,7 +1068,10 @@
 "parents": [
 "valid"
 ],
-"aliases": [],
+"aliases": [
+"མངོན་སུམ་གྱི་ཚད་མ",
+"རྟོག་པ་དང་བྲལ་ཞིང་གསར་དུ་མི་བསླུ་བའི་རིག་པ"
+],
 "kind": "class",
 "self_is": []
 },
@@ -1052,7 +1091,10 @@
 "parents": [
 "valid"
 ],
-"aliases": [],
+"aliases": [
+"རྗེས་དཔག་གི་ཚད་མ",
+"རྗེས་དཔག"
+],
 "kind": "class",
 "self_is": []
 },
@@ -1267,7 +1309,8 @@
 "bo": "འདུས་མ་བྱས་ཀྱི་ནམ་མཁའ",
 "en": "uncompounded space",
 "parents": [
-"permanent"
+"permanent",
+"nonaffirming_neg"
 ],
 "aliases": [
 "ནམ་མཁའ"
@@ -1313,7 +1356,8 @@
 "bo": "མིག་ཤེས",
 "en": "eye consciousness",
 "parents": [
-"mind"
+"mind",
+"sense_consc"
 ],
 "aliases": [
 "མིག་གི་རྣམ་པར་ཤེས་པ"
@@ -1374,7 +1418,9 @@
 "parents": [
 "person"
 ],
-"aliases": [],
+"aliases": [
+"ལྷས་སྦྱིན"
+],
 "kind": "instance",
 "self_is": []
 },
@@ -2003,7 +2049,9 @@
 "animal"
 ],
 "aliases": [
-"བ་ལང་ནག་སྒུར"
+"བ་ལང་ནག་སྒུར",
+"བ་ལང་ནག་རྒུར",
+"བ་གླང་ནག་རྒུར"
 ],
 "kind": "instance",
 "self_is": []
@@ -2393,7 +2441,9 @@
 "parents": [
 "existent"
 ],
-"aliases": [],
+"aliases": [
+"རང་དངོས་སུ་རྟོགས་པའི་བློས་རང་གི་དགག་བྱ་དངོས་སུ་བཅད་ནས་རྟོགས་དགོས་པའི་ཆོས"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2489,7 +2539,11 @@
 "bo": "མེད་པ",
 "en": "non-existent",
 "parents": [],
-"aliases": [],
+"aliases": [
+"མེད",
+"ཚད་མས་མི་དམིགས་པ",
+"ཚད་མས་མ་དམིགས་པ"
+],
 "kind": "class",
 "self_is": [],
 "nonexistent": true
@@ -2574,7 +2628,9 @@
 "parents": [
 "permanent"
 ],
-"aliases": [],
+"aliases": [
+"སྒྲ་རྟོག་གིས་བཏགས་པ་ཙམ་ཡིན་གྱི་རང་གི་མཚན་ཉིད་ཀྱིས་མ་གྲུབ་པའི་ཆོས"
+],
 "kind": "class",
 "self_is": []
 },
@@ -2801,6 +2857,710 @@
 "kind": "class",
 "self_is": [],
 "nonexistent": true
+},
+{
+"id": "four_primary",
+"bo": "རྩ་བའི་ཁ་དོག་བཞི",
+"en": "the four primary colours",
+"parents": [
+"primary"
+],
+"aliases": [
+"རྩ་བའི་ཁ་དོག་བཞི་པོ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "eight_secondary",
+"bo": "ཡན་ལག་གི་ཁ་དོག་བརྒྱད",
+"en": "the eight secondary colours",
+"parents": [
+"secondary"
+],
+"aliases": [
+"ཡན་ལག་གི་ཁ་དོག་བརྒྱད་པོ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "black",
+"bo": "ནག་པོ",
+"en": "black",
+"parents": [
+"primary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "green",
+"bo": "ལྗང་ཁུ",
+"en": "green",
+"parents": [
+"color"
+],
+"aliases": [
+"ལྗང་གུ",
+"ལྗང་ཁུ་བ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "orange",
+"bo": "དམར་སེར",
+"en": "orange (red-yellow)",
+"parents": [
+"secondary"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "amitayus_color",
+"bo": "སངས་རྒྱས་ཚེ་དཔག་མེད་ཀྱི་ཁ་དོག",
+"en": "colour of Buddha Amitayus",
+"parents": [
+"red"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "amoghasiddhi_color",
+"bo": "སངས་རྒྱས་དོན་ཡོད་གྲུབ་པའི་ཁ་དོག",
+"en": "colour of Buddha Amoghasiddhi",
+"parents": [
+"green"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "manjushri_orange",
+"bo": "འཇམ་དབྱངས་དམར་སེར་གྱི་ཁ་དོག",
+"en": "colour of orange Manjushri",
+"parents": [
+"orange"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "white_horse_color",
+"bo": "རྟ་དཀར་པོའི་ཁ་དོག",
+"en": "colour of a white horse",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sandalwood",
+"bo": "ཙནྡན",
+"en": "sandalwood",
+"parents": [
+"ext_matter"
+],
+"aliases": [
+"ཙན་དན"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sandal_smell",
+"bo": "ཙནྡན་གྱི་དྲི",
+"en": "smell of sandalwood",
+"parents": [
+"fragrant"
+],
+"aliases": [
+"ཙན་དན་གྱི་དྲི"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "molasses",
+"bo": "བུ་རམ",
+"en": "molasses",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "molasses_taste",
+"bo": "བུ་རམ་གྱི་རོ",
+"en": "taste of molasses",
+"parents": [
+"sweet"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "lightning",
+"bo": "གློག",
+"en": "lightning",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "lightning_last",
+"bo": "གློག་སྐད་ཅིག་ཐ་མ",
+"en": "last moment of a lightning flash",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "jambu_daylight",
+"bo": "འཛམ་བུའི་གླིང་གི་ཉིན་མོའི་སྣང་བ",
+"en": "daylight of Jambudvipa",
+"parents": [
+"light"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_space",
+"bo": "བུམ་པའི་ནམ་མཁའ",
+"en": "space of a pot",
+"parents": [
+"space"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "house_space",
+"bo": "ཁང་པའི་ནམ་མཁའ",
+"en": "space of a house",
+"parents": [
+"space"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sandal_free_place",
+"bo": "ཙནྡན་མེད་པའི་ས་ཕྱོགས",
+"en": "a place without sandalwood",
+"parents": [
+"ext_matter",
+"affirming_neg"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_free_place",
+"bo": "རྫ་བུམ་མེད་པའི་ས་ཕྱོགས",
+"en": "a place without a clay pot",
+"parents": [
+"ext_matter",
+"affirming_neg"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_clay",
+"bo": "རྫ་བུམ་གྱི་ཉེར་ལེན་དུ་གྱུར་པའི་འཇིམ་པ",
+"en": "the clay that is the substantial cause of a clay pot",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "horse",
+"bo": "རྟ",
+"en": "horse",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "cow",
+"bo": "བ་ལང",
+"en": "cow",
+"parents": [
+"animal"
+],
+"aliases": [
+"བ་གླང"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "amitayus",
+"bo": "སངས་རྒྱས་ཚེ་དཔག་མེད",
+"en": "Buddha Amitayus",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "buddha_arya",
+"bo": "སངས་རྒྱས་འཕགས་པ",
+"en": "a Buddha superior",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_maker_person",
+"bo": "བུམ་པའི་རྒྱུར་གྱུར་པའི་སྐྱེས་བུ",
+"en": "the person who is a cause of a pot",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "bad_life_faculty",
+"bo": "ངན་འགྲོའི་སྲོག་དབང",
+"en": "life faculty of a bad migration",
+"parents": [
+"nonassoc"
+],
+"aliases": [
+"ངན་འགྲོ་བའི་སྲོག་དབང"
+],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "consc_seed",
+"bo": "རྣམ་ཤེས་ཀྱི་ས་བོན",
+"en": "seed of consciousness",
+"parents": [
+"nonassoc"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "liberation",
+"bo": "ཐར་པ",
+"en": "liberation",
+"parents": [
+"permanent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "subject_cls",
+"bo": "ཡུལ་ཅན",
+"en": "object-possessor",
+"parents": [
+"functioning"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "subject_cls_def",
+"bo": "རང་ཡུལ་ལ་འཇུག་པའི་ཆོས",
+"en": "definition of object-possessor",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "subject_cls"
+},
+{
+"id": "conceptual",
+"bo": "རྟོག་པ",
+"en": "conceptual consciousness",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"ཞེན་རིག",
+"རྟོག་བཅས་ཀྱི་ཤེས་པ",
+"སེལ་འཇུག",
+"སེལ་འཇུག་གི་བློ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "nonconceptual",
+"bo": "རྟོག་མེད་ཀྱི་ཤེས་པ",
+"en": "non-conceptual consciousness",
+"parents": [
+"consciousness"
+],
+"aliases": [
+"རྟོག་མེད",
+"སྒྲུབ་འཇུག",
+"སྒྲུབ་འཇུག་གི་བློ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "sense_consc",
+"bo": "དབང་ཤེས",
+"en": "sense consciousness",
+"parents": [
+"nonconceptual"
+],
+"aliases": [
+"དབང་པོའི་ཤེས་པ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "mental_consc",
+"bo": "ཡིད་ཤེས",
+"en": "mental consciousness",
+"parents": [
+"consciousness"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "self_cognizer",
+"bo": "རང་རིག",
+"en": "self-cognizer",
+"parents": [
+"nonconceptual",
+"direct"
+],
+"aliases": [
+"རང་རིག་མངོན་སུམ"
+],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "blue_eye_consc",
+"bo": "སྔོ་འཛིན་མིག་ཤེས",
+"en": "eye consciousness apprehending blue",
+"parents": [
+"sense_consc",
+"direct"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "blue_selfcog",
+"bo": "སྔོ་འཛིན་མིག་ཤེས་ཉམས་མྱོང་གི་རང་རིག",
+"en": "self-cognizer experiencing the eye consciousness apprehending blue",
+"parents": [
+"self_cognizer"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "blue_snow_consc",
+"bo": "གངས་རི་སྔོན་པོར་སྣང་བའི་དབང་ཤེས",
+"en": "sense consciousness to which a snow mountain appears blue",
+"parents": [
+"sense_consc",
+"nonvalid"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sound_perm_concept",
+"bo": "སྒྲ་རྟག་པར་འཛིན་པའི་རྟོག་པ",
+"en": "conception apprehending sound as permanent",
+"parents": [
+"conceptual",
+"nonvalid"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "form_concept",
+"bo": "གཟུགས་འཛིན་རྟོག་པ",
+"en": "conception apprehending form",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_concept",
+"bo": "བུམ་འཛིན་རྟོག་པ",
+"en": "conception apprehending a pot",
+"parents": [
+"conceptual"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sound_imperm_infer",
+"bo": "སྒྲ་མི་རྟག་པར་རྟོགས་པའི་རྗེས་དཔག",
+"en": "inference realizing sound as impermanent",
+"parents": [
+"conceptual",
+"inferential"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "expressive_sound",
+"bo": "རྗོད་བྱེད་ཀྱི་སྒྲ",
+"en": "expressive sound",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "expressive_sound_def",
+"bo": "བརྡའི་དབང་གིས་རང་ཡུལ་གོ་བར་བྱེད་པའི་མཉན་བྱ",
+"en": "definition of expressive sound",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "expressive_sound"
+},
+{
+"id": "expressed",
+"bo": "བརྗོད་བྱ",
+"en": "object of expression",
+"parents": [
+"existent"
+],
+"aliases": [],
+"kind": "class",
+"self_is": [
+"permanent"
+]
+},
+{
+"id": "expressed_def",
+"bo": "བརྡའི་དབང་གིས་གོ་བར་བྱ་བ",
+"en": "definition of object of expression",
+"parents": [],
+"aliases": [],
+"kind": "class",
+"same": "expressed"
+},
+{
+"id": "pot_word",
+"bo": "བུམ་པ་ཞེས་བརྗོད་པའི་སྒྲ",
+"en": "the sound \"pot\"",
+"parents": [
+"expressive_sound"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "sound_imperm_word",
+"bo": "སྒྲ་མི་རྟག་ཅེས་བརྗོད་པའི་སྒྲ",
+"en": "the statement \"sound is impermanent\"",
+"parents": [
+"expressive_sound",
+"statement"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_knowable_word",
+"bo": "བུམ་པ་ལ་ཤེས་བྱ་ཞེས་བརྗོད་པའི་སྒྲ",
+"en": "the sound \"knowable\" said of a pot",
+"parents": [
+"expressive_sound"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "acting_cause",
+"bo": "བྱེད་རྒྱུ",
+"en": "acting cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "simultaneous_cause",
+"bo": "ལྷན་ཅིག་འབྱུང་བའི་རྒྱུ",
+"en": "simultaneously arising cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "equal_fortune_cause",
+"bo": "སྐལ་མཉམ་གྱི་རྒྱུ",
+"en": "cause of equal fortune",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "concomitant_cause",
+"bo": "མཚུངས་ལྡན་གྱི་རྒྱུ",
+"en": "concomitant cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "omnipresent_cause",
+"bo": "ཀུན་འགྲོའི་རྒྱུ",
+"en": "omnipresent cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "ripening_cause",
+"bo": "རྣམ་སྨིན་གྱི་རྒྱུ",
+"en": "ripening cause",
+"parents": [
+"cause_cls"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "light_weight",
+"bo": "ཡང་བ",
+"en": "lightness (tangible)",
+"parents": [
+"evolute"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "white_horse",
+"bo": "རྟ་དཀར་པོ",
+"en": "a white horse",
+"parents": [
+"horse"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "cow_word",
+"bo": "བ་ལང་ཞེས་བརྗོད་པའི་སྒྲ",
+"en": "the sound \"cow\"",
+"parents": [
+"expressive_sound"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
+},
+{
+"id": "pot_direct_subst",
+"bo": "བུམ་པའི་དངོས་ཀྱི་ཉེར་ལེན",
+"en": "direct substantial cause of a pot",
+"parents": [
+"substantial_cause",
+"pot_cause"
+],
+"aliases": [],
+"kind": "class",
+"self_is": []
+},
+{
+"id": "pot_cause_of_thing",
+"bo": "དངོས་པོའི་རྒྱུར་གྱུར་པའི་བུམ་པ",
+"en": "a pot that is a cause of a functioning thing",
+"parents": [
+"pot"
+],
+"aliases": [],
+"kind": "instance",
+"self_is": []
 }
 ],
 "disjoint": [
@@ -2991,6 +3751,31 @@
 [
 "conventional_truth",
 "ultimate_truth"
+],
+[
+"black",
+"four_primary"
+],
+[
+"green",
+"primary",
+"secondary"
+],
+[
+"conceptual",
+"nonconceptual"
+],
+[
+"sense_consc",
+"mental_consc"
+],
+[
+"horse",
+"cow"
+],
+[
+"pot_space",
+"house_space"
 ]
 ],
 "relations": [
@@ -3061,6 +3846,24 @@
 "teacher",
 "student",
 "cooperative"
+],
+[
+"cause",
+"pot_clay",
+"claypot",
+"substantial"
+],
+[
+"cause",
+"pot_maker_person",
+"pot",
+"cooperative"
+],
+[
+"cause",
+"molasses",
+"molasses_taste",
+"substantial"
 ],
 [
 "definition",
@@ -3331,6 +4134,21 @@
 "definition",
 "correct_sign_def",
 "correct_sign"
+],
+[
+"definition",
+"subject_cls_def",
+"subject_cls"
+],
+[
+"definition",
+"expressive_sound_def",
+"expressive_sound"
+],
+[
+"definition",
+"expressed_def",
+"expressed"
 ]
 ],
 "pairs": {
@@ -3393,6 +4211,22 @@
 "གནོད་བྱེད་ཚ་རེག་དང་གནོད་བྱ་གྲང་རེག": [
 "heat",
 "cold"
+],
+"བུམ་པའི་ནམ་མཁའ་དང་ཁང་པའི་ནམ་མཁའ": [
+"pot_space",
+"house_space"
+],
+"གསེར་བུམ་ཟངས་བུམ": [
+"goldpot",
+"copperpot"
+],
+"རྟ་དང་བ་ལང": [
+"horse",
+"cow"
+],
+"བ་ལང་དཀར་ཟལ་དང་བ་ལང་ནག་རྒུར": [
+"ox_white",
+"ox_black"
 ]
 }
 }

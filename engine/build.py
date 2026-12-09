@@ -1,13 +1,21 @@
 """Build ontology.json (v2) from onto/*.py. Each module may define T (terms via helpers), DISJOINT, RELATIONS, PAIRS."""
 import sys, json, glob, importlib.util, os
 here=os.path.dirname(os.path.abspath(__file__))
-terms=[]; disjoint=[]; relations=[]; pairs={}
+terms=[]; disjoint=[]; relations=[]; pairs={}; extra={}
 for f in sorted(glob.glob(os.path.join(here,'onto','t*.py'))):
     spec=importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     terms+=getattr(m,'T',[]); disjoint+=getattr(m,'DISJOINT',[]); relations+=getattr(m,'RELATIONS',[]); pairs.update(getattr(m,'PAIRS',{}))
+    for k,v in getattr(m,'EXTRA',{}).items(): extra.setdefault(k,[]).append(v)
 ids={}
 for t in terms:
     assert t['id'] not in ids, 'duplicate id '+t['id']; ids[t['id']]=t
+# EXTRA: later modules add aliases/parents to (or remove aliases from) earlier terms
+for k,vs in extra.items():
+    assert k in ids,('extra',k)
+    for v in vs:
+        t=ids[k]
+        t['aliases']=[a for a in t['aliases'] if a not in v.get('remove_aliases',[])]+[a for a in v.get('aliases',[]) if a not in t['aliases']]
+        t['parents']=t['parents']+[p for p in v.get('parents',[]) if p not in t['parents']]
 out=[]
 for t in terms:
     t=dict(t); d=t.pop('definition',None)

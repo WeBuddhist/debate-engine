@@ -110,6 +110,7 @@
       if (e === 'functioning') return { v: NO, why: 'such a class is permanent' };
       return { v: UNK };
     }
+    if (T && T.not) { const r = this.isTerm(s, T.not); return { v: neg3(r.v), path: r.path, why: r.why }; }
     if (typeof s !== 'string') {
       if (s.not && this.exists(s) === NO) return { v: T === 'nonexistent' ? YES : NO, why: 'nothing is that' };
       if (s.not) { // a negation used as a subject: a permanent, negative phenomenon
@@ -120,7 +121,6 @@
       }
       if (s.pair) { const a = this.isTerm(s.pair[0], T), b = this.isTerm(s.pair[1], T); return { v: and3(a.v, b.v), why: a.v === NO ? a.why : b.why }; }
     }
-    if (T && T.not) { const r = this.isTerm(s, T.not); return { v: neg3(r.v), path: r.path, why: r.why }; }
     if (typeof T !== 'string' || !this.t[T]) return { v: UNK };
     const sid = this.ext(s), tid = this.ext(T), tx = this.t[tid];
     if (tid === 'nonexistent') return { v: neg3(this.exists(s)) };
@@ -369,7 +369,8 @@
     if (m) { const a = this.parseSubject(m[1]), b = this.parseSubject(m[2]); return a && b ? { pair: [a, b] } : null; }
     m = k.match(/^(.+)་གཉིས(?:་པོ|་ཀ)?$/); if (m && this.pairs[m[1]]) return { pair: this.pairs[m[1]].slice() };
     m = k.match(/^(.+?)་?མ་ཡིན་པ$/); if (m) { const b = this.parseSubject(m[1]); return b && typeof b === 'string' ? { not: b } : null; }
-    m = k.match(/^(.+?)་?(?:ཡིན་པ་)?ལས་ལོག་པ$/); if (m) { const b = this.parseSubject(m[1]); return b && typeof b === 'string' ? { not: b } : null; }
+    m = k.match(/^(.+?)་?(?:ཡིན་པ་)?ལས་ལོག་པ$/); if (m) { const b = this.parseSubject(m[1]); return b && typeof b === 'string' ? { not: b } : (b && typeof b.not === 'string' ? b.not : null); }
+    if (['དངོས་མེད', 'དངོས་མེད་པ', 'མ་བྱས་པ', 'མ་བྱས', 'དོན་བྱེད་མི་ནུས་པ'].includes(k)) return { not: this.lookup('དངོས་པོ') };
     const hit = this.lookup(k); if (hit) return hit;
     if (!this._pred && (m = k.match(/^(.+?)་དང་(.+)$/))) { const p = this.parsePred(k + '་ཡིན', prev); if (p && p.k !== 'is') return { rc: p, raw: k }; }
     return null;
@@ -382,6 +383,11 @@
     else if ((m = k.match(/^(.*?)་?མེད$/))) { const p = this.parsePred(m[1] + '་ཡོད', prev); return p && { k: 'not', p }; }
     else if ((m = k.match(/^(.*?)་?ཡོད$/))) { k = m[1]; hasExist = true; if (!k || k === 'ཁྱོད') return { k: 'exists' }; }
     const wrap = p => p ? (pol ? p : { k: 'not', p }) : null;
+    k = k.replace(/ལས་ལོག$/, 'ལས་ལོག་པ');
+    // "X ཡིན་པ་གང་ཞིག Y" (both X and Y)
+    if ((m = k.match(/^(.+?)་?(ཡིན|མ་ཡིན)་པ་གང་ཞིག[།\s]*(.+)$/)) && !hasExist) { const a = this.parsePred(m[1] + '་' + m[2], prev), b = this.parsePred(m[3] + '་ཡིན', prev); return a && b ? wrap({ k: 'and', a, b }) : null; }
+    // "X-ར་རྟོགས་པའི་ཚད་མ་ཡོད" (a valid cognizer realizing it as X exists) = it is X and it exists
+    if (hasExist && (m = k.match(/^(.+?)(?:ར|་དུ|་སུ|་ཏུ|་རུ)་རྟོགས་པའི་ཚད་མ$/))) { const a = this.parsePred(m[1] + '་ཡིན', prev); return a && wrap(a); }
     // X ལས་ལོག་པ (isolate from X) = not X ; double negations
     if (hasExist && /ལས་ལོག་པ/.test(k)) return null;
     if ((m = k.match(/^(.+?)་?(?:ཡིན་པ་)?ལས་ལོག་པ$/))) { const inner = this.parsePred(m[1].replace(/་མ$/, '་མ་ཡིན').replace(/་?(?<!མ་)$/, ''), prev); return inner && wrap({ k: 'not', p: m[1].endsWith('མ') ? { k: 'not', p: inner.p || inner } : inner }); }
@@ -392,7 +398,7 @@
     if ((m = k.match(/^(?:ཁྱོད་)?ཡིན་པ་(མི་)?སྲིད་པའི་(.+)$/))) { const t = this.parseSubject(m[2], prev); if (t) { const p = { k: 'and', a: { k: 'is', t }, b: m[1] ? { k: 'not', p: { k: 'possible' } } : { k: 'possible' } }; return wrap(p); } }
     if ((m = k.match(/^(?:ཁྱོད་དང་)?(.+?)(?:་གཉིས)?(?:་ཀྱི|་གྱི|་གི|འི|་ཡི)་གཞི་མཐུན$/)) && hasExist) { const o = this.parseSubject(m[1].replace(/^ཁྱོད་དང་/, ''), prev); return o && wrap({ k: 'common', o }); }
     if ((m = k.match(/^(.+?)་(?:གཉིས|གསུམ|བཞི|ལྔ|དྲུག|བདུན|བརྒྱད|དགུ|བཅུ|བཅུ་གཅིག)(?:་པོ)?་གང་རུང$/))) {
-      const c = this.lookup(m[1]); if (c && (this.kids[this.ext(c)] || []).length) return wrap({ k: 'anyOf', items: this.kids[this.ext(c)].slice() });
+      const c = this.lookup(m[0].replace(/(?:་པོ)?་གང་རུང$/, '')) || this.lookup(m[1]); if (c && (this.kids[this.ext(c)] || []).length) return wrap({ k: 'anyOf', items: this.kids[this.ext(c)].slice() });
       const pr = this.pairs[norm(m[1])] || (this.pairs[norm(m[1]) + '་གཉིས']); if (pr) return wrap({ k: 'anyOf', items: pr.slice() });
     }
     if ((m = k.match(/^(.+?)་?(?:དང་)?(.+?)་གང་རུང$/))) { const a = this.lookup(m[1]), b = this.lookup(m[2]); if (a && b) return wrap({ k: 'anyOf', items: [a, b] }); const pr = this.pairs[norm(m[1] + m[2])]; if (pr) return wrap({ k: 'anyOf', items: pr.slice() }); }

@@ -14,7 +14,7 @@ for d in D:
         if d['section']=='refutation' and re.search(r'མ་གྲུབ་ན།\s*$',before): gold,why='འདོད','proof of a reason'
         elif d['section']=='refutation' and re.search(r'འདོད་ན།\s*$',before): gold,why='འདོད','refuting an acceptance'
         elif d['section']=='refutation' and i==0 and re.search(r'པས་ཁྱབ་ཟེར་ན།\s*$',before): gold,why='མ་ཁྱབ',"opponent's false pervasion"
-        if d['section']=='dispelling_objections' and re.match(r'[།\s]*་?ཟེར་ན[།\s]*',after):
+        if re.match(r'[།\s]*་?ཟེར་ན[།\s]*',after):
             rest=re.sub(r'^[།\s]*་?ཟེར་ན[།\s]*','',after)
             for w,a in REPLY:
                 if rest.startswith(w): gold,why=a,"author's reply to an objection"; break
