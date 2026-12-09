@@ -46,20 +46,51 @@ label.neg input{width:20px;height:20px}
 .answers button:hover{background:var(--maroonBg);color:#fff}.answers button:hover small{color:#f2d6d0}
 button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offset:2px}
 .hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.sugg{display:flex;flex-direction:column;margin-top:4px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.sugg:empty{display:none}
+.sugg button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:start;min-height:48px;padding:6px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.sugg button:first-child{border-top:0}.sugg button:hover,.sugg button:focus-visible{background:var(--you)}
+.sugg .bo{font-size:17px;line-height:1.6}.sugg small{color:var(--muted);font-size:13px;text-align:end}
+.picked{border-color:var(--maroon)!important}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
 <body>
 <header><h1><span class="bo">རྩོད་གྲྭ།</span> Debate courtyard</h1></header>
 <main id="chat" aria-live="polite"></main>
-<datalist id="terms"></datalist>
 <script src="engine.js"></script>
 <script>
 {
 const E = window.DebateEngine;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chat = document.getElementById('chat');
-let kb, D, debates = [], byLabel = {};
+let kb, D, debates = [], pool = [];
+const enOf = id => (kb.t[kb.ext(id)].en || '').replace(/^\(msg[^)]*\)\s*/, '');
+// type-to-filter term search: a short list of matches under the box, tap to pick (no long drop-down)
+function picker(inp, onPick) {
+  const box = document.createElement('div'); box.className = 'sugg'; box.setAttribute('role', 'listbox');
+  inp.closest('.row').after(box);
+  inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false;
+  const render = () => {
+    delete inp.dataset.id; inp.classList.remove('picked');
+    const q = inp.value.trim().replace(/[་།\s]+$/, ''), ql = q.toLowerCase();
+    if (!q) { box.innerHTML = ''; return; }
+    const hits = [];
+    for (const x of pool) {
+      let sc = x.bo.startsWith(q) ? (x.bo === q ? 0 : 1) : x.bo.includes(q) ? 3 : x.en.toLowerCase().startsWith(ql) ? 2 : x.en.toLowerCase().includes(ql) ? 4 : -1;
+      if (sc >= 0) hits.push([sc + (x.alias ? 0.5 : 0), x.bo.length, x]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const seen = new Set(), top = [];
+    for (const [, , x] of hits) { const k = kb.ext(x.id); if (seen.has(k)) continue; seen.add(k); top.push(x); if (top.length >= 6) break; }
+    box.innerHTML = top.length ? top.map(x => `<button type="button" data-id="${esc(x.id)}"><span class="bo">${esc(x.bo)}</span><small>${x.en !== x.bo ? esc(x.en) : ""}</small></button>`).join('')
+      : '<p class="hint" style="margin:8px 12px">No match. Try fewer letters, or English.</p>';
+  };
+  inp.addEventListener('input', render);
+  box.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+    inp.value = kb.label(b.dataset.id); inp.dataset.id = b.dataset.id; inp.classList.add('picked'); box.innerHTML = ''; if (onPick) onPick(b.dataset.id); });
+}
+const termOf = inp => inp.dataset.id || (inp.value.trim() && kb.lookup(inp.value.trim().replace(/[་།\s]+$/, '')));
 
 function add(node) { chat.appendChild(node); node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return node; }
 function msg(who, bo, en, extra) {
@@ -95,26 +126,27 @@ function answers() {
 function composer() {
   const d = document.createElement('div'); d.className = 'slot card';
   if (D.awaitCounter) { // the bot asked for a counterexample: one term
-    d.innerHTML = `<div class="row"><input type="text" id="c" list="terms" placeholder="བུམ་པ" aria-label="Counterexample"><button class="go" id="goc">Give it</button></div>
+    d.innerHTML = `<div class="row"><input type="text" id="c" placeholder="བུམ་པ" aria-label="Counterexample"><button class="go" id="goc">Give it</button></div>
       <div class="row"><button class="link" id="back">I accept the pervasion</button></div>`;
     add(d);
     const c = d.querySelector('#c'); c.focus();
-    const send = () => { const id = byLabel[c.value.trim()] || kb.lookup(c.value.split('·')[0]); if (!id) { c.value = ''; c.placeholder = 'Pick a term from the list'; return; }
-      d.remove(); msg('you', kb.label(id) + '།', kb.en(id)); show(D.input(kb.label(id))); };
-    d.querySelector('#goc').onclick = send; c.onkeydown = e => { if (e.key === 'Enter') send(); };
+    const send = id => { id = id || termOf(c); if (!id) { c.placeholder = 'Type a few letters, then tap a match'; return; }
+      d.remove(); msg('you', kb.label(id) + '།', enOf(id)); show(D.input(kb.label(id))); };
+    picker(c, send);
+    d.querySelector('#goc').onclick = () => send(); c.onkeydown = e => { if (e.key === 'Enter') send(); };
     d.querySelector('#back').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept'); show(D.input('འདོད')); };
     return;
   }
-  d.innerHTML = `<div class="row"><input type="text" id="r" list="terms" placeholder="ཁ་དོག" aria-label="Whatever is"><span class="bo">ཡིན་ན་</span></div>
-    <div class="row"><input type="text" id="p" list="terms" placeholder="དམར་པོ" aria-label="is"><label class="neg"><input type="checkbox" id="n"><span class="bo">མ་</span></label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
+  d.innerHTML = `<div class="row"><input type="text" id="r" placeholder="ཁ་དོག" aria-label="Whatever is"><span class="bo">ཡིན་ན་</span></div>
+    <div class="row"><input type="text" id="p" placeholder="དམར་པོ" aria-label="is"><label class="neg"><input type="checkbox" id="n"><span class="bo">མ་</span></label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
     <div class="row"><button class="go" id="go">State it</button><button class="link" id="type">Type a consequence instead</button></div>`;
   add(d);
-  const term = v => byLabel[v.trim()] || kb.lookup(v.split('·')[0]);
+  picker(d.querySelector('#r'), () => d.querySelector('#p').focus()); picker(d.querySelector('#p'));
   d.querySelector('#go').onclick = () => {
-    const r = term(d.querySelector('#r').value), p = term(d.querySelector('#p').value), n = d.querySelector('#n').checked;
-    if (!r || !p) { d.querySelector('.row:last-child').insertAdjacentHTML('afterend', '<p class="hint">Pick both terms from the list.</p>'); return; }
+    const r = termOf(d.querySelector('#r')), p = termOf(d.querySelector('#p')), n = d.querySelector('#n').checked;
+    if (!r || !p) { d.querySelector('.row:last-child').insertAdjacentHTML('afterend', '<p class="hint">Type a few letters in each box and tap a match.</p>'); return; }
     const text = `${kb.label(r)}་ཡིན་ན་${kb.label(p)}་${n ? 'མ་' : ''}ཡིན་པས་ཁྱབ།`;
-    d.remove(); msg('you', text, `Whatever is ${kb.en(r)} is ${n ? 'not ' : ''}${kb.en(p)}.`); show(D.input(text));
+    d.remove(); msg('you', text, `Whatever is ${enOf(r)} is ${n ? 'not ' : ''}${enOf(p)}.`); show(D.input(text));
   };
   d.querySelector('#type').onclick = () => {
     d.innerHTML = `<div class="row"><input type="text" id="t" placeholder="བུམ་པ་ཆོས་ཅན། རྟག་པ་ཡིན་པར་ཐལ། ཡོད་པ་ཡིན་པའི་ཕྱིར།" aria-label="Consequence"><button class="go" id="go2">Send</button></div>
@@ -126,8 +158,9 @@ function composer() {
 }
 Promise.all(['ontology.json', 'debates.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d]) => {
   kb = new E.KB(o); debates = d; D = new E.Debate(kb);
-  const ids = Object.keys(kb.t).filter(id => !kb.t[id].nonexistent);
-  document.getElementById('terms').innerHTML = ids.map(id => { const v = `${kb.t[id].bo} · ${kb.t[id].en}`; byLabel[v] = id; return `<option value="${esc(v)}"></option>`; }).join('');
+  // searchable terms: main terms and their other names; "definition of X" entries are left out
+  pool = Object.keys(kb.t).filter(id => { const x = kb.t[kb.ext(id)]; return !x.nonexistent && !x.defines; })
+    .map(id => ({ id, bo: kb.t[id].bo, en: enOf(id), alias: !!kb.t[id].same }));
   msg('bot', 'ཁྱོད་ཀྱི་འདོད་པ་ཅི།', 'What do you hold? State a pervasion and I will look for a counterexample.');
   next();
 }).catch(err => msg('bot', '', 'Could not load the knowledge base: ' + err.message));
