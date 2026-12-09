@@ -355,6 +355,11 @@
     }
     return { v: UNK };
   };
+  // every counterexample the graph can find (up to max), so the bot can vary them
+  KB.prototype.counterexamples = function (R, P, max) {
+    const out = []; for (const x of this.universe()) { if (this.holds(x, R).v === YES && this.holds(x, P).v === NO) { out.push(x); if (out.length >= (max || 60)) break; } }
+    return out;
+  };
   // Evaluate S ཆོས་ཅན། P ཡིན་པར་ཐལ། R ཡིན་པའི་ཕྱིར།
   const simp = p => { if (!p || typeof p !== 'object') return p; if (p.k === 'not' && p.p && p.p.k === 'not') return simp(p.p.p); if (p.k === 'not') return { k: 'not', p: simp(p.p) }; return p; };
   KB.prototype.evaluate = function (q) {
@@ -662,8 +667,9 @@
       const pv = kb.pervades(x.r, x.p);
       if (pv.v === YES) return [this.say('འདོད། ཁྱབ་པ་ཡོད།', 'Agreed, that pervasion holds.')];
       if (pv.v === UNK) return [this.say('ཐེ་ཚོམ།', "I can't find a counterexample, so I won't contest it.")];
-      this.prev = pv.counter;
-      return [this.posit({ s: pv.counter, p: x.p, r: x.r, fromYou: true }, 'root')];
+      const cx = this.pickCounter(x.r, x.p, pv.counter);
+      this.prev = cx;
+      return [this.posit({ s: cx, p: x.p, r: x.r, fromYou: true }, 'root')];
     }
     if (x.type === 'consequence') {
       if (!x.s || !x.p || !x.r) return [this.say('', unknownMsg(kb, x))];
@@ -684,6 +690,16 @@
     const c = this.clash(side, s, p); if (c) return [c];
     for (const x of this.commit[side]) if (x.perv && JSON.stringify(x.r) === JSON.stringify(p)) { const d = this.clash(side, s, x.p); if (d) return [x, d]; }
     return null;
+  };
+  // a fresh counterexample each time: one not used yet this session, preferring illustrations and everyday subjects
+  Debate.prototype.pickCounter = function (R, P, fallback) {
+    const kb = this.kb, used = this.usedCx = this.usedCx || new Set(), rnd = this.rnd || Math.random;
+    const all = kb.counterexamples(R, P, 400).filter(x => typeof x === 'string');
+    let pool = all.filter(x => !used.has(kb.ext(x))); if (!pool.length) pool = all;
+    const good = pool.filter(x => kb.t[x].kind === 'instance' || kb.t[x].fun); if (good.length && rnd() < 0.8) pool = good;
+    const c = pool.length ? pool[Math.floor(rnd() * pool.length)] : fallback;
+    if (typeof c === 'string') used.add(kb.ext(c));
+    return c;
   };
   Debate.prototype.review = function () { return (this.log || []).slice(); };
   Debate.prototype.answer = function (a) {
@@ -816,7 +832,7 @@
     if (hR.v === UNK || hP.v === UNK) { // vary the line, and after a few, give a hint
       const n = this.unk = (this.unk || 0) + 1;
       if (n >= 4) { // enough guessing: show the answer and end the round
-        const c = kb.pervades(pos.r, pos.p).counter;
+        const c = pos.holds ? null : this.pickCounter(pos.r, pos.p, kb.pervades(pos.r, pos.p).counter);
         if (pos.holds || !c) return end('ཁྱབ་པ་ཡོད། ཚར།', 'None of these could refute me, and my pervasion holds. This round is mine.', 'bot');
         return end('མུ་ནི། ' + J(kb.label(c), 'ཆོས་ཅན།') + ' ' + kb.predBo(pos.r) + '་ཡང་ཡིན། ' + kb.predBo(neg(pos.p)) + '་པའི་ཕྱིར། ཚར།', `You didn't find it. The counterexample was ${kb.en(c)}: it ${kb.predEn(pos.r)} but ${kb.predEn(neg(pos.p))}. This round is mine.`, 'bot');
       }

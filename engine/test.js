@@ -36,4 +36,7 @@ if (last.end !== 'bot') { fails++; console.log('FAIL round should end with a con
 // UNKNOWN passes through: a term with no facts is never guessed
 { const id = kb.addTerm('མིང་མེད་པའི་ཆོས', 'existent'); const j = kb.judge({ s: id, p: { k: 'is', t: 'functioning' }, r: null }, 'འདོད');
   if (j.textbook !== 'UNKNOWN') { fails++; console.log('FAIL unknown guessed', j); } else console.log('ok   an unknown fact is not guessed:', j.textbook); }
+// the bot varies its counterexamples: six restatements of a false pervasion get six different subjects
+{ const D = new E.Debate(kb); const seen = new Set(); for (let i = 0; i < 6; i++) seen.add(D.input('ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།')[0].bo);
+  if (seen.size < 6) { fails++; console.log('FAIL counterexamples repeat', seen.size); } else console.log('ok   six different counterexamples for "whatever is colour is red"'); }
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);
