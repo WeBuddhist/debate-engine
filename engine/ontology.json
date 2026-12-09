@@ -5018,6 +5018,366 @@
 "aliases": [],
 "kind": "instance",
 "self_is": []
+},
+{
+"id": "fun_yak",
+"bo": "དགོན་པའི་གཡག་ནག",
+"en": "the monastery's black yak",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_dog",
+"bo": "ཆོས་རྭའི་ཁྱི",
+"en": "the debate-courtyard dog",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_cat",
+"bo": "དཔེ་མཛོད་ཁང་གི་ཞི་མི",
+"en": "the library cat",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_donkey",
+"bo": "ཕྱུགས་རྫིའི་བོང་བུ",
+"en": "the herder's donkey",
+"parents": [
+"animal"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_gegen",
+"bo": "དགེ་རྒན་རྒད་པོ",
+"en": "the old teacher",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_disciplinarian",
+"bo": "དགེ་བསྐོས",
+"en": "the disciplinarian",
+"parents": [
+"person"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_snore",
+"bo": "མཁན་པོའི་ཁ་ཁྲོལ་སྒྲ",
+"en": "the abbot's snoring",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_conch",
+"bo": "ཆོས་དུང་གི་སྒྲ",
+"en": "the sound of the conch",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_bell",
+"bo": "དྲིལ་བུའི་སྒྲ",
+"en": "the sound of the bell",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_clap",
+"bo": "རྩོད་པའི་ལག་བརྡབ་སྒྲ",
+"en": "the debater's clap",
+"parents": [
+"sound"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_tea_taste",
+"bo": "ཇ་མར་གྱི་རོ",
+"en": "the taste of butter tea",
+"parents": [
+"salty"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_chili",
+"bo": "སི་བན་གྱི་རོ",
+"en": "the taste of chilli",
+"parents": [
+"hot"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_sweet",
+"bo": "ཐུད་ཀྱི་རོ",
+"en": "the taste of thue (cheese cake)",
+"parents": [
+"sweet"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_incense",
+"bo": "སྤོས་ཀྱི་དྲི",
+"en": "the smell of incense",
+"parents": [
+"fragrant"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_socks",
+"bo": "དགེ་ཕྲུག་གི་རྐང་ཤུབས་ཀྱི་དྲི",
+"en": "the smell of a young monk's socks",
+"parents": [
+"foul"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_robe",
+"bo": "ཆོས་གོས་ཀྱི་ཁ་དོག",
+"en": "the colour of the monk's robe",
+"parents": [
+"red"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_snow",
+"bo": "གངས་རིའི་ཁ་དོག",
+"en": "the colour of the snow mountain",
+"parents": [
+"white"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_sky",
+"bo": "ནམ་མཁའི་སྔོན་པོ",
+"en": "the blue of the sky",
+"parents": [
+"blue"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_hat",
+"bo": "པཎ་ཞྭ་སེར་པོའི་ཁ་དོག",
+"en": "the colour of the yellow pandit hat",
+"parents": [
+"yellow"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_crow",
+"bo": "ཕོ་རོག་གི་ཁ་དོག",
+"en": "the colour of a crow",
+"parents": [
+"black"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_momo",
+"bo": "མོག་མོག",
+"en": "a momo",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_phone",
+"bo": "ཁ་པར",
+"en": "a mobile phone",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_cup",
+"bo": "ཇ་ཕོར",
+"en": "a tea cup",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_tsampa",
+"bo": "རྩམ་པ",
+"en": "tsampa",
+"parents": [
+"ext_matter"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_momo_shape",
+"bo": "མོག་མོག་གི་དབྱིབས",
+"en": "the shape of a momo",
+"parents": [
+"round"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_pillar_shape",
+"bo": "འདུ་ཁང་གི་ཀ་བའི་དབྱིབས",
+"en": "the shape of the assembly-hall pillar",
+"parents": [
+"long"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_text_shape",
+"bo": "དཔེ་ཆའི་དབྱིབས",
+"en": "the shape of a pecha",
+"parents": [
+"long"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_sleepy",
+"bo": "དགེ་ཕྲུག་གི་གཉིད་ཀྱི་སེམས",
+"en": "a young monk's sleepy mind",
+"parents": [
+"mind"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_sun_warm",
+"bo": "ཉི་མའི་དྲོད",
+"en": "the warmth of the sun",
+"parents": [
+"heat"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
+},
+{
+"id": "fun_winter",
+"bo": "དགུན་ཁའི་གྲང་ངར",
+"en": "the winter cold",
+"parents": [
+"cold"
+],
+"aliases": [],
+"kind": "instance",
+"fun": true,
+"self_is": []
 }
 ],
 "disjoint": [

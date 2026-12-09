@@ -25,6 +25,7 @@ function opening() {
   if (x < 0.55) { const g = pick(gold); return `${g.s.replace(/་$/, '')}་ཆོས་ཅན། ${g.p.replace(/་$/, '')}་པར་ཐལ། ${g.r.replace(/་$/, '')}་པའི་ཕྱིར།`; }
   return `${kb.label(pick(ids))}་ཡིན་ན་${kb.label(pick(ids))}་${rnd() < 0.3 ? 'མ་' : ''}ཡིན་པས་ཁྱབ།`;
 }
+const debates = require(path.join(__dirname, '../site/debates.json')); const opp = {};
 const fails = {}; let rounds = 0, turnsTot = 0; const ends = { bot: 0, you: 0, open: 0 };
 function fail(kind, log) { (fails[kind] = fails[kind] || []).push(log.join('\n')); }
 let D = null;
@@ -41,6 +42,29 @@ for (let i = 0; i < N; i++) {
       if (m.q && JSON.stringify(m.q.r) === JSON.stringify(m.q.p)) bad = bad || 'proves a thing by itself';
     }
   };
+  if (rnd() < 0.4) { // the opponent starts: it holds a pervasion, a random attacker tries to refute it
+    let out; try { out = D.botOpens(debates, rnd); } catch (e) { fail('throws: ' + e.message, log); continue; }
+    out.forEach(m => log.push('BOT ' + m.bo + ' | ' + m.en)); const pos = D.botHolds;
+    const cx = (() => { if (!pos) return null; const c = kb.pervades(pos.r, pos.p).counter; return typeof c === 'string' ? c : null; })();
+    const skill = rnd();
+    if (!D.botHolds) while (!bad && !D.over) { // a funny consequence to answer
+      if (++turns > MAX) { bad = 'too long'; break; }
+      if (D.newTerm) run(kb.label(pick(ids)));
+      else if (D.awaitCounter) run(rnd() < 0.15 ? 'འདོད' : kb.label(pick(ids)));
+      else if (D.waiting()) run(STYLES[style]());
+      else { bad = 'stuck: nothing to answer and round not over'; break; }
+    }
+    while (!bad && !D.over) {
+      if (++turns > MAX) { bad = 'too long'; break; }
+      if (D.newTerm) { run(kb.label(pick(ids))); continue; }
+      const z = rnd();
+      run(z < 0.1 ? 'འདོད' : z < 0.2 ? 'ཁ་ཕོར་' + Math.floor(rnd() * 5) : cx && z < 0.2 + skill * 0.5 ? kb.label(cx) : kb.label(pick(ids)));
+    }
+    if (bad) { fail(bad, log); continue; }
+    rounds++; turnsTot += turns; ends[D.over] = (ends[D.over] || 0) + 1; opp[D.over] = (opp[D.over] || 0) + 1;
+    if (SHOW && i < SHOW) console.log(log.join('\n') + '\n');
+    D = null; continue;
+  }
   run(opening()); if (bad) { fail(bad, log); continue; }
   if (!D.waiting() && !D.awaitCounter) { rounds++; ends.open++; continue; } // the bot answered a statement; nothing to defend
   while (!bad && !D.over) {
@@ -54,6 +78,7 @@ for (let i = 0; i < N; i++) {
   if (SHOW && i < SHOW) console.log(log.join('\n') + '\n');
 }
 const nf = Object.values(fails).reduce((a, b) => a + b.length, 0);
+console.log(`When the opponent started: it won ${opp.bot || 0}, the person won ${opp.you || 0}.`);
 console.log(`${N} rounds: ${rounds} clean, ${nf} failed. Bot won ${ends.bot}, person won ${ends.you}, statements answered ${ends.open}. Avg ${(turnsTot / Math.max(1, rounds - ends.open)).toFixed(1)} turns per defended round, longest ${globalThis.maxT}.`);
 for (const [k, v] of Object.entries(fails)) { console.log(`\n== ${k}: ${v.length}`); console.log(v.slice(0, 2).join('\n--\n')); }
 process.exitCode = nf ? 1 : 0;

@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offse
 const E = window.DebateEngine;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chat = document.getElementById('chat');
-let kb, D, debates = [], pool = [];
+let kb, D, debates = [], pool = [], allPool = [], arenas = [], arena = null;
 const enOf = id => (kb.t[kb.ext(id)].en || '').replace(/^\(msg[^)]*\)\s*/, '');
 // type-to-filter term search: a short list of matches under the box, tap to pick (no long drop-down)
 function picker(inp, onPick) {
@@ -73,7 +73,7 @@ function picker(inp, onPick) {
   const render = () => {
     delete inp.dataset.id; inp.classList.remove('picked');
     const q = inp.value.trim().replace(/[་།\s]+$/, ''), ql = q.toLowerCase();
-    if (!q) { box.innerHTML = ''; return; }
+    if (!q) { const top = arena ? arena.common : []; box.innerHTML = top.map(x => `<button type="button" data-id="${esc(x.id)}" title="${esc(x.en)}">${esc(x.bo)}</button>`).join(''); return; }
     const hits = [];
     for (const x of pool) {
       let sc = x.bo.startsWith(q) ? (x.bo === q ? 0 : 1) : x.bo.includes(q) ? 3 : x.en.toLowerCase().startsWith(ql) ? 2 : x.en.toLowerCase().includes(ql) ? 4 : -1;
@@ -85,7 +85,9 @@ function picker(inp, onPick) {
     box.innerHTML = top.length ? top.map(x => `<button type="button" data-id="${esc(x.id)}" title="${esc(x.en)}">${esc(x.bo)}</button>`).join('')
       : '<p class="hint">No match. Try fewer letters, or English.</p>';
   };
-  inp.addEventListener('input', render);
+  inp.addEventListener('input', render); inp.addEventListener('focus', render);
+  inp.addEventListener('blur', () => { if (!inp.value.trim()) box.innerHTML = ''; });
+  box.addEventListener('mousedown', e => e.preventDefault()); // keep focus while tapping a pill
   box.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
     inp.value = kb.label(b.dataset.id); inp.dataset.id = b.dataset.id; inp.classList.add('picked'); box.innerHTML = ''; if (onPick) onPick(b.dataset.id); });
 }
@@ -113,8 +115,52 @@ function show(out) {
 // what goes under the last turn: answer buttons while a consequence is open, otherwise the composer
 function next() {
   chat.querySelectorAll('.slot').forEach(n => n.remove());
-  if (D.waiting()) answers(); else composer();
+  if (!arena) arenaPicker(); else if (D.newTerm) kindBox(); else if (D.waiting()) answers(); else if (D.botHolds && !D.over) attackBox(); else composer();
 }
+// pick a section of the book first: it limits the terms and the opponent's positions
+function arenaPicker() {
+  const d = document.createElement('div'); d.className = 'slot sugg';
+  d.innerHTML = arenas.map((a, i) => `<button type="button" data-i="${i}">${esc(a.title)}</button>`).join('') + `<button type="button" data-i="all">ཡོངས་རྫོགས།</button>`;
+  d.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; d.remove(); setArena(b.dataset.i === 'all' ? null : arenas[+b.dataset.i]); };
+  add(d);
+}
+function setArena(a) {
+  arena = a || { all: true, title: 'ཡོངས་རྫོགས།', common: [] };
+  pool = a ? allPool.filter(x => a.vocab.has(kb.ext(x.id))) : allPool;
+  D = new E.Debate(kb);
+  msg('you', arena.title, a ? '' : 'All sections');
+  msg('bot', 'ཁྱོད་ཀྱི་འདོད་པ་ཅི།', 'State a pervasion and I will look for a counterexample, or let me start.');
+  next();
+}
+function opponentStarts() { msg('you', 'ཁྱེད་རང་ནས་འགོ་ཚུགས།', 'You start'); show(D.botOpens(debates, Math.random, arena.all ? null : arena)); }
+function links(d) {
+  d.insertAdjacentHTML('beforeend', `<div class="row"><button class="link" id="opp">Let the opponent start</button><button class="link" id="sec">Change section</button></div>`);
+  d.querySelector('#opp').onclick = () => { d.remove(); opponentStarts(); };
+  d.querySelector('#sec').onclick = () => { d.remove(); arena = null; next(); };
+}
+// a new example: say what kind of thing it is (a class from the list)
+function kindBox() {
+  const d = document.createElement('div'); d.className = 'slot card';
+  d.innerHTML = `<div class="row"><input type="text" id="k" placeholder="སྣོད" aria-label="Its kind"><span class="bo">ཡིན།</span></div>`;
+  add(d);
+  const c = d.querySelector('#k');
+  picker(c, id => { d.remove(); msg('you', J(kb.label(id), 'ཡིན།'), enOf(id)); show(D.input(kb.label(id))); });
+  c.focus();
+}
+// the opponent holds a pervasion: you name a counterexample
+function attackBox() {
+  const d = document.createElement('div'); d.className = 'slot card';
+  d.innerHTML = `<div class="row"><input type="text" id="s" placeholder="བུམ་པ" aria-label="Counterexample"><span class="bo">ཆོས་ཅན།</span><button class="go" id="gos">Send</button></div>
+    <div class="row"><button class="link" id="acc">I accept your pervasion</button></div>`;
+  add(d);
+  const c = d.querySelector('#s');
+  const send = id => { id = id || termOf(c); const txt = id ? kb.label(id) : c.value.trim(); if (!txt) return;
+    d.remove(); msg('you', J(txt, 'ཆོས་ཅན།'), id ? enOf(id) : ''); show(D.input(txt)); };
+  picker(c, send);
+  d.querySelector('#gos').onclick = () => send(); c.onkeydown = e => { if (e.key === 'Enter') send(); };
+  d.querySelector('#acc').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept your pervasion'); show(D.input('འདོད')); };
+}
+const J = (a, b) => /[།་]$/.test(a) ? a + b : a + '་' + b;
 function answers() {
   const d = document.createElement('div'); d.className = 'slot answers';
   d.innerHTML = [['འདོད', 'I accept'], ['རྟགས་མ་གྲུབ', 'Reason not established'], ['མ་ཁྱབ', 'No pervasion']]
@@ -129,8 +175,8 @@ function composer() {
       <div class="row"><button class="link" id="back">I accept the pervasion</button></div>`;
     add(d);
     const c = d.querySelector('#c'); c.focus();
-    const send = id => { id = id || termOf(c); if (!id) { c.placeholder = 'Type a few letters, then tap a match'; return; }
-      d.remove(); msg('you', kb.label(id) + '།', enOf(id)); show(D.input(kb.label(id))); };
+    const send = id => { id = id || termOf(c); const txt = id ? kb.label(id) : c.value.trim(); if (!txt) return;
+      d.remove(); msg('you', txt.replace(/[་།]$/, '') + '།', id ? enOf(id) : ''); show(D.input(txt)); };
     picker(c, send);
     d.querySelector('#goc').onclick = () => send(); c.onkeydown = e => { if (e.key === 'Enter') send(); };
     d.querySelector('#back').onclick = () => { d.remove(); msg('you', 'འདོད།', 'I accept'); show(D.input('འདོད')); };
@@ -139,7 +185,7 @@ function composer() {
   d.innerHTML = `<div class="row"><input type="text" id="r" placeholder="ཁ་དོག" aria-label="Whatever is"><span class="bo">ཡིན་ན་</span></div>
     <div class="row"><input type="text" id="p" placeholder="དམར་པོ" aria-label="is"><label class="neg"><input type="checkbox" id="n"><span class="bo">མ་</span></label><span class="bo">ཡིན་པས་ཁྱབ།</span></div>
     <div class="row"><button class="go" id="go">State it</button><button class="link" id="type">Type a consequence instead</button></div>`;
-  add(d);
+  add(d); links(d);
   picker(d.querySelector('#r'), () => d.querySelector('#p').focus()); picker(d.querySelector('#p'));
   d.querySelector('#go').onclick = () => {
     const r = termOf(d.querySelector('#r')), p = termOf(d.querySelector('#p')), n = d.querySelector('#n').checked;
@@ -158,9 +204,18 @@ function composer() {
 Promise.all(['ontology.json', 'debates.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d]) => {
   kb = new E.KB(o); debates = d; D = new E.Debate(kb);
   // searchable terms: main terms and their other names; "definition of X" entries are left out
-  pool = Object.keys(kb.t).filter(id => { const x = kb.t[kb.ext(id)]; return !x.nonexistent && !x.defines; })
+  allPool = pool = Object.keys(kb.t).filter(id => { const x = kb.t[kb.ext(id)]; return !x.nonexistent && !x.defines; })
     .map(id => ({ id, bo: kb.t[id].bo, en: enOf(id), alias: !!kb.t[id].same }));
-  msg('bot', 'ཁྱོད་ཀྱི་འདོད་པ་ཅི།', 'What do you hold? State a pervasion and I will look for a counterexample.');
+  // arenas: the EPUB's 20 sections; a section's terms are those its debates use
+  const byTopic = {};
+  for (const x of d) if (/^t\d/.test(x.topic_id)) (byTopic[x.topic_id] = byTopic[x.topic_id] || { topic: x.topic_id, title: x.topic.replace(/\s*།\s*$/, '').trim(), text: '' }).text += x.text;
+  arenas = Object.values(byTopic).sort((a, b) => a.topic.localeCompare(b.topic)).map(a => {
+    const cnt = {}; for (const x of allPool) { if (x.bo.length < 2) continue; const n = a.text.split(x.bo).length - 1; if (n) { const k = kb.ext(x.id); cnt[k] = (cnt[k] || 0) + n; } }
+    const vocab = new Set(Object.keys(cnt));
+    const common = Object.entries(cnt).sort((p, q) => q[1] - p[1]).slice(0, 12).map(([k]) => allPool.find(x => x.id === k)).filter(Boolean);
+    return { topic: a.topic, title: a.title, vocab, common };
+  });
+  msg('bot', 'ཚན་པ་གང་ལ་རྩོད།', 'Which section of the book shall we debate?');
   next();
 }).catch(err => msg('bot', '', 'Could not load the knowledge base: ' + err.message));
 }
