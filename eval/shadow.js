@@ -107,13 +107,18 @@ for (const layers of [['base', 'epub'], ['base', 'rgd']]) {
   const w = n.why('manjushri_color', 'red'); log(`Example, why the colour of White Mañjuśrī is not red: ${n.leaves(w).map(x => x.fact + ' (' + x.source + ')').join(', ')} by rules ${[...new Set(JSON.stringify(w).match(/"rule":"[^"]+"/g).map(x => x.slice(8, -1)))].join(', ')}`); }
 
 // ---------- 5. preview of B2: what each closed-world default carries, and a strict tenet frame ----------
-log(`\nB2 preview: the gold scores with one closed-world default switched off (core.js; the defaults are on above).`);
+log(`\nB2 preview: the gold scores with closed-world defaults switched off, or the A-thesis answer policy on (core.js; above, the defaults are on and the policy off).`);
 const used = {}; for (const [name, file, layers] of BOOKS) { const n = new C.KB(F, { layers }); score(n, require('./' + file)); for (const [k, v] of Object.entries(n.used)) used[k] = (used[k] || 0) + v; }
 log(`With every default on, the gold runs used CW-accept ${used['CW-accept'] || 0} times, CW-distinct ${used['CW-distinct'] || 0}, CW-four ${used['CW-four'] || 0}.`);
-for (const off of [['CW-accept'], ['CW-distinct'], ['CW-four'], ['CW-accept', 'CW-distinct', 'CW-four']]) {
-  const parts = BOOKS.map(([name, file, layers]) => { const r = score(new C.KB(F, { layers, rules: Object.fromEntries(off.map(k => [k, false])) }), require('./' + file)), b0 = base[name];
+const VARIANTS = [{ 'CW-accept': false }, { 'CW-distinct': false }, { 'CW-four': false }, { 'CW-accept': false, 'CW-distinct': false, 'CW-four': false },
+  { 'CW-accept': false, 'A-thesis': true }];
+for (const v of VARIANTS) {
+  const tot = { ok: 0, unk: 0, wrong: 0, noted: 0 }, b = { ok: 0, unk: 0, wrong: 0, noted: 0 };
+  const parts = BOOKS.map(([name, file, layers]) => { const r = score(new C.KB(F, { layers, rules: v }), require('./' + file)), b0 = base[name];
+    for (const k in tot) { tot[k] += r[k]; b[k] += b0[k]; }
     return `${name} ${b0.ok}→${r.ok} correct, ${b0.unk}→${r.unk} unknown, ${b0.wrong}→${r.wrong} wrong`; });
-  log(`  ${off.join(' + ')} off: ${parts.join('; ')}`);
+  const name = Object.entries(v).map(([k, on]) => k + (on ? ' on' : ' off')).join(' + ');
+  log(`  ${name}: ${parts.join('; ')}. All books: correct ${b.ok}→${tot.ok}, unknown ${b.unk}→${tot.unk}, wrong ${b.wrong}→${tot.wrong}, noted ${b.noted}→${tot.noted}`);
 }
 { const n = new C.KB(F, { frame: 'sautrantika.reasoning' }), all = new C.KB(F);
   const dropped = all.view.filter(f => !n.view.includes(f)).map(f => f.id + ' ' + f.kind + ' (' + f.prov.frame + ')');

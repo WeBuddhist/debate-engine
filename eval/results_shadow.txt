@@ -1,5 +1,5 @@
-Shadow run, 2026-12-10: engine.js (ontology.json) against core.js (facts.json, schema facts/0.2: 1065 facts, 5 override records, 15 rules)
-Build time (median of 5): engine.js 4 ms, core.js 30 ms (the closure runs up front)
+Shadow run, 2026-12-10: engine.js (ontology.json) against core.js (facts.json, schema facts/0.2: 1065 facts, 5 override records, 16 rules)
+Build time (median of 5): engine.js 3 ms, core.js 25 ms (the closure runs up front)
 [base] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
 [base+epub] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
 [base+se] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
@@ -15,12 +15,13 @@ Self-play, 3000 seeded rounds with every line printed: the 15262 lines are ident
 Derivations: 4732 derived tuples (L-step 250, A-leaf 145, L-refl 362, L-trans 1673, L-cause 11, L-cause-trans 4, CW-exist 358, R-inst 788, R-class 1111, R-cat 29, R-exist 1); every leaf is a fact of the view.
 Example, why the colour of White Mañjuśrī is not red: f0304 (base:t01_t02_seed.py), f1007 (base:t01_t02_seed.py) by rules L-excl, R-inst, CW-exist, L-refl
 
-B2 preview: the gold scores with one closed-world default switched off (core.js; the defaults are on above).
+B2 preview: the gold scores with closed-world defaults switched off, or the A-thesis answer policy on (core.js; above, the defaults are on and the policy off).
 With every default on, the gold runs used CW-accept 230 times, CW-distinct 31944, CW-four 35.
-  CW-accept off: EPUB 162→112 correct, 41→91 unknown, 1→1 wrong; Se 158→114 correct, 39→84 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong
-  CW-distinct off: EPUB 162→161 correct, 41→42 unknown, 1→1 wrong; Se 158→157 correct, 39→40 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong
-  CW-four off: EPUB 162→162 correct, 41→41 unknown, 1→1 wrong; Se 158→158 correct, 39→39 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong
-  CW-accept + CW-distinct + CW-four off: EPUB 162→111 correct, 41→92 unknown, 1→1 wrong; Se 158→113 correct, 39→85 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong
+  CW-accept off: EPUB 162→112 correct, 41→91 unknown, 1→1 wrong; Se 158→114 correct, 39→84 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong. All books: correct 382→268, unknown 102→217, wrong 5→4, noted 19→19
+  CW-distinct off: EPUB 162→161 correct, 41→42 unknown, 1→1 wrong; Se 158→157 correct, 39→40 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong. All books: correct 382→380, unknown 102→104, wrong 5→5, noted 19→19
+  CW-four off: EPUB 162→162 correct, 41→41 unknown, 1→1 wrong; Se 158→158 correct, 39→39 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong. All books: correct 382→382, unknown 102→102, wrong 5→5, noted 19→19
+  CW-accept off + CW-distinct off + CW-four off: EPUB 162→111 correct, 41→92 unknown, 1→1 wrong; Se 158→113 correct, 39→85 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong. All books: correct 382→266, unknown 102→219, wrong 5→4, noted 19→19
+  CW-accept off + A-thesis on: EPUB 162→167 correct, 41→36 unknown, 1→1 wrong; Se 158→164 correct, 39→37 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong. All books: correct 382→393, unknown 102→95, wrong 5→5, noted 19→15
 Strict frame sautrantika.reasoning: the view drops 12 facts tagged with another frame (f0564 pervasion (madhyamaka), f0565 quality (madhyamaka), f0566 pervasion (madhyamaka), f0567 quality (madhyamaka), f0568 mutually_inclusive (madhyamaka), f0633 pervasion (madhyamaka), ...); EPUB gold then: correct 162, unknown 41, wrong 1, noted 4 (of 208 parsed, 449 gold)
 
 0 differences.

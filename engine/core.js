@@ -10,7 +10,8 @@
 //     traces back to fact ids and their sources (`why`, `trace`). A rule marked `mode: 'query'` is run on demand instead.
 //  4. Three values. TRUE when derived, FALSE when its strong negation is derived, otherwise UNKNOWN. The closed-world
 //     assumptions engine.js makes are named defaults (CW-*): on by default so both cores agree, each one switchable with
-//     {rules: {'CW-accept': false}}. `used` counts how often each one decided something.
+//     {rules: {'CW-accept': false}}. `used` counts how often each one decided something. A policy marked `off` in the rules
+//     (A-thesis) stays off unless a run switches it on.
 // The parser, the wording, the doctrine still written as code (rules.py DOCTRINE) and the Debate class come from engine.js
 // unchanged. They read the knowledge only through the methods this file replaces.
 (function (root) {
@@ -166,7 +167,7 @@
     this.F = F; this.layers = (opts.layers || ['base', 'epub']).slice(); this.frame = opts.frame || null;
     this.ctx = { frame: this.frame, layers: this.layers.slice() };
     this.info = {}; for (const r of F.rules) this.info[r.id] = r; for (const r of F.doctrine || []) this.info[r.id] = Object.assign({ kind: 'doctrine' }, r);
-    this.on = {}; for (const id in this.info) this.on[id] = !(opts.rules && opts.rules[id] === false);
+    this.on = {}; for (const id in this.info) this.on[id] = opts.rules && id in opts.rules ? opts.rules[id] !== false : !this.info[id].off;
     for (const id in opts.rules || {}) if (!this.info[id]) throw new Error('no rule named ' + id);
     this.used = {}; this.notes = []; this.overrides = [];
     this.t = {}; this.idx = {}; this.kids = {}; this.disj = {}; this.rel = { cause: [], harm: [] }; this.pairs = {};
@@ -390,6 +391,7 @@
     if (perv.v === UNK && reason.v === YES && thesis.v === YES && this.on['CW-accept']) { this.use('CW-accept'); perv = hide({ v: YES, closedWorld: true }, 'rule', 'CW-accept'); }
     const A = E.ANS; let answer;
     if (reason.v === NO) answer = A.NOT_EST;
+    else if (thesis.v === YES && perv.v !== YES && this.on['A-thesis']) { this.use('A-thesis'); answer = A.ACCEPT; } // policy, off by default
     else if (perv.v === NO) answer = A.NO_PERV;
     else if (reason.v === YES && perv.v === YES) answer = A.ACCEPT;
     else answer = A.UNKNOWN;

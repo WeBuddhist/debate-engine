@@ -62,9 +62,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #d99a3b;outline-offse
 <header><h1><span class="bo">རྩོད་གྲྭ།</span> Debate courtyard</h1></header>
 <main id="chat" aria-live="polite"></main>
 <script src="engine.js"></script>
+<script src="core.js"></script>
 <script>
 {
-const E = window.DebateEngine;
+const E = window.DebateCore; // the fact-based core (engine/core.js) with the parser, wording and debate logic of engine.js
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chat = document.getElementById('chat');
 let kb, D, debates = [], pool = [], allPool = [], arenas = [], arena = null;
@@ -244,7 +245,7 @@ function composer() {
   }
   build(d, 'perv'); links(d);
 }
-Promise.all(['ontology.json', 'debates.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d]) => {
+Promise.all(['facts.json', 'debates.json'].map(f => fetch(f).then(r => r.json()))).then(([o, d]) => {
   kb = new E.KB(o); debates = d; D = new E.Debate(kb);
   // searchable terms: main terms and their other names; "definition of X" entries are left out
   allPool = pool = Object.keys(kb.t).filter(id => { const x = kb.t[kb.ext(id)]; return !x.nonexistent && !x.defines; })

@@ -67,9 +67,9 @@ if len(sys.argv)>2:
 json.dump({'terms':out,'disjoint':disjoint,'relations':relations,'pairs':pairs,'overlays':overlays},open(sys.argv[1],'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(terms),'terms,',len(relations),'relations,',len(disjoint),'divisions,',len(pairs),'pair abbreviations')
 # Typed export (docs/architecture-review.md, Stage A): the same knowledge, one record per fact, each with its own frame,
-# layer, source and status. It is written next to ontology.json as facts.json (generated, not committed; FACTS=0 skips it).
-# engine/core.js (the fact-based core, in shadow next to engine.js) reads it. A failure here never stops the build:
-# ontology.json is already written.
+# layer, source and status. It is written next to ontology.json as facts.json (generated and committed, because the courtyard
+# loads it; FACTS=0 skips it). engine/core.js, the fact-based core the courtyard runs on, reads it. A failure here never
+# stops the build: ontology.json is already written.
 if os.environ.get('FACTS','1')!='0':
     try:
         sys.path.insert(0,here); import export_facts
