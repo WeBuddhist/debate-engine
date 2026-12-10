@@ -65,7 +65,7 @@ RULES = [
   'en':'When the reason is not refuted and the thesis is known to be true, the answer is འདོད; the pervasion stays unknown unless a text states it.',
   'source':'the answer policy judge() already uses (ANSWER_POLICY.prefer_accept_when_conclusion_true); [VERIFY] the convention (Perdue 2014, ch. 23)',
   'note':'With CW-accept off, this is the B2 option measured in eval/results_shadow.txt.'},
- {'id':'CW-four', 'kind':'default', 'where':'compare',
+ {'id':'CW-four', 'kind':'default', 'where':'compare', 'off': True,
   'en':'Two classes with one known common member and no pervasion either way are four possibilities, without checking the other corners.',
   'source':'engine.js KB.compare', 'note':'Off, the core answers four possibilities only when it finds all three corners.'},
 ]

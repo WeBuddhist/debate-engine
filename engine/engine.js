@@ -226,8 +226,10 @@
     if (A[eb]) return { kind: 'three', wider: b };
     if (B[ea]) return { kind: 'three', wider: a };
     const both = this.members(ea).filter(x => this.closure(x)[eb]);
-    if (both.length) return { kind: 'four', witness: both[0] };
-    return { kind: UNK };
+    if (!both.length) return { kind: UNK };
+    // four possibilities only when all three corners are found: both, a but not b, b but not a
+    const aNotB = this.members(ea).find(x => this.isTerm(x, eb).v === NO), bNotA = this.members(eb).find(x => this.isTerm(x, ea).v === NO);
+    return aNotB && bNotA ? { kind: 'four', witness: both[0], aNotB, bNotA } : { kind: UNK };
   };
 
   // ---------- "of" relations: S is X's cause / effect / particular / generality / definition ... ----------
@@ -510,7 +512,7 @@
   };
   // parse one line of input
   KB.prototype.parse = function (text, prev) {
-    const t = (text || '').trim();
+    const t = (text || '').trim().replace(/དང་།\s*/g, 'དང་');
     if (/^(འདོད|accept|yes|i accept)\b|^འདོད/i.test(t)) return { type: 'answer', answer: ANS.ACCEPT };
     if (/^(རྟགས་?མ་གྲུབ|མ་གྲུབ|reason (is )?not established|not established)/i.test(t)) return { type: 'answer', answer: ANS.NOT_EST };
     if (/^(མ་ཁྱབ|ཁྱབ་པ་མ་བྱུང|no pervasion|not pervaded|doesn'?t pervade)/i.test(t)) return { type: 'answer', answer: ANS.NO_PERV };

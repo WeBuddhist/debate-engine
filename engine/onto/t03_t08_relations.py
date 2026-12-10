@@ -47,4 +47,4 @@ DISJOINT=[['crow','owl'],['heat','cold'],['copperpot','goldpot','claypot'],['mol
 PAIRS={'ཀ་བུམ':['pillar','pot'],'མེ་དུ':['fire','smoke_obj'],'རྟག་དངོས':['permanent','functioning'],'རྟག་མི་རྟག':['permanent','functioning~མི་རྟག་པ'],
  'བྱས་མི་རྟག':['functioning~བྱས་པ','functioning~མི་རྟག་པ'],'མེ་ཆུ':['fire','water'],'ལོ་དང་ཟླ་བ':['year','month'],'ཤར་ནུབ་ཀྱི་ནམ་མཁའ':['east_space','west_space'],
  'བྱ་རོག་དང་འུག་པ':['crow','owl'],'ཀ་བ་དང་བུམ་པ':['pillar','pot'],'གསེར་བུམ་དང་ཟངས་བུམ':['goldpot','copperpot'],'བུ་རམ་གྱི་ཁ་དོག་དང་བུ་རམ་གྱི་དྲི':['molasses_color','molasses_smell'],
- 'བ་ལང་ནག་སྒུར':['ox_white','ox_black'],'བ་ལང་དཀར་ཟལ་དང་བ་གླང་ནག་སྒུར':['ox_white','ox_black'],'གནོད་བྱེད་ཚ་རེག་དང་གནོད་བྱ་གྲང་རེག':['heat','cold']}
+ 'བ་ལང་དཀར་ཟལ་དང་བ་ལང་ནག་སྒུར':['ox_white','ox_black'],'བ་ལང་དཀར་ཟལ་དང་བ་གླང་ནག་སྒུར':['ox_white','ox_black'],'གནོད་བྱེད་ཚ་རེག་དང་གནོད་བྱ་གྲང་རེག':['heat','cold']}

@@ -6501,10 +6501,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0587"
-]
+"status": "draft"
 }
 },
 {
@@ -6778,11 +6775,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0588",
-"p0791"
-]
+"status": "draft"
 }
 },
 {
@@ -6912,10 +6905,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0589"
-]
+"status": "draft"
 }
 },
 {
@@ -6981,12 +6971,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0527",
-"p0529",
-"p0563"
-]
+"status": "draft"
 }
 },
 {
@@ -7132,10 +7117,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0590"
-]
+"status": "draft"
 }
 },
 {
@@ -7217,10 +7199,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0604"
-]
+"status": "draft"
 }
 },
 {
@@ -7318,10 +7297,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0527"
-]
+"status": "draft"
 }
 },
 {
@@ -7423,10 +7399,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0529"
-]
+"status": "draft"
 }
 },
 {
@@ -7544,10 +7517,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0563"
-]
+"status": "draft"
 }
 },
 {
@@ -8119,11 +8089,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0534",
-"p0542"
-]
+"status": "draft"
 }
 },
 {
@@ -8189,10 +8155,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0534"
-]
+"status": "draft"
 }
 },
 {
@@ -9968,10 +9931,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0562"
-]
+"status": "draft"
 }
 },
 {
@@ -10739,10 +10699,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0592"
-]
+"status": "draft"
 }
 },
 {
@@ -10824,10 +10781,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0600"
-]
+"status": "draft"
 }
 },
 {
@@ -10945,10 +10899,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t01_t02_seed.py",
-"status": "draft",
-"passages": [
-"p0594"
-]
+"status": "draft"
 }
 },
 {
@@ -12165,10 +12116,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p0951"
-]
+"status": "draft"
 }
 },
 {
@@ -12714,10 +12662,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p1038"
-]
+"status": "draft"
 }
 },
 {
@@ -13042,10 +12987,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p1038"
-]
+"status": "draft"
 }
 },
 {
@@ -13145,10 +13087,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p1038"
-]
+"status": "draft"
 }
 },
 {
@@ -13330,10 +13269,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p1077"
-]
+"status": "draft"
 }
 },
 {
@@ -13738,10 +13674,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t03_t08_relations.py",
-"status": "draft",
-"passages": [
-"p1077"
-]
+"status": "draft"
 }
 },
 {
@@ -14222,11 +14155,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1107",
-"p1126"
-]
+"status": "draft"
 }
 },
 {
@@ -14307,11 +14236,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1107",
-"p1126"
-]
+"status": "draft"
 }
 },
 {
@@ -14392,10 +14317,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1107"
-]
+"status": "draft"
 }
 },
 {
@@ -14475,11 +14397,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1166",
-"p1176"
-]
+"status": "draft"
 }
 },
 {
@@ -14545,11 +14463,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1166",
-"p1167"
-]
+"status": "draft"
 }
 },
 {
@@ -14667,10 +14581,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1166"
-]
+"status": "draft"
 }
 },
 {
@@ -15076,10 +14987,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1240"
-]
+"status": "draft"
 }
 },
 {
@@ -15129,10 +15037,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1240"
-]
+"status": "draft"
 }
 },
 {
@@ -15214,10 +15119,7 @@
 "frame_status": "assumed",
 "layer": "base",
 "source": "t09_t13_middle.py",
-"status": "draft",
-"passages": [
-"p1240"
-]
+"status": "draft"
 }
 },
 {
@@ -16208,10 +16110,7 @@
 "frame_status": "VERIFY",
 "layer": "base",
 "source": "t14_t20_great.py",
-"status": "draft",
-"passages": [
-"p1707"
-]
+"status": "draft"
 }
 },
 {
@@ -24156,7 +24055,7 @@
 "source": "t03_t08_relations.py"
 },
 {
-"label": "བ་ལང་ནག་སྒུར",
+"label": "བ་ལང་དཀར་ཟལ་དང་བ་ལང་ནག་སྒུར",
 "members": [
 "ox_white",
 "ox_black"
@@ -24361,6 +24260,7 @@
 "id": "CW-four",
 "kind": "default",
 "where": "compare",
+"off": true,
 "en": "Two classes with one known common member and no pervasion either way are four possibilities, without checking the other corners.",
 "source": "engine.js KB.compare",
 "note": "Off, the core answers four possibilities only when it finds all three corners."
