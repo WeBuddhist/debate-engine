@@ -53,9 +53,11 @@ for k,v in pairs.items():
 # cite the paragraph where each definition is stated, on the definiendum's provenance (prov.passages): an own-system
 # paragraph that holds the definition's wording and names it as the definiendum's definition (X་ཀྱི་མཚན་ཉིད, X་ལ་མཚན་ཉིད).
 # (This used to write to the source dicts in `ids`, not to the copies in `out`, so no citation reached ontology.json.)
+# The paragraphs file defaults to data/paragraphs.jsonl, so a build run without the second argument keeps the citations.
 cites={}
-if len(sys.argv)>2:
-    paras=[json.loads(l) for l in open(sys.argv[2],encoding='utf-8')]
+pfile=sys.argv[2] if len(sys.argv)>2 else os.path.join(here,'..','data','paragraphs.jsonl')
+if os.path.exists(pfile):
+    paras=[json.loads(l) for l in open(pfile,encoding='utf-8')]
     own=[p for p in paras if p.get('section')=='own_system']
     byid={x['id']:x for x in out}
     for t in out:
