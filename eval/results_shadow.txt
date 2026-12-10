@@ -1,0 +1,26 @@
+Shadow run, 2026-12-10: engine.js (ontology.json) against core.js (facts.json, schema facts/0.2: 1065 facts, 5 override records, 15 rules)
+Build time (median of 5): engine.js 4 ms, core.js 30 ms (the closure runs up front)
+[base] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
+[base+epub] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
+[base+se] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
+[base+rgd] knowledge: 269783 checks (term table, indexes, 667 trees and qualities with their chains, 241454 "s is T", 1500 comparisons, causes)
+EPUB gold (base+epub): engine.js correct 162, unknown 41, wrong 1, noted 4 (of 208 parsed, 449 gold); core.js correct 162, unknown 41, wrong 1, noted 4 (of 208 parsed, 449 gold)
+Se gold (base+se): engine.js correct 158, unknown 39, wrong 4, noted 12 (of 213 parsed, 847 gold); core.js correct 158, unknown 39, wrong 4, noted 12 (of 213 parsed, 847 gold)
+Yongzin gold (base+epub): engine.js correct 58, unknown 21, wrong 0, noted 3 (of 82 parsed, 435 gold); core.js correct 58, unknown 21, wrong 0, noted 3 (of 82 parsed, 435 gold)
+rgd gold (base+rgd): engine.js correct 4, unknown 1, wrong 0, noted 0 (of 5 parsed, 66 gold); core.js correct 4, unknown 1, wrong 0, noted 0 (of 5 parsed, 66 gold)
+Commentary pervasions (base+epub): 88 of 88 parsed give the same answer and counterexample
+Commentary pervasions (base+rgd): 88 of 88 parsed give the same answer and counterexample
+engine/test.js on core.js: all passed
+Self-play, 3000 seeded rounds with every line printed: the 15262 lines are identical. 3000 rounds: 3000 clean, 0 failed. Bot won 982, person won 474, statements answered 1544. Avg 3.3 turns per defended round, longest 10.
+Derivations: 4732 derived tuples (L-step 250, A-leaf 145, L-refl 362, L-trans 1673, L-cause 11, L-cause-trans 4, CW-exist 358, R-inst 788, R-class 1111, R-cat 29, R-exist 1); every leaf is a fact of the view.
+Example, why the colour of White Mañjuśrī is not red: f0304 (base:t01_t02_seed.py), f1007 (base:t01_t02_seed.py) by rules L-excl, R-inst, CW-exist, L-refl
+
+B2 preview: the gold scores with one closed-world default switched off (core.js; the defaults are on above).
+With every default on, the gold runs used CW-accept 230 times, CW-distinct 31944, CW-four 35.
+  CW-accept off: EPUB 162→112 correct, 41→91 unknown, 1→1 wrong; Se 158→114 correct, 39→84 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong
+  CW-distinct off: EPUB 162→161 correct, 41→42 unknown, 1→1 wrong; Se 158→157 correct, 39→40 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong
+  CW-four off: EPUB 162→162 correct, 41→41 unknown, 1→1 wrong; Se 158→158 correct, 39→39 unknown, 4→4 wrong; Yongzin 58→58 correct, 21→21 unknown, 0→0 wrong; rgd 4→4 correct, 1→1 unknown, 0→0 wrong
+  CW-accept + CW-distinct + CW-four off: EPUB 162→111 correct, 41→92 unknown, 1→1 wrong; Se 158→113 correct, 39→85 unknown, 4→3 wrong; Yongzin 58→39 correct, 21→40 unknown, 0→0 wrong; rgd 4→3 correct, 1→2 unknown, 0→0 wrong
+Strict frame sautrantika.reasoning: the view drops 12 facts tagged with another frame (f0564 pervasion (madhyamaka), f0565 quality (madhyamaka), f0566 pervasion (madhyamaka), f0567 quality (madhyamaka), f0568 mutually_inclusive (madhyamaka), f0633 pervasion (madhyamaka), ...); EPUB gold then: correct 162, unknown 41, wrong 1, noted 4 (of 208 parsed, 449 gold)
+
+0 differences.

@@ -68,7 +68,8 @@ json.dump({'terms':out,'disjoint':disjoint,'relations':relations,'pairs':pairs,'
 print(len(terms),'terms,',len(relations),'relations,',len(disjoint),'divisions,',len(pairs),'pair abbreviations')
 # Typed export (docs/architecture-review.md, Stage A): the same knowledge, one record per fact, each with its own frame,
 # layer, source and status. It is written next to ontology.json as facts.json (generated, not committed; FACTS=0 skips it).
-# The engine does not read it yet. A failure here never stops the build: ontology.json is already written.
+# engine/core.js (the fact-based core, in shadow next to engine.js) reads it. A failure here never stops the build:
+# ontology.json is already written.
 if os.environ.get('FACTS','1')!='0':
     try:
         sys.path.insert(0,here); import export_facts

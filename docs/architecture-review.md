@@ -14,7 +14,9 @@ The five recommendations, in order:
 4. **Treat a debater's commitments as one more perspective.** A textbook, a tenet system and "what this defender has accepted" are all sets of facts. A Prāsaṅgika consequence is then a consequence evaluated only against the opponent's set. No separate machinery is needed.
 5. **Encode arguments as data:** root-text reasonings with their three modes, and the textbooks' debates as branching graphs that say who holds each statement. The repository already holds 806 debates with typed moves; today they are used only as test labels.
 
-Stage A items A1 to A4, and the definition-citation fix from A5, are now on main. Every test, score and self-play result is unchanged, and `engine/engine.js` and `site/index.html` were not touched (appendix).
+Stage A items A1 to A4, and the definition-citation fix from A5, are now on main. Every test, score and self-play result is unchanged, and `engine/engine.js` and `site/index.html` were not touched (appendix A).
+
+B1, the fact-based core, is built (`engine/core.js`) and runs in shadow next to `engine.js`. It reads only the typed facts and rules as data, and it gives the same answers: 0 differences in about 1.08 million checks, on every gold set, and on 3,000 seeded self-play rounds compared line by line. Its switchable defaults also measure what B2 would change (appendix C).
 
 ---
 
@@ -473,8 +475,8 @@ The brief's pushback suite (section 5.5) applies as written. The engine's verdic
 
 | # | Change | Rough size | Unlocks |
 |---|---|---|---|
-| B1 | New core: fact store, view builder, closure with derivations, behind the present `KB` API. Run in shadow next to the old core on all gold sets and log every difference. | 1,500–2,000 lines of JS; the largest item | Everything below. Full contradiction chains. Per-fact traces. |
-| B2 | Switch off the closed-world accept, after adding the pervasions the debates state as sourced facts. NT's pending decision in `docs/brief-gaps.md`. | Small in code; about 110 facts to add and review | The brief's UNKNOWN rule holds. |
+| B1 | New core: fact store, view builder, closure with derivations, behind the present `KB` API. Run in shadow next to the old core on all gold sets and log every difference. **Built, in shadow, 0 differences** (appendix C). The courtyard still runs `engine.js`. | About 450 lines of JS (`engine/core.js`), 85 of rules (`engine/onto/rules.py`), 125 of checks (`eval/shadow.js`) | Everything below. Full contradiction chains. Per-fact traces. |
+| B2 | Switch off the closed-world accept, after adding the pervasions the debates state as sourced facts. NT's pending decision in `docs/brief-gaps.md`. Measured on the new core: switching it off turns 114 correct answers into unknown ones (appendix C). | Small in code: one switch, `{rules: {'CW-accept': false}}`; about 110 facts to add and review | The brief's UNKNOWN rule holds. |
 | B3 | Move section 1.4 from code to rules and facts, one item at a time, each reviewed. Express the seven `books` notes as layer facts. | Medium; mostly geshe time | Textbook disagreements become real overrides. |
 | B4 | Constructors and role relations (3.2, 3.3); language module out of the engine. | Medium | Lorig. Parse coverage of the great tier. |
 | B5 | Argument schema and the Tagrig judge (three modes, sign types, pseudo-reasons). | Medium | Tagrig, then Pramāṇa. |
@@ -577,4 +579,47 @@ These claims were re-checked against the code and the books before anything land
 - **ཕན་ཚུན་སྤང་འགལ:** p0951 does say the Ra-tö Collected Topics and others give fire and water as the illustration, so `engine.js:184` is one textbook's position.
 - **The pair key བ་ལང་ནག་སྒུར** (`t03_t08_relations.py:50`): it is a workaround for an extraction split in t07-R༦, where "བ་ལང་དཀར་ཟལ་དང་། བ་ལང་ནག་སྒུར་གཉིས" was cut at the shad. Those gold items have no label, so no score depends on it. The side effect is real: typed alone, the black ox is read as the pair. It belongs to the parser and was left for the courtyard work.
 - **Yongzin Lorig and Tagrig:** yz20 (ཡུལ་ཡུལ་ཅན་དང་བློ་རིག) and yz21 (རྟགས་རིགས) are in `data/yz`, with 28 and 11 gold consequences; 1 and 0 parse today.
+
+---
+
+## Appendix C: B1, the fact-based core, and its shadow run
+
+Built on 10 December 2026, after NT's go-ahead. The courtyard still runs `engine/engine.js`; nothing in `engine.js`, `ontology.json` or `site/` changed.
+
+**What it is.** `engine/core.js` has the `KB` API of `engine.js` but reads `engine/facts.json` (schema `facts/0.2`) instead of `ontology.json`:
+
+- **Fact store and views.** A context is a tenet frame and a stack of textbook layers. The view is the facts that context sees, with each layer's assert and retract records applied in stack order. `frame: null`, the default, sees every frame, as `engine.js` does. A named frame sees itself, the schools it extends, and `logic`.
+- **Rules as data, one closure.** `engine/onto/rules.py` holds 15 rules, exported into `facts.json`. The closure chains them forward to a fixed point (semi-naive, with stratified negation). Each derived tuple keeps its rule and premises, so every answer traces back to fact ids: `kb.why(s, T)`, and `kb.trace()` inside `judge`. A rule with `mode: 'query'` runs on demand: L-excl, the exclusion rule, would otherwise store tens of thousands of tuples.
+- **Three values, with the closed world named.** TRUE is derived, FALSE is derived negation, and anything else is UNKNOWN. The closed-world assumptions of `engine.js` are named defaults: `CW-exist`, `CW-accept`, `CW-distinct` and `CW-four`. Each is on for parity and can be switched off, for example `new KB(facts, {rules: {'CW-accept': false}})`. `kb.used` counts how often each one decided something. `rules.py` also lists, as `DOCTRINE`, the doctrinal positions still written as code (section 1.4), each with the method that holds it. B3 moves them into rules.
+- **What it replaces and what it takes over.** It replaces how the knowledge is built and read: the term table, `anc`, `closure`, `members`, `exists`, `isTerm`, `causes`, `compare`, `pervades`, `evaluate`, `trace` and `addTerm`. A stated comparison now outranks the graph's guess, and a disagreement is noted. The parser, the wording, `relation`, `ofRel`, `meta`, `holds`, `judge` and the `Debate` class come from `engine.js` unchanged. They read the knowledge only through the replaced methods. **A change to one of the replaced methods in `engine.js` must be mirrored in `core.js`.** `eval/shadow.js` reports any change that is not.
+
+**Shadow run** (`node eval/shadow.js`, written to `eval/results_shadow.txt`):
+
+| Check | Result |
+|---|---|
+| Term table, indexes, and every node's tree and qualities with their chains, for 4 stacks | identical |
+| "s is T" for every subject and term (241,454 pairs per stack, 4 stacks): value, chain, excluding pair, reason | identical |
+| 1,500 random comparisons, and every cause query, per stack | identical |
+| Gold consequences: EPUB, Se, Yongzin, rgd. Answer, reason, pervasion, thesis, counterexample, closed-world flag, and `judge` | identical: 162 / 158 / 58 / 4 correct |
+| Commentary pervasions (base+epub, base+rgd): answer and counterexample | 88 of 88 identical |
+| `engine/test.js` on the new core | all passed |
+| `simulate.js`, 3,000 seeded rounds, every line printed | 15,262 lines identical; bot won 982, person won 474 |
+| Derivations | 4,732 derived tuples; every leaf is a fact of the view |
+| Build time | `engine.js` about 4 ms; `core.js` about 30 ms, because the closure runs up front; self-play runs slightly faster |
+
+Any existing script runs on the new core with a preload: `node -r ./eval/use_core.js engine/test.js`, or `cd eval && LAYERS=base,se node -r ./use_core.js score.js ../engine/engine.js ../engine/ontology.json ./gold_se.json`.
+
+**B2 preview.** These are the gold scores (correct answers) with one default switched off.
+
+| Off | EPUB | Se | Yongzin | rgd |
+|---|---|---|---|---|
+| (none) | 162 | 158 | 58 | 4 |
+| `CW-accept` | 112 (+50 unknown) | 114 (+45 unknown; wrong 4 → 3) | 39 (+19 unknown) | 3 |
+| `CW-distinct` | 161 | 157 | 58 | 4 |
+| `CW-four` | 162 | 158 | 58 | 4 |
+| all three | 111 | 113 (wrong 4 → 3) | 39 | 3 |
+
+So the closed-world accept carries 114 correct answers, as measured in appendix B. The distinct-individuals default carries 2, and four-possibilities-from-one-witness carries none of the gold answers. A strict `sautrantika.reasoning` view drops the 12 facts tagged with the Madhyamaka frame and changes no EPUB answer.
+
+**Next.** Switch the courtyard to the new core: the page loads `core.js` after `engine.js`, and `facts.json` instead of `ontology.json`. Coordinate this with the courtyard thread. Then B2 and B3, each measured with `eval/shadow.js`.
 

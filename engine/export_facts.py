@@ -99,7 +99,7 @@ def write(out_path, here, terms, disjoint, relations, pairs, overlays, origin, c
     ov = []
     for layer, o in sorted(overlays.items()):
         for r in o['overrides']:
-            base = {'layer': layer, 'source': o['source'] + ': ' + r['source'], 'status': 'draft'}
+            base = {'layer': layer, 'source': o['source'] + ': ' + r['source'], 'loc': r['source'], 'status': 'draft'}
             if r.get('note'): base['note'] = r['note']
             kind_of = lambda p: ({'kind': 'quality', 'subject': r['term'], 'pred': {'node': p, 'neg': False}} if ids[r['term']].get('kind') == 'instance'
                                  else {'kind': 'pervasion', 'from': {'node': r['term'], 'neg': False}, 'to': {'node': p, 'neg': False}})
@@ -108,10 +108,14 @@ def write(out_path, here, terms, disjoint, relations, pairs, overlays, origin, c
             for a in r.get('add_aliases', []): ov.append({'op': 'assert', 'fact': {'kind': 'mutually_inclusive', 'a': r['term'], 'b': {'label': a}, 'basis': 'alias'}, 'prov': base})
             for a in r.get('remove_aliases', []): ov.append({'op': 'retract', 'fact': {'kind': 'mutually_inclusive', 'a': r['term'], 'b': {'label': a}, 'basis': 'alias'}, 'prov': base})
     lex = [{'label': k, 'members': v, 'source': origin['pairs'].get(k)} for k, v in pairs.items()]
-    out = {'schema': 'facts/0.1', 'frames': fr.FRAMES, 'default_frame': fr.DEFAULT_FRAME, 'layers': fr.LAYERS,
-           'nodes': nodes, 'facts': facts, 'overrides': ov, 'abbreviations': lex}
+    # rules as data (onto/rules.py): the closure engine/core.js runs, the closed-world defaults it can switch off,
+    # and the doctrine still written as code (B3 moves it into the rules)
+    ru = _load(os.path.join(here, 'onto', 'rules.py'))
+    rules = [dict({'frame': 'logic', 'status': 'draft'}, **r) for r in ru.RULES]
+    out = {'schema': 'facts/0.2', 'frames': fr.FRAMES, 'default_frame': fr.DEFAULT_FRAME, 'layers': fr.LAYERS,
+           'nodes': nodes, 'facts': facts, 'overrides': ov, 'abbreviations': lex, 'rules': rules, 'doctrine': ru.DOCTRINE}
     with open(out_path, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=0)
     by = {}
     for f in facts: by[f['kind']] = by.get(f['kind'], 0) + 1
-    return '%d nodes, %d facts (%s), %d override records' % (len(nodes), len(facts), ', '.join('%s %d' % kv for kv in sorted(by.items())), len(ov))
+    return '%d nodes, %d facts (%s), %d override records, %d rules' % (len(nodes), len(facts), ', '.join('%s %d' % kv for kv in sorted(by.items())), len(ov), len(rules))
