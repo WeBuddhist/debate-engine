@@ -8,7 +8,7 @@ eq('སངས་རྒྱས་འོད་དཔག་མེད་ཀྱི་�
 eq('བུམ་པ་ཆོས་ཅན། རྟག་པ་ཡིན་པར་ཐལ། ཡོད་པ་ཡིན་པའི་ཕྱིར།', 'མ་ཁྱབ');
 eq('རྟག་པ་ཆོས་ཅན། དབྱིབས་ཡིན་པར་ཐལ། ཕྱ་ལེ་བ་ཡིན་པའི་ཕྱིར།', 'རྟགས་མ་གྲུབ');
 eq('ཀ་བ་ཆོས་ཅན། ཤེས་པ་མ་ཡིན་པར་ཐལ། བེམ་པོ་ཡིན་པའི་ཕྱིར།', 'འདོད');
-eq('ཀ་བུམ་གཉིས་ཆོས་ཅན། འགལ་བ་ཡིན་པར་ཐལ། ཐ་དད་ཡིན་པའི་ཕྱིར།', 'མ་ཁྱབ');
+eq('ཀ་བུམ་གཉིས་ཆོས་ཅན། འགལ་བ་ཡིན་པར་ཐལ། ཐ་དད་ཡིན་པའི་ཕྱིར།', 'འདོད'); // B2: the thesis is true; མ་ཁྱབ is also correct (judge test below)
 eq('མེ་དུ་གཉིས་ཆོས་ཅན། རྫས་ཆོས་མ་ཡིན་པར་ཐལ། ཁྱོད་ཁྱོད་རང་མ་ཡིན་པའི་ཕྱིར།', 'འདོད');
 eq('ཤེས་བྱ་དང་ཤེས་བྱ་མ་ཡིན་པ་གཉིས་ཆོས་ཅན། འགལ་བ་ཡིན་པར་ཐལ། དངོས་འགལ་ཡིན་པའི་ཕྱིར།', 'འདོད');
 eq('གཟུགས་ཆོས་ཅན། དངོས་པོ་མ་ཡིན་པ་ལས་ལོག་པ་ཡིན་པར་ཐལ། དངོས་པོ་ཡིན་པའི་ཕྱིར།', 'འདོད');
@@ -39,4 +39,10 @@ if (last.end !== 'bot') { fails++; console.log('FAIL round should end with a con
 // the bot varies its counterexamples: six restatements of a false pervasion get six different subjects
 { const D = new E.Debate(kb); const seen = new Set(); for (let i = 0; i < 6; i++) seen.add(D.input('ཁ་དོག་ཡིན་ན་དམར་པོ་ཡིན་པས་ཁྱབ།')[0].bo);
   if (seen.size < 6) { fails++; console.log('FAIL counterexamples repeat', seen.size); } else console.log('ok   six different counterexamples for "whatever is colour is red"'); }
+// B2 (NT, 2026-12-11): a pervasion no text states is not assumed; the thesis is true, so the answer is འདོད (t01-R༣)
+{ const r = kb.evaluate(kb.parse('སངས་རྒྱས་རིན་ཆེན་འབྱུང་ལྡན་གྱི་ཁ་དོག་ཆོས་ཅན། སེར་པོའི་མདོག་ཏུ་རུང་བ་ཡིན་པར་ཐལ། སངས་རྒྱས་རིན་ཆེན་འབྱུང་ལྡན་གྱི་ཁ་དོག་དང་གཅིག་ཡིན་པའི་ཕྱིར།'));
+  if (r.answer !== 'འདོད' || r.perv.v !== E.UNK || r.perv.closedWorld) { fails++; console.log('FAIL B2 answer from the thesis', r.answer, JSON.stringify(r.perv)); } else console.log('ok   B2: the pervasion stays unknown, and the answer is འདོད because the thesis is true'); }
+// a true thesis with a false pervasion: འདོད is preferred, and མ་ཁྱབ is a correct answer too
+{ const j = kb.judge(kb.parse('ཀ་བུམ་གཉིས་ཆོས་ཅན། འགལ་བ་ཡིན་པར་ཐལ། ཐ་དད་ཡིན་པའི་ཕྱིར།'), 'མ་ཁྱབ');
+  if (j.textbook !== 'CORRECT' || j.preferred !== 'འདོད') { fails++; console.log('FAIL true thesis, false pervasion', j.textbook, j.preferred); } else console.log('ok   true thesis, false pervasion: འདོད is preferred, མ་ཁྱབ is also correct'); }
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);

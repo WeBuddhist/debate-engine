@@ -369,13 +369,14 @@
     const reason = this.holds(q.s, q.r), thesis = this.holds(q.s, q.p);
     let perv = this.pervades(q.r, q.p, typeof q.s === 'string' ? q.s : null);
     if (perv.v === UNK && reason.v === YES && thesis.v === NO) perv = { v: NO, counter: q.s };
-    // no counterexample anywhere in the knowledge base, and the thesis is true of this subject
-    if (perv.v === UNK && reason.v === YES && thesis.v === YES) perv = { v: YES, closedWorld: true };
+    // B2 (NT, 2026-12-11): a pervasion no text states is not assumed (it stays unknown). When the reason is not refuted and
+    // the thesis is known to be true, the answer is འདོད ([VERIFY] the convention, Perdue 2014 ch. 23). In core.js these are
+    // the rules CW-accept (now off) and A-thesis (now on); a change here must be made there too (eval/shadow.js checks it).
     let answer;
     if (reason.v === NO) answer = ANS.NOT_EST;
+    else if (thesis.v === YES && perv.v !== YES) answer = ANS.ACCEPT;
     else if (perv.v === NO) answer = ANS.NO_PERV;
     else if (reason.v === YES && perv.v === YES) answer = ANS.ACCEPT;
-    else if (reason.v === YES && thesis.v === YES && perv.v === UNK) answer = ANS.UNKNOWN;
     else answer = ANS.UNKNOWN;
     return { answer, reason, perv, thesis };
   };
@@ -684,7 +685,9 @@
       const bo = ev.answer === ANS.UNKNOWN ? 'ཐེ་ཚོམ།' : ev.answer + '།';
       let extra = '';
       if (ev.answer === ANS.NO_PERV && ev.perv.counter && ev.perv.counter !== x.s) extra = ' ' + J(kb.label(ev.perv.counter), 'ཆོས་ཅན།');
-      return [this.say(bo + extra, kb.explain(x, ev), { ev })];
+      // B2: a consequence accepted while its pervasion is not known to hold is accepted for its thesis
+      const why = ev.answer === ANS.ACCEPT && ev.perv.v !== YES ? ` I accept because the thesis is true: ${kb.en(x.s)} ${kb.predEn(x.p)}.` : '';
+      return [this.say(bo + extra, kb.explain(x, ev) + why, { ev })];
     }
     if (x.type === 'term') return [this.say(kb.label(x.id), termText(kb, x.id), { term: x.id })];
     return [this.say('', 'I could not read that. Write a consequence (… ཆོས་ཅན། … ཡིན་པར་ཐལ། … ཡིན་པའི་ཕྱིར།), a pervasion (… ཡིན་ན་ … ཡིན་པས་ཁྱབ།), an answer (འདོད / རྟགས་མ་གྲུབ / མ་ཁྱབ), or a single term.')];

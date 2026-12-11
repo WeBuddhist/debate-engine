@@ -3,8 +3,8 @@
 // For every textbook stack it compares the term table, every node's tree (anc) and qualities (closure) with their chains,
 // "s is T" for every subject and term, a sample of comparisons, every gold consequence (answer, reason, pervasion, thesis,
 // counterexample, judge) and every commentary pervasion. Then it runs the unit tests on the new core and plays seeded
-// self-play on both, comparing every line. Last, a preview of B2: what each closed-world default carries (the scores with
-// it switched off) and what a strict Sautrāntika view drops. Writes eval/results_shadow.txt; exit code 1 if anything differs.
+// self-play on both, comparing every line. Last, what each closed-world default and answer policy carries (the scores with
+// it switched away from its default; B2 switched CW-accept off and A-thesis on) and what a strict Sautrāntika view drops. Writes eval/results_shadow.txt; exit code 1 if anything differs.
 const path = require('path'), fs = require('fs'), cp = require('child_process');
 const R = path.join(__dirname, '..');
 const E = require(R + '/engine/engine.js'), C = require(R + '/engine/core.js');
@@ -106,12 +106,12 @@ for (const layers of [['base', 'epub'], ['base', 'rgd']]) {
   log(`Derivations: ${tuples} derived tuples (${Object.entries(byRule).map(([k, v]) => k + ' ' + v).join(', ')}); every leaf is a fact of the view${bad ? ' EXCEPT ' + bad : ''}.`);
   const w = n.why('manjushri_color', 'red'); log(`Example, why the colour of White Mañjuśrī is not red: ${n.leaves(w).map(x => x.fact + ' (' + x.source + ')').join(', ')} by rules ${[...new Set(JSON.stringify(w).match(/"rule":"[^"]+"/g).map(x => x.slice(8, -1)))].join(', ')}`); }
 
-// ---------- 5. preview of B2: what each closed-world default carries, and a strict tenet frame ----------
-log(`\nB2 preview: the gold scores with closed-world defaults switched off, or the A-thesis answer policy on (core.js; above, the defaults are on and the policy off).`);
+// ---------- 5. what each closed-world default and answer policy carries, and a strict tenet frame ----------
+log(`\nClosed-world defaults and answer policies (core.js): the gold scores with each one switched away from its default. Since B2, CW-accept and CW-four are off and A-thesis is on.`);
 const used = {}; for (const [name, file, layers] of BOOKS) { const n = new C.KB(F, { layers }); score(n, require('./' + file)); for (const [k, v] of Object.entries(n.used)) used[k] = (used[k] || 0) + v; }
-log(`With every default on, the gold runs used CW-accept ${used['CW-accept'] || 0} times, CW-distinct ${used['CW-distinct'] || 0}, CW-four ${used['CW-four'] || 0}.`);
-const VARIANTS = [{ 'CW-accept': false }, { 'CW-distinct': false }, { 'CW-four': false }, { 'CW-accept': false, 'CW-distinct': false, 'CW-four': false },
-  { 'CW-accept': false, 'A-thesis': true }];
+log(`With the defaults, the gold runs used ${Object.entries(used).map(([k, v]) => k + ' ' + v + ' times').join(', ') || 'none of them'}.`);
+const VARIANTS = [{ 'CW-accept': true, 'A-thesis': false }, { 'A-thesis': false }, { 'CW-distinct': false }, { 'CW-four': true },
+  { 'A-thesis': false, 'CW-distinct': false }];
 for (const v of VARIANTS) {
   const tot = { ok: 0, unk: 0, wrong: 0, noted: 0 }, b = { ok: 0, unk: 0, wrong: 0, noted: 0 };
   const parts = BOOKS.map(([name, file, layers]) => { const r = score(new C.KB(F, { layers, rules: v }), require('./' + file)), b0 = base[name];

@@ -1,4 +1,5 @@
-// debate-engine: the fact-based core (Stage B1 of docs/architecture-review.md). It runs in shadow next to engine.js.
+// debate-engine: the fact-based core (Stage B1 of docs/architecture-review.md). The courtyard runs on it; eval/shadow.js checks
+// that it still gives the same answers as engine.js.
 //
 // Same KB API as engine.js, but it reads engine/facts.json (the typed export build.py writes) instead of ontology.json:
 //  1. Facts. Each piece of knowledge is one fact with its tenet frame, textbook layer, source and review status.
@@ -9,9 +10,10 @@
 //     forward to a fixed point and keeps, for each derived tuple, the rule and the tuples it came from, so every answer
 //     traces back to fact ids and their sources (`why`, `trace`). A rule marked `mode: 'query'` is run on demand instead.
 //  4. Three values. TRUE when derived, FALSE when its strong negation is derived, otherwise UNKNOWN. The closed-world
-//     assumptions engine.js makes are named defaults (CW-*): on by default so both cores agree, each one switchable with
-//     {rules: {'CW-accept': false}}. `used` counts how often each one decided something. A policy marked `off` in the rules
-//     (A-thesis) stays off unless a run switches it on.
+//     assumptions engine.js made are named defaults (CW-*), each one switchable with {rules: {'CW-distinct': false}}. Since B2
+//     (2026-12-11) CW-accept is off and the A-thesis policy answers instead; {rules: {'CW-accept': true, 'A-thesis': false}}
+//     gives the closed world before B2. A rule marked `off` stays off unless a run switches it on. `used` counts how often
+//     each one decided something.
 // The parser, the wording, the doctrine still written as code (rules.py DOCTRINE) and the Debate class come from engine.js
 // unchanged. They read the knowledge only through the methods this file replaces.
 (function (root) {
@@ -391,7 +393,7 @@
     if (perv.v === UNK && reason.v === YES && thesis.v === YES && this.on['CW-accept']) { this.use('CW-accept'); perv = hide({ v: YES, closedWorld: true }, 'rule', 'CW-accept'); }
     const A = E.ANS; let answer;
     if (reason.v === NO) answer = A.NOT_EST;
-    else if (thesis.v === YES && perv.v !== YES && this.on['A-thesis']) { this.use('A-thesis'); answer = A.ACCEPT; } // policy, off by default
+    else if (thesis.v === YES && perv.v !== YES && this.on['A-thesis']) { this.use('A-thesis'); answer = A.ACCEPT; } // the policy B2 chose
     else if (perv.v === NO) answer = A.NO_PERV;
     else if (reason.v === YES && perv.v === YES) answer = A.ACCEPT;
     else answer = A.UNKNOWN;

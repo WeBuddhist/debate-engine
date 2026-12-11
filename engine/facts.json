@@ -24331,9 +24331,10 @@
 "id": "CW-accept",
 "kind": "default",
 "where": "evaluate",
+"off": true,
 "en": "If the reason and the thesis hold of this subject and no counterexample is known, the pervasion is granted.",
-"source": "engine.js KB.evaluate",
-"note": "113 of the 378 correct gold answers rest on it (docs/architecture-review.md, 1.3)."
+"source": "engine.js KB.evaluate (before B2)",
+"note": "Off since 2026-12-11 (B2, NT's decision): a pervasion is no longer assumed; A-thesis answers instead. It carried 114 correct gold answers."
 },
 {
 "frame": "logic",
@@ -24349,11 +24350,10 @@
 "status": "draft",
 "id": "A-thesis",
 "kind": "policy",
-"off": true,
 "where": "evaluate",
 "en": "When the reason is not refuted and the thesis is known to be true, the answer is འདོད; the pervasion stays unknown unless a text states it.",
 "source": "the answer policy judge() already uses (ANSWER_POLICY.prefer_accept_when_conclusion_true); [VERIFY] the convention (Perdue 2014, ch. 23)",
-"note": "With CW-accept off, this is the B2 option measured in eval/results_shadow.txt."
+"note": "On since 2026-12-11 (B2, NT's decision, with CW-accept off): 393 correct, 95 unknown, 5 wrong on the four books, against 382, 102, 5 before."
 },
 {
 "frame": "logic",

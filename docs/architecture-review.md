@@ -16,7 +16,7 @@ The five recommendations, in order:
 
 Stage A items A1 to A4, and the definition-citation fix from A5, are now on main. Every test, score and self-play result is unchanged, and `engine/engine.js` and `site/index.html` were not touched (appendix A).
 
-B1, the fact-based core, is built (`engine/core.js`), and the courtyard runs on it. It reads only the typed facts and rules as data, and it gives the same answers as `engine.js`: 0 differences in about 1.08 million checks, on every gold set, and on 3,000 seeded self-play rounds compared line by line. Its switchable defaults also measure what B2 would change (appendix C).
+B1, the fact-based core, is built (`engine/core.js`), and the courtyard runs on it. It reads only the typed facts and rules as data, and it gives the same answers as `engine.js`: 0 differences in about 1.08 million checks, on every gold set, and on 3,000 seeded self-play rounds compared line by line. B2 followed on 11 December, at NT's decision: no pervasion is assumed any more, and when the thesis is known to be true the answer is འདོད. That gives 393 correct answers on the four books, against 382 before, with the same 5 wrong (appendix C).
 
 ---
 
@@ -476,7 +476,7 @@ The brief's pushback suite (section 5.5) applies as written. The engine's verdic
 | # | Change | Rough size | Unlocks |
 |---|---|---|---|
 | B1 | New core: fact store, view builder, closure with derivations, behind the present `KB` API. Run in shadow next to the old core on all gold sets and log every difference. **Built, 0 differences in shadow, and the courtyard runs on it** (appendix C). | About 450 lines of JS (`engine/core.js`), 85 of rules (`engine/onto/rules.py`), 125 of checks (`eval/shadow.js`) | Everything below. Full contradiction chains. Per-fact traces. |
-| B2 | Switch off the closed-world accept, after adding the pervasions the debates state as sourced facts. NT's pending decision in `docs/brief-gaps.md`. Measured on the new core: switching it off turns 114 correct answers into unknown ones. Answering from the thesis instead (`A-thesis`, a policy the judge already uses) gives 393 correct, 95 unknown and 5 wrong, against 382, 102 and 5 today (appendix C). | Small in code: one switch, `{rules: {'CW-accept': false}}`; about 110 facts to add and review | The brief's UNKNOWN rule holds. |
+| B2 | Switch off the closed-world accept. **Done on 11 December 2026 (NT's decision): no pervasion is assumed; when the reason is not refuted and the thesis is known to be true, the answer is འདོད (`A-thesis`).** 393 correct, 95 unknown, 5 wrong on the four books, against 382, 102 and 5 before (appendix C). Switching it off alone would have turned 114 correct answers into unknown ones | Small in code: one switch, `{rules: {'CW-accept': false}}`; about 110 facts to add and review | The brief's UNKNOWN rule holds. |
 | B3 | Move section 1.4 from code to rules and facts, one item at a time, each reviewed. Express the seven `books` notes as layer facts. | Medium; mostly geshe time | Textbook disagreements become real overrides. |
 | B4 | Constructors and role relations (3.2, 3.3); language module out of the engine. | Medium | Lorig. Parse coverage of the great tier. |
 | B5 | Argument schema and the Tagrig judge (three modes, sign types, pseudo-reasons). | Medium | Tagrig, then Pramāṇa. |
@@ -609,7 +609,7 @@ Built on 10 December 2026, after NT's go-ahead, and the courtyard runs on it sin
 
 Any existing script runs on the new core with a preload: `node -r ./eval/use_core.js engine/test.js`, or `cd eval && LAYERS=base,se node -r ./use_core.js score.js ../engine/engine.js ../engine/ontology.json ./gold_se.json`.
 
-**B2 preview.** These are the gold scores (correct answers) with one default switched off, or with the closed-world accept replaced by the `A-thesis` policy.
+**B2 preview** (measured on 10 December, before B2, against the old defaults). These are the gold scores (correct answers) with one default switched off, or with the closed-world accept replaced by the `A-thesis` policy.
 
 | Off | EPUB | Se | Yongzin | rgd |
 |---|---|---|---|---|
@@ -624,5 +624,7 @@ So the closed-world accept carries 114 correct answers, as measured in appendix 
 
 **The courtyard on the new core.** At the courtyard thread's request, the page now loads `core.js` after `engine.js`, and `facts.json` instead of `ontology.json`. `facts.json` is committed, so the page can load it. Before the switch was published, the old and the new page were driven in headless Chromium with the same seeded randomness: three runs of 300 random moves (about 670 messages each), and the path where a person names an unknown example and picks its kind. The transcripts were identical, with no console errors. `simulate.js` gave identical output on both cores for seeds 1 and 7 (3,000 rounds each). The artifact publishes `index.html`, `engine.js`, `core.js`, `facts.json` and `debates.json`; `ontology.json` stays there only for pages opened before the switch.
 
-**Next.** B2 (NT's decision between the options above), then B3, each measured with `eval/shadow.js`.
+**B2, done.** On 11 December 2026 NT chose to answer from the thesis. `CW-accept` is off and `A-thesis` is on in `rules.py`, and `engine.js` makes the same change in `evaluate`, so the shadow run still shows 0 differences. The gold scores are 167 / 164 / 58 / 4 correct (EPUB, Se, Yongzin, rgd) and 393 / 95 / 5 / 15 over all four books (correct, unknown, wrong, noted). Self-play prints the same lines as before (seeds 1 and 7, 3,000 rounds each). The shadow run now reports each default and policy switched away from its new value: `{rules: {'CW-accept': true, 'A-thesis': false}}` gives the old closed world back. One unit test changed with it: "a pillar and a pot are contradictory, because they are different" now gets འདོད, since the thesis is true, and `judge` still counts མ་ཁྱབ as correct. Four Se answers the book gives as འདོད in such cases now match. When the bot accepts a consequence whose pervasion is not known to hold, it says that it accepts because the thesis is true.
+
+**Next.** B3, measured with `eval/shadow.js`.
 

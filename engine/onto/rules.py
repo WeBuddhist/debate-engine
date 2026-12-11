@@ -18,9 +18,10 @@
 #
 # kind:  logic   the debate formalism (the build brief's R1-R9), frame 'logic'
 #        reading how the term graph is read as facts; each needs review (the brief's R8)
-#        default a closed-world assumption the old engine makes. Each can be switched off: new KB(facts, {rules: {'CW-accept': false}}).
+#        default a closed-world assumption the old engine made. Each can be switched: new KB(facts, {rules: {'CW-distinct': false}}).
 #                B2 retires them, one at a time, with the shadow run (eval/shadow.js) measuring what each one carries.
-#        policy  how an answer is chosen once the facts are known. `off: True` means off unless a run switches it on.
+#        policy  how an answer is chosen once the facts are known.
+# `off: True` means off unless a run switches it on, e.g. new KB(facts, {rules: {'CW-accept': true}}) for the closed world before B2.
 # A rule with `rule` runs in the closure, or on demand for one question when it has `mode: 'query'`.
 # A default without `rule` is applied by the core at query time, in the method named by `where`.
 
@@ -54,17 +55,18 @@ RULES = [
  {'id':'L-cause-trans', 'kind':'logic', 'rule':'causes(C,E) :- causes(C,X), cause(X,E,_)',
   'en':'A cause of a cause is a cause (an indirect cause).', 'source':'engine.js KB.causes'},
  # closed-world defaults applied at query time
- {'id':'CW-accept', 'kind':'default', 'where':'evaluate',
+ {'id':'CW-accept', 'kind':'default', 'where':'evaluate', 'off': True,
   'en':'If the reason and the thesis hold of this subject and no counterexample is known, the pervasion is granted.',
-  'source':'engine.js KB.evaluate', 'note':'113 of the 378 correct gold answers rest on it (docs/architecture-review.md, 1.3).'},
+  'source':'engine.js KB.evaluate (before B2)',
+  'note':'Off since 2026-12-11 (B2, NT\'s decision): a pervasion is no longer assumed; A-thesis answers instead. It carried 114 correct gold answers.'},
  {'id':'CW-distinct', 'kind':'default', 'where':'isTerm, compare',
   'en':'Two different individuals are not each other, and two individuals are contradictory.',
   'source':'engine.js KB.isTerm, KB.compare'},
- # an answer policy B2 could use instead of CW-accept; off unless switched on: new KB(facts, {rules: {'A-thesis': true}})
- {'id':'A-thesis', 'kind':'policy', 'off':True, 'where':'evaluate',
+ # the answer policy that replaced CW-accept in B2
+ {'id':'A-thesis', 'kind':'policy', 'where':'evaluate',
   'en':'When the reason is not refuted and the thesis is known to be true, the answer is འདོད; the pervasion stays unknown unless a text states it.',
   'source':'the answer policy judge() already uses (ANSWER_POLICY.prefer_accept_when_conclusion_true); [VERIFY] the convention (Perdue 2014, ch. 23)',
-  'note':'With CW-accept off, this is the B2 option measured in eval/results_shadow.txt.'},
+  'note':'On since 2026-12-11 (B2, NT\'s decision, with CW-accept off): 393 correct, 95 unknown, 5 wrong on the four books, against 382, 102, 5 before.'},
  {'id':'CW-four', 'kind':'default', 'where':'compare', 'off': True,
   'en':'Two classes with one known common member and no pervasion either way are four possibilities, without checking the other corners.',
   'source':'engine.js KB.compare', 'note':'Off, the core answers four possibilities only when it finds all three corners.'},
